@@ -1,0 +1,44 @@
+import { RefreshCw } from "lucide-react";
+import { useLivePrices } from "@/lib/zakat/useLivePrices";
+
+const TOLA = 11.664;
+const GOLD_NISAB = 87.48;
+const SILVER_NISAB = 612.36;
+
+export function LiveRatesTicker({ lang }: { lang: "en" | "ur" }) {
+  const p = useLivePrices({ currency: "PKR", autoRefresh: true, intervalMinutes: 30 });
+  const ur = lang === "ur";
+  const fmt = (n: number | null) =>
+    n == null ? "…" : "Rs " + Math.round(n).toLocaleString("en-PK");
+  const items = [
+    { label: ur ? "سونا 24K فی تولہ" : "Gold 24K / tola", v: p.goldPerGram && p.goldPerGram * TOLA },
+    { label: ur ? "چاندی فی تولہ" : "Silver / tola", v: p.silverPerGram && p.silverPerGram * TOLA },
+    { label: ur ? "چاندی کا نصاب" : "Silver Nisab", v: p.silverPerGram && p.silverPerGram * SILVER_NISAB },
+    { label: ur ? "سونے کا نصاب" : "Gold Nisab", v: p.goldPerGram && p.goldPerGram * GOLD_NISAB },
+  ];
+  const time = p.fetchedAt ? new Date(p.fetchedAt).toLocaleTimeString(ur ? "ur-PK" : "en-PK", { hour: "2-digit", minute: "2-digit" }) : null;
+  return (
+    <section aria-label={ur ? "لائیو ریٹس" : "Live rates"} className="mt-2 rounded-xl border border-gold/40 bg-card p-3 shadow-soft">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5 font-medium text-primary">
+          <span className={`size-2 rounded-full ${p.error ? "bg-destructive" : "bg-primary"}`} aria-hidden />
+          {p.error ? (ur ? "آخری محفوظ ریٹ" : "Last saved rates") : ur ? "لائیو ریٹ (PKR)" : "Live rates (PKR)"}
+        </span>
+        <span className="flex items-center gap-2">
+          {time && <span>{ur ? "اپڈیٹ:" : "Updated"} {time}</span>}
+          <button type="button" onClick={p.refresh} className="flex size-9 items-center justify-center rounded-md hover:bg-muted" aria-label={ur ? "ریٹ ریفریش کریں" : "Refresh rates"}>
+            <RefreshCw className={`size-4 ${p.loading ? "animate-spin" : ""}`} aria-hidden />
+          </button>
+        </span>
+      </div>
+      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {items.map((i) => (
+          <div key={i.label} className="min-w-0 rounded-lg bg-muted/50 p-2 text-center">
+            <dt className="truncate text-xs text-muted-foreground">{i.label}</dt>
+            <dd className="mt-0.5 text-sm font-semibold text-foreground" dir="ltr">{fmt(i.v || null)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}

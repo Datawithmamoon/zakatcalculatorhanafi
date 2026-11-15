@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Coins, Scale, Sprout, Users, Wheat } from "lucide-react";
+import { ArrowRight, HandCoins, Coins, Scale, Sprout, Users, Wheat } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/card";
 import { homeCopy } from "@/lib/zakat/i18n";
 import { useLangPref } from "@/lib/zakat/useLangPref";
+import { LiveRatesTicker } from "@/components/home/LiveRatesTicker";
+import { InstallAppButton } from "@/components/home/InstallAppButton";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
 const title = "Islamic Calculators — Zakat, Haq Mehr & More | English & Urdu";
@@ -76,6 +78,12 @@ export const Route = createFileRoute("/")({
                 name: "Inheritance Calculator",
                 url: `${SITE}/inheritance-calculator`,
               },
+              {
+                "@type": "ListItem",
+                position: 6,
+                name: "Zakat Eligibility Checker",
+                url: `${SITE}/masarif-e-zakat`,
+              },
             ],
           },
         }),
@@ -98,6 +106,8 @@ function HomePage() {
           {c.intro}
         </p>
       </section>
+
+      <LiveRatesTicker lang={lang} />
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Card className="flex h-full flex-col border-primary/25 shadow-soft">
@@ -196,7 +206,30 @@ function HomePage() {
             </Button>
           </CardFooter>
         </Card>
+
+        <Card className="flex h-full flex-col border-gold/40 shadow-soft">
+          <CardHeader>
+            <span className="gradient-gold mb-3 flex size-12 items-center justify-center rounded-xl text-gold-foreground">
+              <HandCoins className="size-6" aria-hidden />
+            </span>
+            <CardTitle className="text-lg">{lang === "ur" ? "مصارفِ زکوٰۃ چیکر" : "Zakat Eligibility Checker"}</CardTitle>
+            <CardDescription className="leading-relaxed">
+              {lang === "ur" ? "چند سوالات کے جواب دیں اور جانیں کہ کسی شخص کو زکوٰۃ دینا جائز ہے یا نہیں (فقہ حنفی)۔" : "Answer a few questions to check whether a person may receive your Zakat (Hanafi)."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex-1" />
+          <CardFooter>
+            <Button asChild variant="outline" className="min-h-11 w-full border-gold/60">
+              <Link to="/masarif-e-zakat">
+                {lang === "ur" ? "چیک کریں" : "Check eligibility"}
+                <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
       </div>
+
+      <InstallAppButton lang={lang} />
     </PublicShell>
   );
 }

@@ -1,0 +1,114 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { PublicShell } from "@/components/PublicShell";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLangPref } from "@/lib/zakat/useLangPref";
+
+const SITE = "https://zakatcalculatorhanafi.lovable.app";
+const title = "Masarif-e-Zakat Checker — Who Can Receive Zakat? (Hanafi)";
+const description =
+  "Check in English or Urdu whether a person is eligible to receive Zakat under Hanafi fiqh: Muslim, non-Hashimi, not a direct relative or spouse, below Nisab, with full ownership (Tamleek).";
+
+export const Route = createFileRoute("/masarif-e-zakat")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: `${SITE}/masarif-e-zakat` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: [{ rel: "canonical", href: `${SITE}/masarif-e-zakat` }],
+  }),
+  component: MasarifPage,
+});
+
+type Q = { en: string; ur: string; okAnswer: boolean; failEn: string; failUr: string };
+
+// Hanafi conditions for the recipient (Durr al-Mukhtar, Fatawa Hindiyya, Kitab al-Zakat, Bab al-Masarif).
+export const QUESTIONS: Q[] = [
+  { en: "Is the recipient a Muslim?", ur: "کیا وصول کنندہ مسلمان ہے؟", okAnswer: true,
+    failEn: "Obligatory Zakat cannot be given to a non-Muslim; voluntary charity (Sadaqah) may be given.",
+    failUr: "فرض زکوٰۃ غیر مسلم کو نہیں دی جا سکتی؛ نفلی صدقہ دیا جا سکتا ہے۔" },
+  { en: "Is the recipient a Hashimi / Sayyid (from Banu Hashim)?", ur: "کیا وصول کنندہ ہاشمی / سید (بنو ہاشم) ہے؟", okAnswer: false,
+    failEn: "Zakat is not permissible for Banu Hashim (Sayyids); help them with gifts or voluntary charity.",
+    failUr: "بنو ہاشم (سادات) کو زکوٰۃ دینا جائز نہیں؛ ان کی مدد ہدیہ یا نفلی صدقہ سے کریں۔" },
+  { en: "Is the recipient your parent, grandparent, child, grandchild, or spouse?", ur: "کیا وصول کنندہ آپ کے والدین، دادا/دادی، نانا/نانی، اولاد، پوتا/نواسا یا میاں/بیوی ہے؟", okAnswer: false,
+    failEn: "Zakat cannot be given to one's ascendants, descendants, or spouse. Siblings, uncles, aunts and other relatives may receive it if eligible.",
+    failUr: "اپنے اصول (والدین وغیرہ)، فروع (اولاد وغیرہ) اور میاں/بیوی کو زکوٰۃ نہیں دی جا سکتی۔ بہن بھائی، چچا، ماموں، خالہ وغیرہ مستحق ہوں تو دے سکتے ہیں۔" },
+  { en: "Does the recipient own wealth or surplus goods (beyond basic needs and debts) equal to the silver Nisab (612.36 g)?", ur: "کیا وصول کنندہ کے پاس حاجتِ اصلیہ اور قرض سے زائد، چاندی کے نصاب (612.36 گرام) کے برابر مال یا سامان ہے؟", okAnswer: false,
+    failEn: "A person who owns Nisab beyond basic needs is not a Zakat recipient (ghani).",
+    failUr: "جو شخص حاجتِ اصلیہ سے زائد نصاب کا مالک ہو وہ غنی ہے، اسے زکوٰۃ نہیں دی جا سکتی۔" },
+  { en: "Will the Zakat be handed over into the recipient's full ownership (not spent on a mosque, burial or public project)?", ur: "کیا زکوٰۃ مستحق کو مالک بنا کر دی جائے گی (مسجد کی تعمیر، کفن دفن یا رفاہی منصوبے پر براہ راست خرچ نہیں)؟", okAnswer: true,
+    failEn: "Tamleek (transfer of ownership to an eligible person) is a condition; Zakat cannot be spent directly on mosques, burial or public works.",
+    failUr: "تملیک (مستحق کو مالک بنانا) شرط ہے؛ مسجد، کفن دفن یا رفاہی کاموں پر براہ راست زکوٰۃ ادا نہیں ہوتی۔" },
+];
+
+export function evaluate(answers: boolean[]): number | null {
+  const i = answers.findIndex((a, idx) => a !== QUESTIONS[idx]?.okAnswer);
+  return i === -1 ? null : i;
+}
+
+function MasarifPage() {
+  const { lang } = useLangPref();
+  const ur = lang === "ur";
+  const [answers, setAnswers] = useState<boolean[]>([]);
+  const step = answers.length;
+  const failIdx = evaluate(answers);
+  const failed = failIdx !== null;
+  const done = failed || step === QUESTIONS.length;
+
+  return (
+    <PublicShell>
+      <section className="py-4 text-center">
+        <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">{ur ? "مصارفِ زکوٰۃ چیکر" : "Zakat Eligibility Checker"}</h1>
+        <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
+          {ur ? "فقہ حنفی کے مطابق جانیں کہ کسی شخص کو زکوٰۃ دینا جائز ہے یا نہیں۔" : "Find out under Hanafi fiqh whether a person may receive your Zakat."}
+        </p>
+      </section>
+      <Card className="mx-auto max-w-2xl shadow-soft">
+        <CardHeader>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={step}>
+            <div className="h-full bg-primary transition-all" style={{ width: `${(step / QUESTIONS.length) * 100}%` }} />
+          </div>
+          {!done && <CardTitle className="mt-4 text-lg leading-relaxed">{ur ? QUESTIONS[step]!.ur : QUESTIONS[step]!.en}</CardTitle>}
+        </CardHeader>
+        <CardContent>
+          {!done ? (
+            <div className="grid grid-cols-2 gap-3">
+              <Button className="min-h-11" onClick={() => setAnswers([...answers, true])}>{ur ? "ہاں" : "Yes"}</Button>
+              <Button variant="outline" className="min-h-11" onClick={() => setAnswers([...answers, false])}>{ur ? "نہیں" : "No"}</Button>
+            </div>
+          ) : (
+            <div aria-live="polite">
+              <div className={`flex items-start gap-3 rounded-lg p-4 ${failed ? "bg-destructive/10" : "bg-primary/10"}`}>
+                {failed ? <XCircle className="size-6 shrink-0 text-destructive" aria-hidden /> : <CheckCircle2 className="size-6 shrink-0 text-primary" aria-hidden />}
+                <div>
+                  <p className="font-semibold text-foreground">
+                    {failed ? (ur ? "زکوٰۃ دینا جائز نہیں" : "Zakat may NOT be given") : ur ? "زکوٰۃ دینا جائز ہے" : "Zakat may be given"}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {failed ? (ur ? QUESTIONS[failIdx]!.failUr : QUESTIONS[failIdx]!.failEn)
+                      : ur ? "تمام شرائط پوری ہیں۔ یہ شخص مصارفِ زکوٰۃ (فقیر/مسکین) میں شامل ہے۔" : "All conditions are met; this person falls among the Zakat recipients (faqir/miskin)."}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                {ur ? "حوالہ: سورۃ التوبہ 60؛ الدر المختار، فتاویٰ ہندیہ (باب المصرف)۔ پیچیدہ صورت میں مستند مفتی سے رجوع کریں۔" : "Sources: Qur'an 9:60; Durr al-Mukhtar, Fatawa Hindiyya (Bab al-Masrif). Consult a qualified Mufti for complex cases."}
+              </p>
+              <Button variant="outline" className="mt-4 min-h-11" onClick={() => setAnswers([])}>
+                <RotateCcw className="size-4" aria-hidden />{ur ? "دوبارہ چیک کریں" : "Check again"}
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </PublicShell>
+  );
+}

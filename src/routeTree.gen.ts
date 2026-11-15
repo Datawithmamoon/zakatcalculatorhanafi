@@ -18,6 +18,7 @@ import { Route as FitranaCalculatorRouteImport } from './routes/fitrana-calculat
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HaqMehrCalculatorRouteImport } from './routes/haq-mehr-calculator'
 import { Route as InheritanceCalculatorRouteImport } from './routes/inheritance-calculator'
+import { Route as MasarifEZakatRouteImport } from './routes/masarif-e-zakat'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -70,6 +71,11 @@ const HaqMehrCalculatorRoute = HaqMehrCalculatorRouteImport.update({
 const InheritanceCalculatorRoute = InheritanceCalculatorRouteImport.update({
   id: '/inheritance-calculator',
   path: '/inheritance-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasarifEZakatRoute = MasarifEZakatRouteImport.update({
+  id: '/masarif-e-zakat',
+  path: '/masarif-e-zakat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/guide': typeof GuideRoute
   '/haq-mehr-calculator': typeof HaqMehrCalculatorRoute
   '/inheritance-calculator': typeof InheritanceCalculatorRoute
+  '/masarif-e-zakat': typeof MasarifEZakatRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideRoute
   '/haq-mehr-calculator': typeof HaqMehrCalculatorRoute
   '/inheritance-calculator': typeof InheritanceCalculatorRoute
+  '/masarif-e-zakat': typeof MasarifEZakatRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/guide': typeof GuideRoute
   '/haq-mehr-calculator': typeof HaqMehrCalculatorRoute
   '/inheritance-calculator': typeof InheritanceCalculatorRoute
+  '/masarif-e-zakat': typeof MasarifEZakatRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/haq-mehr-calculator'
     | '/inheritance-calculator'
+    | '/masarif-e-zakat'
     | '/mcp'
     | '/privacy'
     | '/sitemap.xml'
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/haq-mehr-calculator'
     | '/inheritance-calculator'
+    | '/masarif-e-zakat'
     | '/mcp'
     | '/privacy'
     | '/sitemap.xml'
@@ -228,6 +239,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/haq-mehr-calculator'
     | '/inheritance-calculator'
+    | '/masarif-e-zakat'
     | '/mcp'
     | '/privacy'
     | '/sitemap.xml'
@@ -249,6 +261,7 @@ export interface RootRouteChildren {
   GuideRoute: typeof GuideRoute
   HaqMehrCalculatorRoute: typeof HaqMehrCalculatorRoute
   InheritanceCalculatorRoute: typeof InheritanceCalculatorRoute
+  MasarifEZakatRoute: typeof MasarifEZakatRoute
   McpRoute: typeof McpRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -322,6 +335,13 @@ declare module '@tanstack/react-router' {
       path: '/inheritance-calculator'
       fullPath: '/inheritance-calculator'
       preLoaderRoute: typeof InheritanceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masarif-e-zakat': {
+      id: '/masarif-e-zakat'
+      path: '/masarif-e-zakat'
+      fullPath: '/masarif-e-zakat'
+      preLoaderRoute: typeof MasarifEZakatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -411,6 +431,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuideRoute: GuideRoute,
   HaqMehrCalculatorRoute: HaqMehrCalculatorRoute,
   InheritanceCalculatorRoute: InheritanceCalculatorRoute,
+  MasarifEZakatRoute: MasarifEZakatRoute,
   McpRoute: McpRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

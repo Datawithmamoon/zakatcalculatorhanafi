@@ -51,7 +51,7 @@ export const QUESTIONS: Q[] = [
 ];
 
 export function evaluate(answers: boolean[]): number | null {
-  const i = answers.findIndex((a, idx) => a !== QUESTIONS[idx].okAnswer);
+  const i = answers.findIndex((a, idx) => a !== QUESTIONS[idx]?.okAnswer);
   return i === -1 ? null : i;
 }
 
@@ -77,7 +77,7 @@ function MasarifPage() {
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={step}>
             <div className="h-full bg-primary transition-all" style={{ width: `${(step / QUESTIONS.length) * 100}%` }} />
           </div>
-          {!done && <CardTitle className="mt-4 text-lg leading-relaxed">{ur ? QUESTIONS[step].ur : QUESTIONS[step].en}</CardTitle>}
+          {!done && <CardTitle className="mt-4 text-lg leading-relaxed">{ur ? QUESTIONS[step]!.ur : QUESTIONS[step]!.en}</CardTitle>}
         </CardHeader>
         <CardContent>
           {!done ? (
@@ -94,7 +94,7 @@ function MasarifPage() {
                     {failed ? (ur ? "زکوٰۃ دینا جائز نہیں" : "Zakat may NOT be given") : ur ? "زکوٰۃ دینا جائز ہے" : "Zakat may be given"}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {failed ? (ur ? QUESTIONS[failIdx].failUr : QUESTIONS[failIdx].failEn)
+                    {failed ? (ur ? QUESTIONS[failIdx]!.failUr : QUESTIONS[failIdx]!.failEn)
                       : ur ? "تمام شرائط پوری ہیں۔ یہ شخص مصارفِ زکوٰۃ (فقیر/مسکین) میں شامل ہے۔" : "All conditions are met; this person falls among the Zakat recipients (faqir/miskin)."}
                   </p>
                 </div>

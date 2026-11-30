@@ -684,7 +684,7 @@ export interface HomeCopy {
 export const homeCopy: Record<Lang, HomeCopy> = {
   en: {
     eyebrow: "Islamic calculators",
-    title: "Hanafi Calculators: Zakat, Haq Mehr, Fitrana, Ushr & Inheritance",
+    title: "What would you like to calculate? — Hanafi Islamic Calculators",
     intro: "Choose a calculator to begin. Each tool is available in English and Urdu.",
     zakatTitle: "Zakat Calculator",
     zakatDescription: "Calculate your Zakat step by step according to Hanafi jurisprudence.",
@@ -707,7 +707,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
   },
   ur: {
     eyebrow: "اسلامی کیلکولیٹرز",
-    title: "حنفی کیلکولیٹرز: زکوٰۃ، حقِ مہر، فطرانہ، عشر اور وراثت",
+    title: "آپ کیا حساب کرنا چاہتے ہیں؟ — فقہ حنفی کے اسلامی کیلکولیٹرز",
     intro: "شروع کرنے کے لیے کیلکولیٹر منتخب کریں۔ دونوں سہولیات اردو اور انگریزی میں دستیاب ہیں۔",
     zakatTitle: "زکوٰۃ کیلکولیٹر",
     zakatDescription: "فقہ حنفی کے مطابق مرحلہ وار اپنی زکوٰۃ کا درست حساب کریں۔",

@@ -72,7 +72,7 @@ function FaqPage() {
         <Accordion type="single" collapsible className="mt-6">
           {faqs.map((f) => (
             <AccordionItem key={f.id} value={f.id}>
-              <AccordionTrigger className="text-left">
+              <AccordionTrigger headingLevel="h2" className="text-left">
                 <span dir="ltr" className="text-left">
                   {f.question_en}
                   {f.question_ur ? (

@@ -11,3 +11,4 @@
 
 - Keep `/` as the calculator-selection page and each calculator on its own top-level route so navigation, SEO, and calculator logic remain independent.
 - Protect the app-hosted MCP server with the managed OAuth issuer and preserve validated same-origin consent return paths through every sign-in method, so external tools cannot bypass user authorization.
+- Keep accordion question headings semantic and configurable; use level-two headings for public FAQ questions while retaining level-three defaults elsewhere for a clear heading hierarchy.

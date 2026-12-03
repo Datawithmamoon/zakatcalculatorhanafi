@@ -1,0 +1,5 @@
+- [ ] Approve the article CMS and AdSense-ready architecture plan.
+- [ ] Add isolated article/category/tag data with admin-only writes and public published reads.
+- [ ] Build bilingual public article browsing, search, filters, article SEO, and dynamic sitemap entries.
+- [ ] Add secure admin article/category/tag editing, image uploads, previews, scheduling, and ad settings.
+- [ ] Add consent-gated article-only ad placements and privacy disclosure; verify key flows and mobile layout.

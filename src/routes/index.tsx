@@ -99,9 +99,16 @@ function HomePage() {
 
   return (
     <PublicShell>
-      <section className="py-4 text-center sm:py-8">
-        <p className="text-sm font-medium text-primary">{c.eyebrow}</p>
-        <h1 className="mt-2 text-3xl font-semibold text-foreground sm:text-4xl">{c.title}</h1>
+            <section className="py-5 text-center sm:py-8">
+        <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary sm:text-sm">
+          {c.eyebrow}
+        </span>
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
+          {lang === "ur" ? "آپ کیا حساب کرنا چاہتے ہیں؟" : "What would you like to calculate?"}
+        </h1>
+        <p className="mt-2 text-base font-semibold text-primary sm:text-lg">
+          {lang === "ur" ? "فقہ حنفی کے اسلامی کیلکولیٹرز" : "Hanafi Islamic Calculators"}
+        </p>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {c.intro}
         </p>

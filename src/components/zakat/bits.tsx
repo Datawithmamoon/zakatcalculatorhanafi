@@ -90,8 +90,8 @@ export function MoneyInput({
       <Label htmlFor={id} className="text-sm font-medium">
         {label}
       </Label>
-      <div className="relative">
-        <span className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-xs font-medium text-muted-foreground">
+            <div className="relative" dir="ltr">
+        <span className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-xs font-semibold text-muted-foreground">
           {t.currency}
         </span>
         <Input
@@ -115,7 +115,7 @@ export function MoneyInput({
             if (!error) setText(value ? String(value) : "");
           }}
           className={cn(
-            "ps-14 text-end tabular-nums min-h-11",
+            "ps-16 text-end tabular-nums min-h-11",
             error && "border-destructive focus-visible:ring-destructive/40",
           )}
         />

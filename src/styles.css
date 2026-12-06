@@ -333,3 +333,17 @@
     overflow: visible !important;
   }
 }
+/* Urdu typography and line-height fixes */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  line-height: 1.95 !important;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] label,
+[dir="rtl"] span,
+[dir="rtl"] button {
+  line-height: 2.1;
+}

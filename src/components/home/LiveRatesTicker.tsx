@@ -18,7 +18,7 @@ export function LiveRatesTicker({ lang }: { lang: "en" | "ur" }) {
   ];
   const time = p.fetchedAt ? new Date(p.fetchedAt).toLocaleTimeString(ur ? "ur-PK" : "en-PK", { hour: "2-digit", minute: "2-digit" }) : null;
   return (
-    <section aria-label={ur ? "لائیو ریٹس" : "Live rates"} className="mt-2 rounded-xl border border-gold/40 bg-card p-3 shadow-soft">
+    <section aria-label={ur ? "لائیو ریٹس" : "Live rates"} className="glass-card mt-3 rounded-xl border-gold/40 p-3.5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5 font-medium text-primary">
           <span className={`size-2 rounded-full ${p.error ? "bg-destructive" : "bg-primary"}`} aria-hidden />
@@ -35,8 +35,7 @@ export function LiveRatesTicker({ lang }: { lang: "en" | "ur" }) {
         {items.map((i) => (
           <div 
             key={i.label} 
-            className="flex min-h-[76px] flex-col justify-between rounded-lg bg-muted/50 p-2.5 text-center shadow-xs"
-          >
+            className="flex min-h-[76px] flex-col justify-between rounded-lg bg-white/40 dark:bg-white/5 border border-white/60 dark:border-white/10 p-2.5 text-center shadow-xs backdrop-blur-xs transition hover:border-gold/60">
             <dt className="text-xs font-medium text-muted-foreground leading-relaxed break-words">
               {i.label}
             </dt>

@@ -348,38 +348,44 @@
   line-height: 2.1;
 }
 /* ========================================================
-   Liquid Glass & Modern Animations Theme
+   Liquid Glass & Modern Animations Theme (Enhanced)
    ======================================================== */
 
-/* لیکوڈ گلاس کارڈ: شیشے جیسا تاثر، بلر اور بارڈر */
+/* لیکوڈ گلاس کارڈ: اصلی شیشے کا تاثر، چمک اور ریفلیکشن */
 .glass-card {
-  background: color-mix(in oklab, var(--card) 78%, transparent) !important;
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid color-mix(in oklab, var(--primary) 15%, transparent) !important;
-  box-shadow: 0 8px 32px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--card) 65%, transparent) 0%,
+    color-mix(in oklab, var(--card) 30%, transparent) 100%
+  ) !important;
+  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+  border: 1px solid color-mix(in oklab, #ffffff 60%, var(--primary) 25%) !important;
+  box-shadow: 
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.85),
+    0 12px 32px -4px color-mix(in oklab, var(--primary) 15%, transparent) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* کارڈ پر ہوور کرنے پر اوپر اٹھنا اور سنہری چمک */
+/* ہوور کرنے پر گلاس لہر اور سنہری چمک */
 .glass-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: color-mix(in oklab, var(--gold) 45%, transparent) !important;
-  box-shadow: 0 20px 40px -15px color-mix(in oklab, var(--primary) 20%, transparent);
+  transform: translateY(-6px) scale(1.015);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--card) 80%, transparent) 0%,
+    color-mix(in oklab, var(--card) 45%, transparent) 100%
+  ) !important;
+  border-color: color-mix(in oklab, var(--gold) 60%, #ffffff) !important;
+  box-shadow: 
+    inset 0 1px 3px 0 rgba(255, 255, 255, 0.95),
+    0 24px 48px -10px color-mix(in oklab, var(--primary) 25%, transparent) !important;
 }
 
-/* گلاس ہیڈر: اسکرول کرنے پر شیشے کی طرح پیچھے والی چیزیں بلر کرے */
-.glass-header {
-  background: color-mix(in oklab, var(--background) 75%, transparent) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
-}
-
-/* بیک گراؤنڈ پر مدہم روشنیاں (Ambient Glow) تاکہ شیشہ نظر آئے */
-body {
+/* کارڈز کے پیچھے رنگین لیکوڈ لہریں (Liquid Glow) */
+.surface-pattern {
   background-image: 
-    radial-gradient(circle at 10% 15%, color-mix(in oklab, var(--primary) 8%, transparent) 0%, transparent 40%),
-    radial-gradient(circle at 90% 85%, color-mix(in oklab, var(--gold) 10%, transparent) 0%, transparent 45%);
+    radial-gradient(circle at 15% 25%, color-mix(in oklab, var(--primary) 18%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 85% 40%, color-mix(in oklab, var(--gold) 22%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, color-mix(in oklab, var(--primary) 14%, transparent) 0%, transparent 50%) !important;
   background-attachment: fixed;
 }

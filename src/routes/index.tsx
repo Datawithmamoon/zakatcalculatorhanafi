@@ -117,7 +117,7 @@ function HomePage() {
       <LiveRatesTicker lang={lang} />
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <Card className="flex h-full flex-col border-primary/25 shadow-soft">
+        <Card className="glass-card flex h-full flex-col border-primary/30">
           <CardHeader>
             <span className="gradient-emerald mb-3 flex size-12 items-center justify-center rounded-xl text-primary-foreground">
               <Coins className="size-6" aria-hidden />
@@ -136,7 +136,7 @@ function HomePage() {
           </CardFooter>
         </Card>
 
-        <Card className="flex h-full flex-col border-gold/40 shadow-soft">
+        <Card className="glass-card flex h-full flex-col border-gold/50">
           <CardHeader>
             <span className="gradient-gold mb-3 flex size-12 items-center justify-center rounded-xl text-gold-foreground">
               <Scale className="size-6" aria-hidden />
@@ -157,7 +157,7 @@ function HomePage() {
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card className="flex h-full flex-col border-border shadow-soft">
+        <Card className="glass-card flex h-full flex-col border-primary/25">
           <CardHeader>
             <span className="gradient-emerald mb-3 flex size-12 items-center justify-center rounded-xl text-primary-foreground">
               <Wheat className="size-6" aria-hidden />
@@ -176,7 +176,7 @@ function HomePage() {
           </CardFooter>
         </Card>
 
-        <Card className="flex h-full flex-col border-border shadow-soft">
+        <Card className="glass-card flex h-full flex-col border-primary/25">
           <CardHeader>
             <span className="gradient-emerald mb-3 flex size-12 items-center justify-center rounded-xl text-primary-foreground">
               <Sprout className="size-6" aria-hidden />
@@ -195,7 +195,7 @@ function HomePage() {
           </CardFooter>
         </Card>
 
-        <Card className="flex h-full flex-col border-border shadow-soft">
+        <Card className="glass-card flex h-full flex-col border-primary/25">
           <CardHeader>
             <span className="gradient-emerald mb-3 flex size-12 items-center justify-center rounded-xl text-primary-foreground">
               <Users className="size-6" aria-hidden />
@@ -214,7 +214,7 @@ function HomePage() {
           </CardFooter>
         </Card>
 
-        <Card className="flex h-full flex-col border-gold/40 shadow-soft">
+        <Card className="glass-card flex h-full flex-col border-gold/50">
           <CardHeader>
             <span className="gradient-gold mb-3 flex size-12 items-center justify-center rounded-xl text-gold-foreground">
               <HandCoins className="size-6" aria-hidden />

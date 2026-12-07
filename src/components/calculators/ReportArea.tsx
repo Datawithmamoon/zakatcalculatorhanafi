@@ -161,13 +161,14 @@ export function ReportArea({
 
   return (
     <>
-      <div ref={ref} data-report-clone dir={ur ? "rtl" : "ltr"}>
-        <div className="report-header mb-4 hidden border-b pb-3">
-          <p className="text-lg font-semibold text-foreground">{title}</p>
-          <p className="text-xs text-muted-foreground">
-            {generatedAt ? `${generatedAt} — ` : ""}zakatcalculatorhanafi.lovable.app
-          </p>
-        </div>
+              <div className="report-header mb-4 hidden border-b pb-3 items-center gap-3">
+          <img src="/logo.webp" alt="Logo" className="size-12 rounded-md object-contain" />
+          <div>
+            <p className="text-lg font-semibold text-foreground">{title}</p>
+            <p className="text-xs text-muted-foreground">
+              {generatedAt ? `${generatedAt} — ` : ""}zakatcalculatorhanafi.lovable.app
+            </p>
+          </div>
         {children}
       </div>
       <div className="no-print mt-4 flex flex-wrap gap-3">

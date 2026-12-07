@@ -82,13 +82,12 @@ function AuthPage() {
   return (
     <main className="surface-pattern flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-sm space-y-6 rounded-2xl border bg-card p-6 shadow-elevated">
-        <div className="space-y-1 text-center">
-          <span
-            className="gradient-gold mx-auto flex size-11 items-center justify-center rounded-xl text-lg font-bold text-gold-foreground"
-            aria-hidden
-          >
-            ۞
-          </span>
+                <div className="space-y-1 text-center">
+          <img
+            src="/logo.webp"
+            alt="Zakat Pro"
+            className="mx-auto size-12 rounded-2xl object-contain shadow-md bg-white/10 p-1"
+          />
           <h1 className="text-xl font-semibold tracking-tight">
             {mode === "signin" ? "Sign in" : "Create account"}
           </h1>

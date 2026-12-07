@@ -69,10 +69,17 @@ function AdminPage() {
   return (
     <div className="surface-pattern min-h-screen bg-background">
       <header className="gradient-emerald text-primary-foreground">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <div>
-            <h1 className="text-base font-semibold">Admin panel</h1>
-            <p className="text-xs opacity-85">{user?.email}</p>
+                <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo.webp"
+              alt="Zakat Pro"
+              className="size-9 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
+            />
+            <div>
+              <h1 className="text-base font-semibold">Admin panel</h1>
+              <p className="text-xs opacity-85">{user?.email}</p>
+            </div>
           </div>
           <div className="flex gap-2">
             <Button size="sm" variant="secondary" asChild>

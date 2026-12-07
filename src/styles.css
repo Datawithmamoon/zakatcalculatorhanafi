@@ -347,3 +347,39 @@
 [dir="rtl"] button {
   line-height: 2.1;
 }
+/* ========================================================
+   Liquid Glass & Modern Animations Theme
+   ======================================================== */
+
+/* لیکوڈ گلاس کارڈ: شیشے جیسا تاثر، بلر اور بارڈر */
+.glass-card {
+  background: color-mix(in oklab, var(--card) 78%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid color-mix(in oklab, var(--primary) 15%, transparent) !important;
+  box-shadow: 0 8px 32px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* کارڈ پر ہوور کرنے پر اوپر اٹھنا اور سنہری چمک */
+.glass-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: color-mix(in oklab, var(--gold) 45%, transparent) !important;
+  box-shadow: 0 20px 40px -15px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+/* گلاس ہیڈر: اسکرول کرنے پر شیشے کی طرح پیچھے والی چیزیں بلر کرے */
+.glass-header {
+  background: color-mix(in oklab, var(--background) 75%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+/* بیک گراؤنڈ پر مدہم روشنیاں (Ambient Glow) تاکہ شیشہ نظر آئے */
+body {
+  background-image: 
+    radial-gradient(circle at 10% 15%, color-mix(in oklab, var(--primary) 8%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, color-mix(in oklab, var(--gold) 10%, transparent) 0%, transparent 45%);
+  background-attachment: fixed;
+}

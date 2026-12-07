@@ -113,7 +113,7 @@ export interface Dict {
 
 const en: Dict = {
   dir: "ltr",
-  appName: "Hanafi Zakat Calculator",
+  appName: "Zakat Calculator Hanafi",
   tagline: "Calculate your Zakat precisely according to Hanafi jurisprudence.",
   start: "Start calculation",
   next: "Next",
@@ -635,7 +635,7 @@ export interface SiteCopy {
 
 export const siteCopy: Record<Lang, SiteCopy> = {
   en: {
-    appName: "Hanafi Zakat Calculator",
+    appName: "Zakat Calculator Hanafi",
     navCalculator: "Calculator",
     navGuide: "Guide",
     navFaq: "FAQ",

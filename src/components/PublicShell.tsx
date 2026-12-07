@@ -70,13 +70,13 @@ export function PublicShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-primary/20 gradient-emerald text-primary-foreground shadow-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           {/* Logo */}
+                    {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
-            <span
-              className="gradient-gold flex size-9 items-center justify-center rounded-xl text-lg font-bold text-gold-foreground shadow-sm"
-              aria-hidden
-            >
-              ۞
-            </span>
+            <img
+              src="/logo.webp"
+              alt="Zakat Pro"
+              className="size-9 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
+            />
             <span className="text-base font-bold sm:text-lg">{c.appName}</span>
           </Link>
 

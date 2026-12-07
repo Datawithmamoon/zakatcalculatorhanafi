@@ -67,7 +67,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
   return (
     <div className={`surface-pattern min-h-screen bg-background text-foreground ${urdu ? "font-urdu" : ""}`}>
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-primary/20 gradient-emerald text-primary-foreground shadow-md">
+      <header className="sticky top-0 z-40 border-b border-white/20 bg-emerald-950/75 text-primary-foreground shadow-md backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           {/* Logo */}
                     {/* Logo */}
@@ -102,9 +102,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
                 <ChevronDown className={`size-4 transition-transform duration-200 ${calcDropdownOpen ? "rotate-180" : ""}`} />
               </button>
 
-              {calcDropdownOpen && (
+                            {calcDropdownOpen && (
                 <div 
-                  className={`absolute ${urdu ? "right-0 text-right" : "left-0 text-left"} mt-2 w-72 rounded-xl bg-card p-2 text-foreground shadow-xl ring-1 ring-black/10`}
+                  className={`absolute ${urdu ? "right-0 text-right" : "left-0 text-left"} mt-2 w-72 rounded-2xl glass-card p-2 text-foreground shadow-2xl ring-1 ring-white/50 backdrop-blur-xl`}
                 >
                   {calculators.map((calc) => {
                     const Icon = calc.icon;
@@ -169,9 +169,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Mobile Slide-down Menu */}
+                {/* Mobile Slide-down Menu */}
         {mobileMenuOpen && (
-          <div className="border-t border-white/15 bg-primary/95 px-4 py-4 text-primary-foreground md:hidden backdrop-blur-md">
+          <div className="border-t border-white/15 bg-emerald-950/85 px-4 py-4 text-primary-foreground md:hidden backdrop-blur-xl">
             <div className="flex flex-col gap-1 text-sm font-medium">
               <Link
                 to="/"

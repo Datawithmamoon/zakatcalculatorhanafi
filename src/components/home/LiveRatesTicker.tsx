@@ -31,11 +31,18 @@ export function LiveRatesTicker({ lang }: { lang: "en" | "ur" }) {
           </button>
         </span>
       </div>
-      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {items.map((i) => (
-          <div key={i.label} className="min-w-0 rounded-lg bg-muted/50 p-2 text-center">
-            <dt className="truncate text-xs text-muted-foreground">{i.label}</dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground" dir="ltr">{fmt(i.v || null)}</dd>
+          <div 
+            key={i.label} 
+            className="flex min-h-[76px] flex-col justify-between rounded-lg bg-muted/50 p-2.5 text-center shadow-xs"
+          >
+            <dt className="text-xs font-medium text-muted-foreground leading-relaxed break-words">
+              {i.label}
+            </dt>
+            <dd className="mt-1 text-sm font-bold text-foreground tracking-tight" dir="ltr">
+              {fmt(i.v || null)}
+            </dd>
           </div>
         ))}
       </dl>

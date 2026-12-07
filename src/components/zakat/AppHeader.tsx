@@ -8,13 +8,12 @@ export function AppHeader() {
   return (
     <header className="no-print gradient-emerald text-primary-foreground">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <div className="flex items-center gap-3">
-          <span
-            className="gradient-gold flex size-10 items-center justify-center rounded-xl text-lg font-bold text-gold-foreground"
-            aria-hidden
-          >
-            ۞
-          </span>
+                <div className="flex items-center gap-3">
+          <img
+            src="/logo.webp"
+            alt="Zakat Pro"
+            className="size-10 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
+          />
           <div>
             <p className="text-base font-semibold leading-tight">{t.appName}</p>
             <p className="text-xs opacity-85">{t.tagline}</p>

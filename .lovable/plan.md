@@ -1,24 +1,21 @@
-# اسلامی آرٹیکلز CMS اور AdSense تیاری
+# Version 2.0 and Push Notifications
 
-## موجودہ ڈھانچا
-- عوامی گائیڈ اور FAQ پہلے سے الگ موجود ہیں؛ ایڈمن سائن اِن، ایڈمن رول، اور RLS بھی موجود ہیں۔ موجودہ گائیڈ ڈیٹا، زکوٰۃ/دیگر کیلکولیٹرز، اکاؤنٹس یا حسابی قواعد تبدیل نہیں ہوں گے۔
-- آرٹیکل کے لیے علیحدہ صفحات/فہرست، مسودہ و شیڈول، زمرے/ٹیگز، تصویری اپ لوڈ اور ایڈسینس کنفیگریشن ابھی موجود نہیں۔
-- موجودہ ڈیزائن سسٹم، Supabase کلائنٹ/Cloud، ایڈمن رول، اور UI اجزاء ہی استعمال ہوں گے؛ نئی پیکیج dependency درکار نہیں۔
+## User-facing changes
+- Restore the calculator result area that is currently hidden by the PDF-only header markup; do not change any calculation rules.
+- Label the current release as version 2.0 in the shared site footer and app metadata, while keeping the installed app's identity and launch address stable.
+- Add a bilingual, voluntary notification enable/disable control and a bilingual admin screen for sending a title and message to opted-in users.
+- Use the selected audience policy from the open question before designing subscription ownership or database access.
 
-## مجوزہ ڈیٹابیس تبدیلیاں — منظوری سے پہلے واضح خاکہ
-1. نئی `articles` جدول: منفرد `slug`؛ انگریزی/اردو عنوان، خلاصہ اور مکمل متن؛ `category_id`؛ نمایاں تصویر کا اسٹوریج پاتھ اور متبادل متن؛ مآخذ/حوالہ جات؛ `author_id` (صرف UUID، `auth.users` سے نیا foreign key نہیں) اور عوامی `author_name`؛ `status` (`draft`, `published`, `scheduled`)؛ `scheduled_at`, `published_at`, `created_at`, `updated_at`۔
-2. نئی `article_categories` اور `article_tags` جدولیں (دونوں زبانوں کے نام، منفرد slug)، اور کئی ٹیگز جوڑنے کے لیے `article_tag_assignments`۔ زمرہ حذف ہونے پر آرٹیکل برقرار رہے گا؛ آرٹیکل حذف ہونے پر صرف اس کے ٹیگ روابط ختم ہوں گے۔
-3. موجودہ `app_settings` میں اشتہارات کا عالمی سوئچ، خالی Publisher ID، اور آرٹیکل صفحے کے اوپر/نیچے کے الگ سوئچ اور خالی Slot IDs؛ تمام defaults بند/خالی ہوں گے۔ موجودہ calculator settings اور ریکارڈز نہیں بدلیں گے۔
-4. نئی `article-images` storage bucket: عوامی صرف پڑھنے کے لیے، اپ لوڈ/ترمیم/حذف صرف ایڈمن؛ تصویروں پر 5 MB حد اور عام image MIME types۔ کوئی موجودہ فائل یا ڈیٹا نہیں ہٹے گا۔
-5. ہر نئی جدول میں grants اور RLS: draft/مستقبل کے scheduled آرٹیکلز صرف ایڈمن دیکھ/تبدیل کر سکیں گے؛ عوام کو صرف شائع شدہ یا مقررہ وقت آ چکے آرٹیکلز پڑھنے کی اجازت ہوگی۔ زمرے/ٹیگز کے عوامی reads محدود اور تمام تبدیلیاں ایڈمن تک محدود ہوں گی۔
+## Technical approach
+- Use Firebase Cloud Messaging for web push, with its dedicated messaging worker; do not add app-shell caching or offline behavior.
+- Link the Firebase messaging connector before wiring delivery. Keep Firebase credentials server-only; only public web registration settings may reach the browser.
+- Add a narrowly scoped push-subscription table and RLS/grants matching the selected audience. Send notifications only from authenticated server functions that independently verify the admin role.
+- Retain current calculator logic and ensure the PDF report header stays export-only.
 
-## کام کے مراحل
-- عوامی `/articles` فہرست، زبان کے مطابق تلاش/زمرہ فلٹر، اور `/articles/$slug` مضمون؛ ہر مضمون کے لیے منفرد title/description، canonical، OG/Twitter metadata، Article JSON-LD، مآخذ، مصنف اور شائع ہونے کی تاریخ۔
-- موجودہ Admin panel میں مضامین/زمرے/ٹیگز کے انتظام، draft/publish/schedule، featured image upload، preview، اور فہرست/اسٹیٹس فلٹرز۔ موجودہ ایڈمن رول اور ڈیٹابیس RLS دونوں authorization نافذ کریں گے۔
-- دوبارہ استعمال ہونے والے responsive اشتہاری اجزاء صرف آرٹیکل صفحات پر؛ کوئی اشتہار یا Google script نہیں چلے گا جب تک ایڈمن اصل Publisher/Slot IDs نہ دے، placement آن نہ کرے، اور صارف کی رضامندی نہ ہو۔ Privacy Policy میں اشتہارات/رضامندی کی وضاحت شامل ہوگی۔
-- موجودہ sitemap میں صرف عوامی طور پر قابلِ رسائی آرٹیکلز شامل ہوں گے؛ موجودہ robots.txt برقرار رہے گا کیونکہ وہ آرٹیکلز کی اجازت پہلے ہی دیتا ہے۔
-- Typecheck/build log، متعلقہ ٹیسٹ، ایڈمن کے بغیر/ساتھ رسائی، scheduled visibility، sitemap اور موبائل صفحہ کی جانچ۔
+## Verification
+- Recheck calculator result visibility and preserve the existing calculation test suite.
+- Verify the notification consent flow, admin-only broadcast guard, bilingual display, and supported-browser/preview limitations.
+- Check current build diagnostics and test the public page at desktop and mobile widths.
 
-## حدود
-- اشتہارات ڈیفالٹ بند رہیں گے؛ کوئی فرضی publisher ID یا فعال placeholder نہیں ہوگا۔ یہ رضامندی کی بنیادی تیاری ہے، Google-certified CMP یا AdSense اکاؤنٹ منظوری نہیں؛ متعلقہ خطوں میں اشتہارات سے پہلے certified CMP درکار ہو سکتا ہے۔
-- موجودہ زکوٰۃ/حنفی حسابی منطق، موجودہ تعلیمی مواد اور authentication میں کوئی تبدیلی نہیں۔
+## Dependency
+- Firebase Cloud Messaging must be connected by the project owner before actual delivery can be verified.

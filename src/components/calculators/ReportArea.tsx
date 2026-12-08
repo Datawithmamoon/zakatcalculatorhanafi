@@ -161,16 +161,19 @@ export function ReportArea({
 
   return (
     <>
-              <div className="report-header mb-4 hidden border-b pb-3 items-center gap-3">
-          <img src="/logo.webp" alt="Logo" className="size-12 rounded-md object-contain" />
+      <div ref={ref} dir={ur ? "rtl" : "ltr"} className="space-y-4">
+        <div className="report-header mb-4 hidden border-b pb-3 items-center gap-3">
+          <img src="/logo.webp?v=2.0" alt="Logo" className="size-12 rounded-md object-contain" />
           <div>
             <p className="text-lg font-semibold text-foreground">{title}</p>
             <p className="text-xs text-muted-foreground">
               {generatedAt ? `${generatedAt} — ` : ""}zakatcalculatorhanafi.lovable.app
             </p>
           </div>
+        </div>
         {children}
       </div>
+
       <div className="no-print mt-4 flex flex-wrap gap-3">
         <Button className="min-h-11" onClick={doPrint}>
           <Printer className="size-4" aria-hidden /> {ur ? "پرنٹ" : "Print"}

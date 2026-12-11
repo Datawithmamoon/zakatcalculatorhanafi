@@ -14,13 +14,18 @@ export const Route = createFileRoute("/guide")({
   head: ({ loaderData }) => {
     const items = (loaderData?.items ?? []) as PublicEdu[];
     return {
-      meta: [
+            meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: `${SITE}/guide` },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { property: "og:image", content: `${SITE}/logo.webp` },
+        { name: "twitter:image", content: `${SITE}/logo.webp` },
       ],
       links: [{ rel: "canonical", href: `${SITE}/guide` }],
       scripts: [
@@ -34,8 +39,8 @@ export const Route = createFileRoute("/guide")({
             inLanguage: "en",
             mainEntityOfPage: `${SITE}/guide`,
             articleSection: items.map((i: PublicEdu) => i.title_en),
-            author: { "@type": "Organization", name: "Hanafi Zakat Calculator" },
-            publisher: { "@type": "Organization", name: "Hanafi Zakat Calculator" },
+            author: { "@type": "Organization", name: "Zakat Calculator Hanafi", url: SITE },
+            publisher: { "@type": "Organization", name: "Zakat Calculator Hanafi", url: SITE, logo: `${SITE}/logo.webp` },
           }),
         },
         {
@@ -62,6 +67,15 @@ function GuidePage() {
 
   return (
     <PublicShell>
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <Link to="/" className="transition-colors hover:text-primary">
+          {lang === "ur" ? "ہوم" : "Home"}
+        </Link>
+        <span className="opacity-60">/</span>
+        <span className="font-medium text-foreground">
+          {lang === "ur" ? "رہنمائی" : "Guide"}
+        </span>
+      </nav>
       <h1 className="text-2xl font-semibold text-foreground">{c.guideTitle}</h1>
       <p className="mt-2 text-sm text-muted-foreground">{c.guideIntro}</p>
 

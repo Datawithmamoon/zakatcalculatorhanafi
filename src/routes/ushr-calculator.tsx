@@ -17,7 +17,6 @@ const description =
 const EduBlock = lazy(() =>
   import("@/components/calculators/bits").then((m) => ({ default: m.EduBlock })),
 );
-);
 
 export const Route = createFileRoute("/ushr-calculator")({
   head: () => ({

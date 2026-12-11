@@ -19,7 +19,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const title = "Admin Panel — Hanafi Zakat Calculator";
+const title = "Admin Panel — Zakat Calculator Hanafi";
 const description =
   "Manage gold and silver prices, currency exchange rates, Nisab thresholds, FAQs and educational content for the Hanafi Zakat Calculator.";
 
@@ -74,7 +74,7 @@ function AdminPage() {
           <div className="flex items-center gap-3">
             <img
               src="/logo.webp"
-              alt="Zakat Pro"
+              alt="Zakat Calculator Hanafi"
               className="size-9 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
             />
             <div>

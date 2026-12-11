@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { ArrowLeft, LogIn } from "lucide-react";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 
-const title = "Admin Sign In — Hanafi Zakat Calculator";
+const title = "Admin Sign In — Zakat Calculator Hanafi";
 const description =
   "Sign in to manage gold and silver prices, currency rates, Nisab settings, FAQs and educational content for the Hanafi Zakat Calculator.";
 
@@ -85,7 +85,7 @@ function AuthPage() {
                 <div className="space-y-1 text-center">
           <img
             src="/logo.webp"
-            alt="Zakat Pro"
+            alt="Zakat Calculator Hanafi"
             className="mx-auto size-12 rounded-2xl object-contain shadow-md bg-white/10 p-1"
           />
           <h1 className="text-xl font-semibold tracking-tight">

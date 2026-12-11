@@ -38,7 +38,7 @@ export const Route = createFileRoute("/zakat-calculator")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "Hanafi Zakat Calculator",
+          name: "Zakat Calculator Hanafi",
           url: SITE + "/zakat-calculator",
           applicationCategory: "FinanceApplication",
           operatingSystem: "Any",
@@ -85,8 +85,8 @@ function Shell() {
             {lang === "ur" ? "زکوٰۃ کیلکولیٹر" : "Zakat Calculator"}
           </span>
         </nav>
-        <h1 className="sr-only">
-          Hanafi Zakat Calculator — calculate Zakat online with live gold and silver rates
+        <h1 className="mb-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+         {lang === "ur" ? "آن لائن زکوٰۃ کیلکولیٹر (حنفی)" : "Hanafi Zakat Calculator Online"}
         </h1>
         <Wizard />
       </main>

@@ -106,7 +106,9 @@ function HomePage() {
           {c.eyebrow}
         </span>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {lang === "ur" ? "آپ کیا حساب کرنا چاہتے ہیں؟" : "What would you like to calculate?"}
+          {lang === "ur" 
+            ? "زکوٰۃ کیلکولیٹر حنفی — اسلامی مالیاتی اور وراثت کیلکولیٹرز" 
+            : "Zakat Calculator Hanafi – Islamic Finance & Inheritance Calculators"}
         </h1>
         <p className="mt-2 text-base font-semibold text-primary sm:text-lg">
           {lang === "ur" ? "فقہ حنفی کے اسلامی کیلکولیٹرز" : "Hanafi Islamic Calculators"}

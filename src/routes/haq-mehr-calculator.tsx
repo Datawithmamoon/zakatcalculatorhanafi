@@ -9,12 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Haq Mehr Calculator — Live Silver Rate | English & Urdu";
+const title = "Haq Mehr Calculator — Live Silver Rate | Zakat Calculator Hanafi";
 const description =
   "Calculate the value of Haq Mehr based on the current live Silver price. Enter the silver weight in grams and view the amount in PKR or any major world currency.";
 
 const EduBlock = lazy(() =>
   import("@/components/calculators/bits").then((m) => ({ default: m.EduBlock })),
+);
 );
 
 export const Route = createFileRoute("/haq-mehr-calculator")({
@@ -30,6 +31,8 @@ export const Route = createFileRoute("/haq-mehr-calculator")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/haq-mehr-calculator` }],
         scripts: [

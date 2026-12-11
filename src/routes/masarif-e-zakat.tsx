@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLangPref } from "@/lib/zakat/useLangPref";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Masarif-e-Zakat Checker — Who Can Receive Zakat? (Hanafi)";
+const title = "Masarif-e-Zakat Checker — Who Can Receive Zakat? | Zakat Calculator Hanafi";
 const description =
   "Check in English or Urdu whether a person is eligible to receive Zakat under Hanafi fiqh: Muslim, non-Hashimi, not a direct relative or spouse, below Nisab, with full ownership (Tamleek).";
 
@@ -23,6 +23,8 @@ export const Route = createFileRoute("/masarif-e-zakat")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/masarif-e-zakat` }],
     scripts: [

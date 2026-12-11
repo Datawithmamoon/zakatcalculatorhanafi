@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { InheritanceSpecial } from "@/components/calculators/InheritanceSpecial";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Islamic Inheritance Calculator (Faraid) — Hanafi | English & Urdu";
+const title = "Islamic Inheritance Calculator (Faraid) — Hanafi | Zakat Calculator Hanafi";
 const description =
   "Free Hanafi inheritance calculator: divide an estate between spouse, children, parents, grandparents and siblings with correct Quranic shares, 'Awl and Radd, in English or Urdu.";
 
@@ -32,6 +32,8 @@ export const Route = createFileRoute("/inheritance-calculator")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/inheritance-calculator` }],
         scripts: [

@@ -10,12 +10,13 @@ import { useSettings } from "@/lib/settings";
 import { Label } from "@/components/ui/label";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Ushr Calculator (Agricultural Zakat) — Hanafi | English & Urdu";
+const title = "Ushr Calculator — Hanafi Agricultural Zakat | Zakat Calculator Hanafi";
 const description =
   "Free Ushr calculator on Hanafi fiqh: 10% on rain-fed land and 5% on irrigated land, due at harvest with no Nisab or Hawl. Calculate agricultural Zakat in English or Urdu.";
 
 const EduBlock = lazy(() =>
   import("@/components/calculators/bits").then((m) => ({ default: m.EduBlock })),
+);
 );
 
 export const Route = createFileRoute("/ushr-calculator")({
@@ -31,6 +32,8 @@ export const Route = createFileRoute("/ushr-calculator")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/ushr-calculator` }],
         scripts: [

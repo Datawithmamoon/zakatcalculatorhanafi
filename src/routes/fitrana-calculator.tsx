@@ -9,7 +9,7 @@ import { useLangPref } from "@/lib/zakat/useLangPref";
 import { useSettings } from "@/lib/settings";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Fitrana Calculator (Sadaqat al-Fitr) — Hanafi | English & Urdu";
+const title = "Fitrana Calculator — Hanafi Sadaqat al-Fitr | Zakat Calculator Hanafi";
 const description =
   "Free Fitrana calculator based on Hanafi fiqh: half a sa' of wheat per person. Work out Sadaqat al-Fitr for your whole household in seconds, in English or Urdu.";
 
@@ -30,6 +30,8 @@ export const Route = createFileRoute("/fitrana-calculator")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/fitrana-calculator` }],
         scripts: [

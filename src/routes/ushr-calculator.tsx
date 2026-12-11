@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
 import { PublicShell } from "@/components/PublicShell";
 import { ReportArea } from "@/components/calculators/ReportArea";
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/ushr-calculator")({
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: `${SITE}/ushr-calculator` }],
-    scripts: [
+        scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -46,6 +46,17 @@ export const Route = createFileRoute("/ushr-calculator")({
           inLanguage: ["en", "ur"],
           description,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Ushr Calculator", item: `${SITE}/ushr-calculator` },
+          ],
         }),
       },
     ],
@@ -87,6 +98,13 @@ function UshrPage() {
 
   return (
     <PublicShell>
+            <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <Link to="/" className="transition-colors hover:text-primary">
+          {lang === "ur" ? "ہوم" : "Home"}
+        </Link>
+        <span className="opacity-60">/</span>
+        <span className="font-medium text-foreground">{c.ushrTitle}</span>
+      </nav>
       <h1 className="text-2xl font-semibold text-foreground">{c.ushrTitle}</h1>
       <p className="mt-2 text-sm text-muted-foreground">{c.ushrIntro}</p>
 

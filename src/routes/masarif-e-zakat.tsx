@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
@@ -25,6 +25,33 @@ export const Route = createFileRoute("/masarif-e-zakat")({
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: `${SITE}/masarif-e-zakat` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Masarif-e-Zakat Checker",
+          url: `${SITE}/masarif-e-zakat`,
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "Any",
+          inLanguage: ["en", "ur"],
+          description,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Masarif-e-Zakat Checker", item: `${SITE}/masarif-e-zakat` },
+          ],
+        }),
+      },
+    ],
   }),
   component: MasarifPage,
 });
@@ -66,6 +93,13 @@ function MasarifPage() {
 
   return (
     <PublicShell>
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <Link to="/" className="transition-colors hover:text-primary">
+          {ur ? "ہوم" : "Home"}
+        </Link>
+        <span className="opacity-60">/</span>
+        <span className="font-medium text-foreground">{ur ? "مصارفِ زکوٰۃ چیکر" : "Zakat Eligibility Checker"}</span>
+      </nav>
       <section className="py-4 text-center">
         <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">{ur ? "مصارفِ زکوٰۃ چیکر" : "Zakat Eligibility Checker"}</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">

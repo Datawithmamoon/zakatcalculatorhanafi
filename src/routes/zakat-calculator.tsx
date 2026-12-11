@@ -71,11 +71,20 @@ export const Route = createFileRoute("/zakat-calculator")({
 
 
 function Shell() {
-  const { t } = useZakat();
+  const { t, lang } = useZakat();
   return (
     <div className="surface-pattern min-h-screen bg-background">
       <AppHeader />
       <main className="mx-auto max-w-3xl px-4 py-8">
+                <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+          <Link to="/" className="transition-colors hover:text-primary">
+            {lang === "ur" ? "ہوم" : "Home"}
+          </Link>
+          <span className="opacity-60">/</span>
+          <span className="font-medium text-foreground">
+            {lang === "ur" ? "زکوٰۃ کیلکولیٹر" : "Zakat Calculator"}
+          </span>
+        </nav>
         <h1 className="sr-only">
           Hanafi Zakat Calculator — calculate Zakat online with live gold and silver rates
         </h1>

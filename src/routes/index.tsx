@@ -16,9 +16,9 @@ import { LiveRatesTicker } from "@/components/home/LiveRatesTicker";
 import { InstallAppButton } from "@/components/home/InstallAppButton";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Islamic Calculators — Zakat, Haq Mehr & More | English & Urdu";
+const title = "Zakat Calculator Hanafi – Online Hanafi Zakat & Islamic Calculators";
 const description =
-  "Choose a Hanafi calculator: Zakat, Haq Mehr, Fitrana, Ushr or Inheritance. Calculate in English or Urdu using live gold, silver and currency rates.";
+  "Free and accurate Hanafi Islamic calculators: calculate Zakat with live gold & silver rates, Fitrana, Ushr, Haq Mehr, and Quranic inheritance (Faraid) in English and Urdu.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,6 +33,8 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/` }],
     scripts: [

@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { HomeSeoContent } from "@/components/home/HomeSeoContent";
 import { homeCopy } from "@/lib/zakat/i18n";
 import { useLangPref } from "@/lib/zakat/useLangPref";
 import { LiveRatesTicker } from "@/components/home/LiveRatesTicker";
@@ -101,7 +102,7 @@ function HomePage() {
 
   return (
     <PublicShell>
-            <section className="py-5 text-center sm:py-8">
+      <section className="py-5 text-center sm:py-8">
         <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary sm:text-sm">
           {c.eyebrow}
         </span>
@@ -241,6 +242,9 @@ function HomePage() {
       </div>
 
       <InstallAppButton lang={lang} />
+      {/* جامع ریسرچ پیپر اور فقہی مواد */}
+      <HomeSeoContent lang={lang} />
     </PublicShell>
   );
 }
+

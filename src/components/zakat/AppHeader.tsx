@@ -11,7 +11,7 @@ export function AppHeader() {
                 <div className="flex items-center gap-3">
           <img
             src="/logo.webp"
-            alt="Zakat Pro"
+            alt="Zakat Calculator Hanafi"
             className="size-10 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
           />
           <div>

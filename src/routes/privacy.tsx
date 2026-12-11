@@ -2,21 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { EnglishBlock, PublicShell } from "@/components/PublicShell";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Privacy Policy — Hanafi Zakat Calculator";
+const title = "Privacy Policy — Zakat Calculator Hanafi";
 const description =
   "How the Hanafi Zakat Calculator handles your data: calculations stay in your browser, no financial figures are uploaded, and no personal data is sold.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
-    meta: [
+        meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: `${SITE}/privacy` },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/privacy` }],
   }),
@@ -27,6 +30,11 @@ function PrivacyPage() {
   return (
     <PublicShell>
       <EnglishBlock>
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <Link to="/" className="transition-colors hover:text-primary">Home</Link>
+        <span className="opacity-60">/</span>
+        <span className="font-medium text-foreground">Privacy Policy</span>
+      </nav>
       <h1 className="text-2xl font-semibold text-foreground">Privacy Policy</h1>
       <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>

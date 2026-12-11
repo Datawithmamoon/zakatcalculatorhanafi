@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { EnglishBlock, PublicShell } from "@/components/PublicShell";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
-const title = "Disclaimer — Hanafi Zakat Calculator";
+const title = "Disclaimer — Zakat Calculator Hanafi";
 const description =
   "This Zakat calculator follows Hanafi jurisprudence and is intended for educational purposes. For complex cases consult a qualified Hanafi Mufti.";
 
@@ -17,6 +17,8 @@ export const Route = createFileRoute("/disclaimer")({
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      { property: "og:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/disclaimer` }],
   }),
@@ -27,6 +29,11 @@ function DisclaimerPage() {
   return (
     <PublicShell>
       <EnglishBlock>
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <Link to="/" className="transition-colors hover:text-primary">Home</Link>
+        <span className="opacity-60">/</span>
+        <span className="font-medium text-foreground">Disclaimer</span>
+      </nav>
       <h1 className="text-2xl font-semibold text-foreground">Disclaimer</h1>
       <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>This calculator follows Hanafi jurisprudence.</p>

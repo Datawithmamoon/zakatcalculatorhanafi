@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
 import { PublicShell } from "@/components/PublicShell";
 import { ReportArea } from "@/components/calculators/ReportArea";
-import { CheckField, NumField, useMoneyFormat } from "@/components/calculators/bits";
+import { CheckField, NumField, ResultRow, useMoneyFormat } from "@/components/calculators/bits";
 import { calculateInheritance, emptyHeirs, type HeirsInput } from "@/lib/calculators/inheritance";
 import { calcCopy } from "@/lib/calculators/copy";
 import { useLangPref } from "@/lib/zakat/useLangPref";
@@ -319,6 +319,9 @@ function InheritancePage() {
       <ReportArea ur={ur} title={c.inheritanceTitle} filename="inheritance" shareText={`${c.inheritanceTitle} — ${c.totalDistributed}: ${money(result.distributed)}`}>
       <section className="mt-6 rounded-2xl border bg-card p-4 shadow-soft sm:p-6" aria-live="polite">
         <h2 className="mb-3 text-base font-semibold text-foreground">{c.result}</h2>
+        <div className="mb-3">
+          <ResultRow label={c.estate} value={money(deferredHeirs.estate)} strong />
+        </div>
         {result.shares.length === 0 ? (
           <p className="text-sm text-muted-foreground">{c.noHeirs}</p>
         ) : (

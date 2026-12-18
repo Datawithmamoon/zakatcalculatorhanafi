@@ -1,8 +1,5 @@
 import { useMemo } from "react";
 import {
-  Download,
-  Printer,
-  Share2,
   RotateCcw,
   Pencil,
   CircleCheckBig,
@@ -13,7 +10,8 @@ import {
 } from "lucide-react";
 import { calculateZakat } from "@/lib/zakat/engine";
 import { buildPayload, toCsv, fileStamp } from "@/lib/zakat/export";
-import { saveBlob, shareContent, printOrFallback } from "@/lib/platform";
+import { saveBlob } from "@/lib/platform";
+import { ReportArea } from "@/components/calculators/ReportArea";
 
 import type { PresetId } from "@/lib/zakat/presets";
 import { useZakat } from "./context";
@@ -40,17 +38,6 @@ export function ResultsView({
       preset: presetId ?? "custom",
       priceSource: settings?.price_source ?? "manual",
     });
-
-  // jsPDF is heavy: load it only when the user actually exports or shares.
-  const pdfBlob = async (): Promise<Blob> => {
-    const { generateZakatPdf } = await import("@/lib/zakat/pdf");
-    return generateZakatPdf(r, {
-      currency: t.currency,
-      preset: presetId ?? "custom",
-      priceSource: settings?.price_source ?? "manual",
-      appName: "Hanafi Zakat Calculator",
-    }).output("blob") as Blob;
-  };
 
   const withToast = async (fn: () => Promise<unknown>, ok: string) => {
     try {
@@ -81,14 +68,6 @@ export function ResultsView({
       "CSV",
     );
 
-  const exportPdf = () =>
-    withToast(async () => saveBlob(`zakat-${fileStamp()}.pdf`, await pdfBlob()), "PDF");
-
-  const doPrint = () =>
-    printOrFallback(async () => {
-      await saveBlob(`zakat-${fileStamp()}.pdf`, await pdfBlob());
-    });
-
   const rows: Array<[string, number]> = [
     [t.results.gold ?? "", r.goldValue],
     [t.results.silver ?? "", r.silverValue],
@@ -98,25 +77,14 @@ export function ResultsView({
     [t.results.receivables ?? "", r.receivablesTotal],
   ];
 
-  const share = async () => {
-    const text = `${t.results.zakatDue}: ${t.currency} ${Math.round(r.zakatDue).toLocaleString("en-US")}`;
-    const outcome = await shareContent({
-      title: t.appName,
-      text,
-      file: { filename: `zakat-${fileStamp()}.pdf`, blob: await pdfBlob() },
-    });
-    if (outcome === "copied") toast.success(lang === "ur" ? "کاپی ہو گیا" : "Copied to clipboard");
-  };
-
   return (
+    <ReportArea
+      ur={lang === "ur"}
+      title={lang === "ur" ? "زکوٰۃ کا نتیجہ" : "Zakat result"}
+      filename="zakat"
+      shareText={`${t.results.zakatDue}: ${t.currency} ${Math.round(r.zakatDue).toLocaleString("en-US")}`}
+    >
     <div className="space-y-6">
-      <div className="print-only mb-4 border-b pb-3">
-        <p className="text-lg font-semibold">Hanafi Zakat Calculator</p>
-        <p className="text-xs">
-          Zakat statement — {new Date().toLocaleString("en-GB")} — source:{" "}
-          {settings?.price_source ?? "manual"}
-        </p>
-      </div>
       <section
         className={
           "gradient-emerald rounded-2xl p-6 text-primary-foreground shadow-elevated sm:p-8"
@@ -177,6 +145,9 @@ export function ResultsView({
             </dd>
           </div>
         </dl>
+        <p className="mt-3 text-xs text-muted-foreground">
+          {lang === "ur" ? "قیمت کا ماخذ" : "Price source"}: {settings?.price_source ?? "manual"}
+        </p>
       </section>
 
       {(r.receivablesTotal > 0 || r.receivablesUncertain > 0 || r.receivablesBad > 0) && (
@@ -289,20 +260,11 @@ export function ResultsView({
       </section>
 
       <div className="no-print flex flex-wrap gap-3">
-        <Button className="min-h-11" onClick={doPrint}>
-          <Printer className="size-4" aria-hidden /> {t.results.print}
-        </Button>
-        <Button className="min-h-11" variant="secondary" onClick={exportPdf}>
-          <Download className="size-4" aria-hidden /> {t.results.pdf}
-        </Button>
         <Button className="min-h-11" variant="secondary" onClick={exportCsv}>
           <Sheet className="size-4" aria-hidden /> CSV
         </Button>
         <Button className="min-h-11" variant="secondary" onClick={exportJson}>
           <FileJson className="size-4" aria-hidden /> JSON
-        </Button>
-        <Button className="min-h-11" variant="secondary" onClick={share}>
-          <Share2 className="size-4" aria-hidden /> {t.results.share}
         </Button>
         <Button className="min-h-11" variant="outline" onClick={onEdit}>
           <Pencil className="size-4" aria-hidden /> {t.results.edit}
@@ -316,5 +278,6 @@ export function ResultsView({
         {t.disclaimer}
       </p>
     </div>
+    </ReportArea>
   );
 }

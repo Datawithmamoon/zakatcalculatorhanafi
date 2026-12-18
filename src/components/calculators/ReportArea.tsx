@@ -12,29 +12,47 @@ const stamp = () => new Date().toISOString().slice(0, 10);
  * image (so Urdu/Arabic shaping and RTL match the screen exactly) and split at blank
  * rows so lines of text are never cut between pages.
  */
-async function buildPdf(el: HTMLElement): Promise<Blob> {
+async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
   const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
     import("html2canvas-pro"),
     import("jspdf"),
   ]);
+  // The receipt header (with the logo) is hidden on screen; make sure the
+  // image has actually loaded before it is captured into the PDF.
+  await Promise.all(
+    Array.from(el.querySelectorAll("img")).map((img) =>
+      img.complete ? Promise.resolve() : img.decode().catch(() => undefined),
+    ),
+  );
   const canvas = await html2canvas(el, {
     scale: 2,
     backgroundColor: "#ffffff",
     windowWidth: 900,
     useCORS: true,
     onclone: (doc) => {
+      // A receipt is always light, even when the app is in dark mode.
+      doc.documentElement.classList.remove("dark");
       const clone = doc.querySelector<HTMLElement>("[data-report-clone]");
       if (!clone) return;
       clone.style.width = "780px";
-      clone.style.padding = "16px";
+      clone.style.padding = "28px";
       clone.style.background = "#ffffff";
-      clone.querySelectorAll<HTMLElement>(".report-header").forEach((h) => (h.style.display = "block"));
+      clone.style.color = "#111111";
+      clone.querySelectorAll<HTMLElement>(".report-header").forEach((h) => (h.style.display = "flex"));
+      clone.querySelectorAll<HTMLElement>(".report-footer, .print-only").forEach(
+        (h) => (h.style.display = "block"),
+      );
       clone.querySelectorAll<HTMLElement>(".overflow-x-auto").forEach((h) => (h.style.overflow = "visible"));
       clone.querySelectorAll<HTMLElement>(".no-print").forEach((h) => (h.style.display = "none"));
+      clone
+        .querySelectorAll<HTMLElement>("button, select, input, textarea")
+        .forEach((h) => (h.style.display = "none"));
+      clone.querySelectorAll<HTMLElement>("section").forEach((h) => (h.style.boxShadow = "none"));
     },
   });
 
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  pdf.setProperties({ title, author: "Zakat Calculator Hanafi" });
   const pageW = pdf.internal.pageSize.getWidth();
   const pageH = pdf.internal.pageSize.getHeight();
   const margin = 28;
@@ -101,16 +119,22 @@ export function ReportArea({
   const [busy, setBusy] = useState<null | "pdf" | "share">(null);
   const [generatedAt, setGeneratedAt] = useState("");
 
-  useEffect(() => {
-    setGeneratedAt(new Intl.DateTimeFormat(ur ? "ur-PK" : "en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    }).format(new Date()));
-  }, [ur]);
+  const refreshStamp = () =>
+    setGeneratedAt(
+      new Intl.DateTimeFormat(ur ? "ur-PK" : "en-GB", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(new Date()),
+    );
+
+  useEffect(refreshStamp, [ur]);
 
   const pdf = async () => {
     if (!ref.current) throw new Error("no report");
-    return buildPdf(ref.current);
+    refreshStamp();
+    // Let the fresh date render before the receipt is captured.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    return buildPdf(ref.current, title);
   };
 
   const download = async () => {
@@ -131,6 +155,7 @@ export function ReportArea({
     });
 
   const doPrint = async () => {
+    refreshStamp();
     document.body.classList.add("printing-report");
     ref.current?.classList.add("report-target");
     const cleanup = () => {
@@ -162,16 +187,38 @@ export function ReportArea({
   return (
     <>
       <div ref={ref} dir={ur ? "rtl" : "ltr"} className="space-y-4">
-        <div className="report-header mb-4 hidden border-b pb-3 items-center gap-3">
-          <img src="/logo.webp?v=2.0" alt="Logo" className="size-12 rounded-md object-contain" />
-          <div>
-            <p className="text-lg font-semibold text-foreground">{title}</p>
+        <div className="report-header mb-4 hidden items-center gap-4 border-b-2 border-primary/30 pb-4">
+          <img
+            src="/logo.webp"
+            alt={ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"}
+            className="size-16 shrink-0 rounded-xl object-contain"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-xl font-bold leading-tight text-foreground">
+              {ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"}
+            </p>
+            <p className="text-base font-semibold text-primary">{title}</p>
             <p className="text-xs text-muted-foreground">
-              {generatedAt ? `${generatedAt} — ` : ""}zakatcalculatorhanafi.lovable.app
+              {generatedAt ? `${generatedAt} — ` : ""}
+              <span dir="ltr">zakatcalculatorhanafi.lovable.app</span>
             </p>
           </div>
+          <p className="shrink-0 rounded-full border border-primary/30 px-3 py-1 text-xs font-semibold text-primary">
+            {ur ? "نتیجے کی رسید" : "Result receipt"}
+          </p>
         </div>
         {children}
+        <div className="report-footer hidden border-t pt-3 text-xs leading-relaxed text-muted-foreground">
+          <p>
+            {ur
+              ? "یہ نتیجہ فقہِ حنفی کے مطابق رہنمائی کے لیے ہے۔ پیچیدہ صورت میں کسی مستند مفتی صاحب سے رجوع کریں۔"
+              : "This result follows Hanafi jurisprudence and is provided for guidance only. For complex situations, please consult a qualified Mufti."}
+          </p>
+          <p className="mt-1 font-medium text-foreground">
+            {ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"} —{" "}
+            <span dir="ltr">zakatcalculatorhanafi.lovable.app</span>
+          </p>
+        </div>
       </div>
 
       <div className="no-print mt-4 flex flex-wrap gap-3">

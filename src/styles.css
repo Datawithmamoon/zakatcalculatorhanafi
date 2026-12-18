@@ -327,7 +327,20 @@
     width: 100%;
   }
   body.printing-report .report-target .report-header {
+    display: flex !important;
+  }
+  body.printing-report .report-target .report-footer {
     display: block !important;
+  }
+  body.printing-report .report-target button,
+  body.printing-report .report-target select,
+  body.printing-report .report-target input,
+  body.printing-report .report-target textarea {
+    display: none !important;
+  }
+  body.printing-report .report-target section {
+    break-inside: auto;
+    page-break-inside: auto;
   }
   body.printing-report .report-target .overflow-x-auto {
     overflow: visible !important;

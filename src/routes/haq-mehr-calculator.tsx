@@ -208,6 +208,7 @@ function HaqMehrPage() {
       <ReportArea ur={lang === "ur"} title={c.title} filename="haq-mehr" shareText={`${c.value}: ${total !== null ? money(total) : "—"}`}>
       <section className="mt-6 rounded-2xl border bg-card p-4 shadow-soft sm:p-6" aria-live="polite">
         <h2 className="mb-2 text-base font-semibold text-foreground">{c.result}</h2>
+        <ResultRow label={c.currency} value={currency} />
         <ResultRow
           label={c.liveRate}
           value={prices.silverPerGram ? money(prices.silverPerGram) : "—"}

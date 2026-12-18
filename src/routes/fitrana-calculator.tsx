@@ -152,8 +152,16 @@ function FitranaPage() {
       <ReportArea ur={lang === "ur"} title={c.fitranaTitle} filename="fitrana" shareText={`${c.totalDue}: ${money(result.total)}`}>
       <section className="mt-6 rounded-2xl border bg-card p-4 shadow-soft sm:p-6" aria-live="polite">
         <h2 className="mb-2 text-base font-semibold text-foreground">{c.result}</h2>
-        <ResultRow label={c.perPerson} value={money(result.perPerson)} />
         <ResultRow label={c.people} value={result.people} />
+        {deferredUseFixed ? (
+          <ResultRow label={c.announcedAmount} value={money(deferredFixed)} />
+        ) : (
+          <>
+            <ResultRow label={c.wheatKg} value={`${wheatKg} kg`} />
+            <ResultRow label={`${c.wheatPrice} (${symbol})`} value={money(deferredPrice)} />
+          </>
+        )}
+        <ResultRow label={c.perPerson} value={money(result.perPerson)} />
         {!useFixed && (
           <ResultRow label={c.totalWheat} value={`${result.totalWheatKg.toFixed(3)} kg`} />
         )}

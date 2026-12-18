@@ -14,7 +14,7 @@ import {
 } from "@/lib/calculators/inheritance";
 import { CheckField, NumField } from "@/components/calculators/bits";
 
-type Mode = "pregnancy" | "missing" | "munasakha";
+type Mode = "none" | "pregnancy" | "missing" | "munasakha";
 
 interface Props {
   heirs: HeirsInput;
@@ -34,8 +34,9 @@ const scenarioLabel = (l: string, ur: boolean) =>
   })[l] ?? l;
 
 export function InheritanceSpecial({ heirs, ur, money, name, invalid }: Props) {
-  const [mode, setMode] = useState<Mode>("pregnancy");
+  const [mode, setMode] = useState<Mode>("none");
   const modes: Array<[Mode, string]> = [
+    ["none", ur ? "کوئی نہیں" : "None"],
     ["pregnancy", ur ? "حمل (پیدا نہ ہونے والا بچہ)" : "Unborn child"],
     ["missing", ur ? "مفقود وارث" : "Missing heir"],
     ["munasakha", ur ? "مناسخہ" : "Munasakha"],
@@ -51,7 +52,7 @@ export function InheritanceSpecial({ heirs, ur, money, name, invalid }: Props) {
           ? "اوپر درج ورثاء اور ترکہ کی بنیاد پر حساب کیا جاتا ہے۔"
           : "Uses the estate and heirs entered above."}
       </p>
-      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3" role="tablist">
+      <div className="no-print mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist">
         {modes.map(([k, l]) => (
           <button
             key={k}
@@ -68,6 +69,13 @@ export function InheritanceSpecial({ heirs, ur, money, name, invalid }: Props) {
         ))}
       </div>
       <div className="mt-4">
+        {mode === "none" && (
+          <p className="text-sm text-muted-foreground">
+            {ur
+              ? "کوئی خصوصی حالت منتخب نہیں ہے۔ صرف اوپر درج عام ورثاء اور ترکہ شامل ہیں۔"
+              : "No special case is selected. Only the heirs and estate entered above are included."}
+          </p>
+        )}
         {mode === "pregnancy" && <Pregnancy heirs={heirs} ur={ur} money={money} name={name} />}
         {mode === "missing" && <Missing heirs={heirs} ur={ur} money={money} name={name} />}
         {mode === "munasakha" && (
@@ -163,7 +171,10 @@ function Missing(p: Sub) {
     );
   return (
     <div className="space-y-3">
-      <label className="block space-y-1.5 text-sm">
+      <p className="print-only hidden text-sm font-medium">
+        {p.ur ? "لاپتہ وارث" : "Missing heir"}: {p.name(active)}
+      </p>
+      <label className="no-print block space-y-1.5 text-sm">
         <span className="font-medium">{p.ur ? "لاپتہ وارث" : "Missing heir"}</span>
         <select
           value={active}
@@ -236,13 +247,13 @@ function Munasakha({ heirs, ur, money, name, invalid }: Props) {
               <button
                 type="button"
                 onClick={() => setStages((a) => a.filter((_, j) => j !== i))}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-destructive"
+                className="no-print inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-destructive"
                 aria-label={ur ? "مرحلہ حذف کریں" : "Remove stage"}
               >
                 <Trash2 className="size-4" />
               </button>
             </div>
-            <label className="block space-y-1.5 text-sm">
+            <label className="no-print block space-y-1.5 text-sm">
               <span className="font-medium">{ur ? "فوت ہونے والا وارث" : "Heir who died"}</span>
               <select
                 value={s.source}
@@ -257,8 +268,8 @@ function Munasakha({ heirs, ur, money, name, invalid }: Props) {
                 ))}
               </select>
             </label>
-            <p className="text-xs font-medium">{ur ? "اس کے ورثاء" : "Their heirs"}</p>
-            <div className="grid grid-cols-3 gap-2">
+            <p className="no-print text-xs font-medium">{ur ? "اس کے ورثاء" : "Their heirs"}</p>
+            <div className="no-print grid grid-cols-3 gap-2">
               {(
                 [
                   ["none", ur ? "کوئی نہیں" : "None"],
@@ -279,7 +290,7 @@ function Munasakha({ heirs, ur, money, name, invalid }: Props) {
                 </button>
               ))}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="no-print grid gap-3 sm:grid-cols-2">
               {(
                 [
                   ["sons", ur ? "بیٹے" : "Sons"],
@@ -299,7 +310,7 @@ function Munasakha({ heirs, ur, money, name, invalid }: Props) {
                 />
               ))}
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="no-print grid gap-2 sm:grid-cols-2">
               <CheckField
                 id={`mun-${i}-father`}
                 label={ur ? "والد" : "Father"}
@@ -329,7 +340,7 @@ function Munasakha({ heirs, ur, money, name, invalid }: Props) {
       <button
         type="button"
         onClick={() => setStages((a) => [...a, { source: "", heirs: emptyHeirs() }])}
-        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed px-4 text-sm font-medium"
+        className="no-print inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed px-4 text-sm font-medium"
       >
         <Plus className="size-4" /> {ur ? "فوت شدہ وارث شامل کریں" : "Add a deceased heir"}
       </button>

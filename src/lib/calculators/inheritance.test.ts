@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { calculateInheritance, emptyHeirs } from "./inheritance";
+
+describe("inheritance grandmothers", () => {
+  it("uses the main grandmother count when neither extra flag is selected", () => {
+    const result = calculateInheritance({ ...emptyHeirs(), estate: 600, sons: 1, grandmothers: 1 });
+    const grandmother = result.shares.find((share) => share.key === "grandmother");
+
+    expect(grandmother?.count).toBe(1);
+    expect(grandmother?.exact).toEqual({ n: 1, d: 6 });
+    expect(grandmother?.amount).toBe(100);
+  });
+
+  it("shares one sixth between two grandmothers from the main count", () => {
+    const result = calculateInheritance({ ...emptyHeirs(), estate: 600, sons: 1, grandmothers: 2 });
+    const grandmother = result.shares.find((share) => share.key === "grandmother");
+
+    expect(grandmother?.count).toBe(2);
+    expect(grandmother?.exact).toEqual({ n: 1, d: 6 });
+    expect(grandmother?.perPerson).toBe(50);
+  });
+
+  it("does not double count when an extra grandmother flag is selected", () => {
+    const result = calculateInheritance({
+      ...emptyHeirs(),
+      estate: 600,
+      sons: 1,
+      grandmothers: 2,
+      maternalGrandmother: true,
+    });
+    const grandmother = result.shares.find((share) => share.key === "grandmother");
+
+    expect(grandmother?.count).toBe(1);
+    expect(grandmother?.exact).toEqual({ n: 1, d: 6 });
+    expect(grandmother?.amount).toBe(100);
+  });
+
+  it("excludes grandmothers from the main count while the mother is alive", () => {
+    const result = calculateInheritance({
+      ...emptyHeirs(),
+      estate: 600,
+      sons: 1,
+      mother: true,
+      grandmothers: 1,
+    });
+
+    expect(result.shares.some((share) => share.key === "grandmother")).toBe(false);
+    expect(result.excluded).toContainEqual({
+      key: "maternalGrandmother",
+      count: 1,
+      reason: "blockedByMother",
+    });
+  });
+});

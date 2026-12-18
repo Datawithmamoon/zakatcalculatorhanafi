@@ -55,7 +55,7 @@ export interface HeirsInput {
   mother: boolean;
   /** Paternal grandfather — inherits in place of an absent father. */
   paternalGrandfather: boolean;
-  /** Legacy: number of grandmothers (used when the two flags below are unset). */
+  /** Number of grandmothers (used when neither flag below is selected). */
   grandmothers: number;
   fullBrothers: number;
   fullSisters: number;
@@ -214,7 +214,7 @@ export function calculateInheritance(input: HeirsInput): InheritanceResult {
   const fatherP = flag("father");
   const motherP = flag("mother");
   const pgfP = flag("paternalGrandfather");
-  const legacyGM = input.paternalGrandmother === undefined && input.maternalGrandmother === undefined;
+  const legacyGM = !input.paternalGrandmother && !input.maternalGrandmother;
   const mgmP = legacyGM ? int(input.grandmothers) >= 1 : flag("maternalGrandmother");
   const pgmP = legacyGM ? int(input.grandmothers) >= 2 : flag("paternalGrandmother");
   let fb = n("fullBrothers");

@@ -5,6 +5,7 @@ import { PublicShell } from "@/components/PublicShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLangPref } from "@/lib/zakat/useLangPref";
+import { ReportArea } from "@/components/calculators/ReportArea";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
 const title = "Masarif-e-Zakat Checker — Who Can Receive Zakat? | Zakat Calculator Hanafi";
@@ -122,6 +123,20 @@ function MasarifPage() {
               <Button variant="outline" className="min-h-11" onClick={() => setAnswers([...answers, false])}>{ur ? "نہیں" : "No"}</Button>
             </div>
           ) : (
+            <ReportArea
+              ur={ur}
+              title={ur ? "مصارفِ زکوٰۃ کا نتیجہ" : "Zakat eligibility result"}
+              filename="masarif-e-zakat"
+              shareText={
+                failed
+                  ? ur
+                    ? "زکوٰۃ دینا جائز نہیں"
+                    : "Zakat may NOT be given"
+                  : ur
+                    ? "زکوٰۃ دینا جائز ہے"
+                    : "Zakat may be given"
+              }
+            >
             <div aria-live="polite">
               <div className={`flex items-start gap-3 rounded-lg p-4 ${failed ? "bg-destructive/10" : "bg-primary/10"}`}>
                 {failed ? <XCircle className="size-6 shrink-0 text-destructive" aria-hidden /> : <CheckCircle2 className="size-6 shrink-0 text-primary" aria-hidden />}
@@ -135,13 +150,22 @@ function MasarifPage() {
                   </p>
                 </div>
               </div>
+              <ul className="mt-4 space-y-2 text-sm">
+                {answers.map((a, i) => (
+                  <li key={i} className="flex items-start justify-between gap-4 border-b border-border/60 pb-2 last:border-b-0">
+                    <span className="text-muted-foreground">{ur ? QUESTIONS[i]!.ur : QUESTIONS[i]!.en}</span>
+                    <span className="shrink-0 font-medium">{a ? (ur ? "ہاں" : "Yes") : ur ? "نہیں" : "No"}</span>
+                  </li>
+                ))}
+              </ul>
               <p className="mt-3 text-xs text-muted-foreground">
                 {ur ? "حوالہ: سورۃ التوبہ 60؛ الدر المختار، فتاویٰ ہندیہ (باب المصرف)۔ پیچیدہ صورت میں مستند مفتی سے رجوع کریں۔" : "Sources: Qur'an 9:60; Durr al-Mukhtar, Fatawa Hindiyya (Bab al-Masrif). Consult a qualified Mufti for complex cases."}
               </p>
-              <Button variant="outline" className="mt-4 min-h-11" onClick={() => setAnswers([])}>
+              <Button variant="outline" className="no-print mt-4 min-h-11" onClick={() => setAnswers([])}>
                 <RotateCcw className="size-4" aria-hidden />{ur ? "دوبارہ چیک کریں" : "Check again"}
               </Button>
             </div>
+            </ReportArea>
           )}
         </CardContent>
       </Card>

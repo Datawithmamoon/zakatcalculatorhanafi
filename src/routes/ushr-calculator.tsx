@@ -159,6 +159,14 @@ function UshrPage() {
       <ReportArea ur={lang === "ur"} title={c.ushrTitle} filename="ushr" shareText={`${c.ushrDue}: ${money(result.ushrValue)}`}>
       <section className="mt-6 rounded-2xl border bg-card p-4 shadow-soft sm:p-6" aria-live="polite">
         <h2 className="mb-2 text-base font-semibold text-foreground">{c.result}</h2>
+        <ResultRow
+          label={c.quantity}
+          value={deferredQuantity.toLocaleString(lang === "ur" ? "ur-PK" : "en-PK", {
+            maximumFractionDigits: 3,
+          })}
+        />
+        <ResultRow label={`${c.pricePerUnit} (${symbol})`} value={money(deferredPrice)} />
+        <ResultRow label={c.irrigation} value={deferredIrrigation === "rain" ? c.rain : c.irrigated} />
         <ResultRow label={c.rateLabel} value={`${(result.rate * 100).toFixed(2)}%`} />
         <ResultRow label={c.grossValue} value={money(result.grossValue)} />
         <ResultRow

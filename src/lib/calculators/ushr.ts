@@ -36,7 +36,11 @@ const clean = (n: unknown): number => {
 export function calculateUshr(input: UshrInput): UshrResult {
   const quantity = clean(input.quantity);
   const price = clean(input.pricePerUnit);
-  const rate = input.irrigation === "rain" ? clean(input.rateRain) : clean(input.rateIrrigated);
+  // A rate typed as a whole percent (10 instead of 0.10) must not multiply
+  // the harvest; fall back to the classical tenth / twentieth.
+  const configured = input.irrigation === "rain" ? clean(input.rateRain) : clean(input.rateIrrigated);
+  const fallback = input.irrigation === "rain" ? 0.1 : 0.05;
+  const rate = configured > 0 && configured <= 0.5 ? configured : fallback;
   const grossValue = quantity * price;
 
   return {

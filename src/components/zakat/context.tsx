@@ -45,6 +45,7 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
   const [highContrast, setHighContrast] = useState(false);
   const [input, setInput] = useState<ZakatInput>(defaultInput);
   const [hydrated, setHydrated] = useState(false);
+  const [hadSavedInput, setHadSavedInput] = useState(false);
 
   // Restore autosaved answers (offline-friendly, no login required).
   useEffect(() => {
@@ -57,7 +58,10 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
           setDark(Boolean(parsed.prefs.dark));
           setHighContrast(Boolean(parsed.prefs.highContrast));
         }
-        if (parsed.input) setInput({ ...defaultInput(), ...parsed.input });
+        if (parsed.input) {
+          setHadSavedInput(true);
+          setInput({ ...defaultInput(), ...parsed.input });
+        }
       }
     } catch {
       /* corrupted storage is ignored */
@@ -109,6 +113,16 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
     });
   }, [settings, hydrated, live.goldPerGram, live.silverPerGram]);
 
+  // The admin default Nisab basis applies to a fresh calculation only; a
+  // basis the user already chose and saved is never overridden.
+  useEffect(() => {
+    if (!hydrated || hadSavedInput || !settings) return;
+    const basis = settings.default_nisab_basis;
+    if (basis === "gold" || basis === "silver") {
+      setInput((prev) => (prev.nisabBasis === basis ? prev : { ...prev, nisabBasis: basis }));
+    }
+  }, [hydrated, hadSavedInput, settings]);
+
   const config = useMemo<ZakatConfig>(
     () =>
       settings
@@ -141,7 +155,14 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
       update: (patch) => setInput((prev) => ({ ...prev, ...patch })),
       setMoney: (group, key, v) =>
         setInput((prev) => ({ ...prev, [group]: { ...prev[group], [key]: v } })),
-      reset: () => setInput(defaultInput()),
+      reset: () => {
+        const basis = settings?.default_nisab_basis;
+        setHadSavedInput(false);
+        setInput({
+          ...defaultInput(),
+          nisabBasis: basis === "gold" || basis === "silver" ? basis : "silver",
+        });
+      },
     }),
     [lang, dark, highContrast, input, hydrated, settings, config, live],
   );

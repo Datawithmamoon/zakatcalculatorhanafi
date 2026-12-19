@@ -74,7 +74,8 @@ function FitranaPage() {
 
   const [people, setPeople] = useState(1);
   const [useFixed, setUseFixed] = useState(false);
-  const [fixed, setFixed] = useState(0);
+  const [fixedInput, setFixedInput] = useState<number | null>(null);
+  const fixed = fixedInput ?? Number(settings?.fitrana_amount_per_person ?? 0);
   const wheatKg = Number(settings?.fitrana_wheat_kg ?? 2.045);
   const wheatPriceDefault = Number(settings?.fitrana_wheat_price_per_kg ?? 150);
   const [wheatPrice, setWheatPrice] = useState<number | null>(null);
@@ -134,7 +135,7 @@ function FitranaPage() {
             id="fitr-amount"
             label={`${c.announcedAmount} (${symbol})`}
             value={fixed}
-            onChange={setFixed}
+            onChange={setFixedInput}
             invalidText={invalid}
           />
         ) : (

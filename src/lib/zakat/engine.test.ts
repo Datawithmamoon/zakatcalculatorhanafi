@@ -76,3 +76,27 @@ describe("zakat calculation", () => {
     expect(calculateZakat(i).nisab).toBeCloseTo(87.48 * 30_000);
   });
 });
+
+describe("admin config bounds", () => {
+  it("falls back when the rate is typed as a whole percent", () => {
+    const i = defaultInput();
+    i.cash = { bank: 1_000_000 };
+    const r = calculateZakat(i, { zakatRate: 2.5 });
+    expect(r.config.zakatRate).toBeCloseTo(0.025);
+    expect(r.zakatDue).toBe(25_000);
+  });
+
+  it("falls back when Nisab weights are implausible", () => {
+    const r = calculateZakat(defaultInput(), { nisabGoldGrams: 8750, nisabSilverGrams: 6 });
+    expect(r.config.nisabGoldGrams).toBeCloseTo(87.48);
+    expect(r.config.nisabSilverGrams).toBeCloseTo(612.36);
+  });
+
+  it("manual Nisab of zero never makes Zakat due", () => {
+    const i = defaultInput();
+    i.nisabBasis = "manual";
+    i.manualNisab = 0;
+    i.cash = { bank: 10_000_000 };
+    expect(calculateZakat(i).zakatDue).toBe(0);
+  });
+});

@@ -66,6 +66,20 @@ export function PricesTab() {
   const liveSilver = live.data ? live.data.silverUsdPerGram * Number(baseRate) : null;
 
   const save = async (patch: Record<string, unknown>) => {
+    const ranges: Record<string, [number, number, string]> = {
+      nisab_gold_grams: [10, 500, "Gold Nisab (grams)"],
+      nisab_silver_grams: [100, 5000, "Silver Nisab (grams)"],
+      zakat_rate: [0.001, 0.1, "Zakat rate (use 0.025, not 2.5)"],
+      gold_price_per_gram: [0, 10_000_000, "Gold price per gram"],
+      silver_price_per_gram: [0, 1_000_000, "Silver price per gram"],
+    };
+    for (const [key, value] of Object.entries(patch)) {
+      const range = ranges[key];
+      if (range && (typeof value !== "number" || !Number.isFinite(value) || value < range[0] || value > range[1])) {
+        toast.error(`${range[2]} must be between ${range[0]} and ${range[1]}.`);
+        return;
+      }
+    }
     try {
       await updateSettings.mutateAsync(patch);
       setDraft({});

@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Route as BaseRoute } from "../index";
 import { alternateLinks, SITE } from "@/lib/seo";
 
-const title = "زکوٰۃ کیلکولیٹر حنفی — اسلامی مالیاتی اور وراثت کیلکولیٹرز";
-const description = "مفت حنفی اسلامی کیلکولیٹرز: سونے چاندی کی تازہ قیمتوں کے ساتھ زکوٰۃ، فطرانہ، عشر، حقِ مہر اور وراثت کا حساب اردو میں۔";
+const title = "زکوٰۃ کیلکیولیٹر حنفی — اسلامی مالیاتی اور وراثت کیلکیولیٹرز";
+const description = "مفت حنفی اسلامی کیلکیولیٹرز: سونے چاندی کی تازہ قیمتوں کے ساتھ زکوٰۃ، فطرانہ، عشر، حقِ مہر اور وراثت کا حساب اردو میں۔";
 const Page = BaseRoute.options.component!;
 
 export const Route = createFileRoute("/ur/")({

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Route as BaseRoute } from "../zakat-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
-const title = "زکوٰۃ کیلکولیٹر پاکستان — حنفی زکوٰۃ کا آن لائن حساب";
+const title = "زکوٰۃ کیلکیولیٹر پاکستان — حنفی زکوٰۃ کا آن لائن حساب";
 const description = "فقہ حنفی کے مطابق سونے، چاندی، نقدی، کاروباری مال اور نصاب پر زکوٰۃ کا حساب تازہ قیمتوں کے ساتھ اردو میں کریں۔";
 const Page = BaseRoute.options.component!;
 

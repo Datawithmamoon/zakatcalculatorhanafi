@@ -223,7 +223,7 @@ export function ReportArea({
         <div className="report-header mb-4 hidden items-center gap-4 border-b-2 border-primary/30 pb-4">
           <img
             src="/logo.webp"
-            alt={ur ? "زکوٰۃ کیلکولیٹر حنفی" : "Zakat Calculator Hanafi"}
+            alt={ur ? "زکوٰۃ کیلکیولیٹر حنفی" : "Zakat Calculator Hanafi"}
             width={64}
             height={64}
             style={{ width: "64px", height: "64px", maxWidth: "64px", maxHeight: "64px" }}
@@ -231,7 +231,7 @@ export function ReportArea({
           />
           <div className="min-w-0 flex-1">
             <p className="text-xl font-bold leading-tight text-foreground">
-              {ur ? "زکوٰۃ کیلکولیٹر حنفی" : "Zakat Calculator Hanafi"}
+              {ur ? "زکوٰۃ کیلکیولیٹر حنفی" : "Zakat Calculator Hanafi"}
             </p>
             <p className="text-base font-semibold text-primary">{title}</p>
             <p className="text-xs text-muted-foreground">
@@ -258,7 +258,7 @@ export function ReportArea({
           </p>
           <p className="mt-1 font-medium text-foreground">
             <span className="block">
-              <bdi>{ur ? "زکوٰۃ کیلکولیٹر حنفی" : "Zakat Calculator Hanafi"}</bdi>
+              <bdi>{ur ? "زکوٰۃ کیلکیولیٹر حنفی" : "Zakat Calculator Hanafi"}</bdi>
             </span>
             <span className="block" dir="ltr">
               zakatcalculatorhanafi.lovable.app

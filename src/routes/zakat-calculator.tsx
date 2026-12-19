@@ -83,11 +83,11 @@ function Shell() {
           </Link>
           <span className="opacity-60">/</span>
           <span className="font-medium text-foreground">
-            {lang === "ur" ? "زکوٰۃ کیلکولیٹر" : "Zakat Calculator"}
+            {lang === "ur" ? "زکوٰۃ کیلکیولیٹر" : "Zakat Calculator"}
           </span>
         </nav>
         <h1 className="mb-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-         {lang === "ur" ? "آن لائن زکوٰۃ کیلکولیٹر (حنفی)" : "Zakat Calculator Hanafi Online"}
+         {lang === "ur" ? "آن لائن زکوٰۃ کیلکیولیٹر (حنفی)" : "Zakat Calculator Hanafi Online"}
         </h1>
         <Wizard />
       </main>

@@ -69,10 +69,11 @@ describe("inheritance known cases", () => {
     expect(result.warnings).toContain("siblings-excluded");
   });
 
-  it("flags the unassigned remainder when only a spouse inherits", () => {
+  it("returns the residue to a lone spouse by radd", () => {
     const result = calculateInheritance({ ...emptyHeirs(), estate: 400, spouse: "husband" });
-    expect(result.warnings).toContain("unassigned");
-    expect(result.unassignedExact).toEqual({ n: 1, d: 2 });
+    expect(result.raddApplied).toBe(true);
+    expect(result.unassignedExact).toEqual({ n: 0, d: 1 });
+    expect(result.shares[0]?.amount).toBe(400);
   });
 
   it("applies radd to daughter and mother", () => {
@@ -86,13 +87,11 @@ describe("inheritance known cases", () => {
     expect(result.unassignedExact).toEqual({ n: 0, d: 1 });
   });
 
-  it("keeps an unassigned part visible in munasakha", () => {
+  it("reconciles the munasakha total to the whole estate", () => {
     const result = calculateMunasakha(
       { ...emptyHeirs(), estate: 400, sons: 1 },
       [{ fromStage: 0, heirKey: "sons", heirs: { ...emptyHeirs(), spouse: "wife" } }],
     );
-    const unassigned = result.consolidated.find((row) => row.key === "unassigned");
-    expect(unassigned?.exact).toEqual({ n: 3, d: 4 });
     expect(result.total).toEqual({ n: 1, d: 1 });
   });
 });

@@ -116,7 +116,7 @@ export function NotificationPrompt() {
   return (
     <div
       dir={urdu ? "rtl" : "ltr"}
-      className="fixed bottom-4 inset-x-4 z-50 mx-auto max-w-lg animate-in fade-in slide-in-from-bottom-5 duration-300"
+      className="fixed top-4 inset-x-4 z-50 mx-auto max-w-lg animate-in fade-in slide-in-from-top-5 duration-300"
     >
       <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-card/95 p-4 shadow-2xl backdrop-blur-xl sm:p-5">
         <button

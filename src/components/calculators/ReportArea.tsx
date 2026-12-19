@@ -37,7 +37,7 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
       // set made this whole block silently do nothing, so the PDF missed the
       // receipt header/footer and kept screen-only elements.)
       clone.style.width = "780px";
-      clone.style.padding = "28px";
+      clone.style.padding = "18px";
       clone.style.background = "#ffffff";
       clone.style.color = "#111111";
       clone.querySelectorAll<HTMLElement>(".report-header").forEach((h) => (h.style.display = "flex"));
@@ -72,6 +72,18 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
     }
     return true;
   };
+
+  // Auto-fit: a receipt only slightly taller than one page is scaled onto a
+  // single page instead of spilling its last line or two onto a near-blank
+  // second page.
+  if (canvas.height <= sliceMax * 1.18) {
+    const h = Math.min(contentH, canvas.height / ratio);
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", margin, margin, contentW, h);
+    pdf.setFontSize(8);
+    pdf.setTextColor(140);
+    pdf.text("1 / 1", pageW - margin, pageH - 14, { align: "right" });
+    return pdf.output("blob") as Blob;
+  }
 
   const slices: Array<[number, number]> = [];
   let y = 0;
@@ -201,8 +213,9 @@ export function ReportArea({
             </p>
             <p className="text-base font-semibold text-primary">{title}</p>
             <p className="text-xs text-muted-foreground">
-              {generatedAt ? `${generatedAt} — ` : ""}
-              <span dir="ltr">zakatcalculatorhanafi.lovable.app</span>
+              {generatedAt ? <bdi>{generatedAt}</bdi> : null}
+              {generatedAt ? " — " : ""}
+              <bdi dir="ltr">zakatcalculatorhanafi.lovable.app</bdi>
             </p>
           </div>
           <p className="shrink-0 rounded-full border border-primary/30 px-3 py-1 text-xs font-semibold text-primary">
@@ -217,8 +230,9 @@ export function ReportArea({
               : "This result follows Hanafi jurisprudence and is provided for guidance only. For complex situations, please consult a qualified Mufti."}
           </p>
           <p className="mt-1 font-medium text-foreground">
-            {ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"} —{" "}
-            <span dir="ltr">zakatcalculatorhanafi.lovable.app</span>
+            <bdi>{ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"}</bdi>
+            {" — "}
+            <bdi dir="ltr">zakatcalculatorhanafi.lovable.app</bdi>
           </p>
         </div>
       </div>

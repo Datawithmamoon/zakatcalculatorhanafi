@@ -2,17 +2,6 @@
 @source "../src";
 @import "tw-animate-css";
 
-@font-face {
-  font-family: "Jameel Noori Nastaleeq";
-  src:
-    url("https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2") format("woff2"),
-    url("https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff") format("woff");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -32,7 +21,7 @@
 @theme inline {
   --font-sans:
     "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-urdu: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-emerald-deep: var(--emerald-deep);
@@ -212,7 +201,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body [dir="rtl"],
+  [dir="rtl"] body,
   .font-urdu {
     font-family: var(--font-urdu);
     line-height: 2.1;

@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
 import { Route as BaseRoute } from "../haq-mehr-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "حقِ مہر کیلکولیٹر — چاندی کی تازہ قیمت پر حساب";
 const description = "کم از کم حقِ مہر اور طے شدہ چاندی کی مقدار کی موجودہ مالیت فقہ حنفی کے مطابق اردو میں معلوم کریں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
+const Page = BaseRoute.options.component!;
 
 export const Route = createFileRoute("/ur/haq-mehr-calculator")({
   head: () => ({

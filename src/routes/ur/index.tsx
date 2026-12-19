@@ -1,14 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
 import { Route as BaseRoute } from "../index";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "زکوٰۃ کیلکولیٹر حنفی — اسلامی مالیاتی اور وراثت کیلکولیٹرز";
 const description = "مفت حنفی اسلامی کیلکولیٹرز: سونے چاندی کی تازہ قیمتوں کے ساتھ زکوٰۃ، فطرانہ، عشر، حقِ مہر اور وراثت کا حساب اردو میں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
+const Page = BaseRoute.options.component!;
 
-export const Route = createFileRoute("/ur")({
+export const Route = createFileRoute("/ur/")({
   head: () => ({
     meta: [
       { title },

@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
 import { Route as BaseRoute } from "../fitrana-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "فطرانہ کیلکولیٹر — صدقۃ الفطر کا حساب";
 const description = "اپنے اور زیرِ کفالت افراد کا صدقۃ الفطر حنفی مقدار نصف صاع گندم فی کس کے حساب سے اردو میں معلوم کریں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
+const Page = BaseRoute.options.component!;
 
 export const Route = createFileRoute("/ur/fitrana-calculator")({
   head: () => ({

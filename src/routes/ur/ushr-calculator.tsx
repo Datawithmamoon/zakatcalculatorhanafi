@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
 import { Route as BaseRoute } from "../ushr-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "عشر کیلکولیٹر — زرعی پیداوار کی زکوٰۃ";
 const description = "بارانی زمین پر دسواں اور مصنوعی آبپاشی پر بیسواں حصہ، فقہ حنفی کے مطابق عشر کا حساب اردو میں کریں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
+const Page = BaseRoute.options.component!;
 
 export const Route = createFileRoute("/ur/ushr-calculator")({
   head: () => ({

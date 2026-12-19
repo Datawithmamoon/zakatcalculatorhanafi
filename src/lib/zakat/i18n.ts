@@ -375,7 +375,7 @@ const en: Dict = {
 
 const ur: Dict = {
   dir: "rtl",
-  appName: "حنفی زکوٰۃ کیلکولیٹر",
+  appName: "زکوٰۃ کیلکولیٹر حنفی",
   tagline: "فقہ حنفی کے مطابق اپنی زکوٰۃ درست طریقے سے معلوم کریں۔",
   start: "حساب شروع کریں",
   next: "آگے",
@@ -647,7 +647,7 @@ export const siteCopy: Record<Lang, SiteCopy> = {
     switchLang: "اردو",
   },
   ur: {
-    appName: "حنفی زکوٰۃ کیلکولیٹر",
+    appName: "زکوٰۃ کیلکولیٹر حنفی",
     navCalculator: "کیلکولیٹر",
     navGuide: "رہنمائی",
     navFaq: "سوالات",

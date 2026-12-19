@@ -41,6 +41,20 @@ export function FitranaUshrTab() {
   const set = (k: string) => (v: string) => setDraft((d) => ({ ...d, [k]: v }));
 
   const save = async (patch: Record<string, unknown>) => {
+    const ranges: Record<string, [number, number, string]> = {
+      fitrana_amount_per_person: [0, 1_000_000, "Fitrana amount per person"],
+      fitrana_wheat_kg: [0.5, 10, "Wheat per person (kg)"],
+      fitrana_wheat_price_per_kg: [0, 100_000, "Wheat price per kg"],
+      ushr_rate_rain: [0.001, 0.5, "Rain-fed rate (use 0.10, not 10)"],
+      ushr_rate_irrigated: [0.001, 0.5, "Irrigated rate (use 0.05, not 5)"],
+    };
+    for (const [key, value] of Object.entries(patch)) {
+      const range = ranges[key];
+      if (range && (typeof value !== "number" || !Number.isFinite(value) || value < range[0] || value > range[1])) {
+        toast.error(`${range[2]} must be between ${range[0]} and ${range[1]}.`);
+        return;
+      }
+    }
     try {
       await updateSettings.mutateAsync(patch);
       setDraft({});

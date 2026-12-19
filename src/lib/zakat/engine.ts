@@ -126,10 +126,20 @@ export const DEFAULT_CONFIG: ZakatConfig = {
   zakatRate: ZAKAT_RATE,
 };
 
+const bounded = (v: unknown, min: number, max: number, fallback: number): number => {
+  const n = num(v);
+  return n >= min && n <= max ? n : fallback;
+};
+
+/**
+ * Admin values are accepted only inside sane bounds. A rate typed as a whole
+ * percent (2.5 instead of 0.025) or an implausible Nisab weight falls back to
+ * the classical Hanafi constants instead of silently inflating the result.
+ */
 const resolveConfig = (c?: Partial<ZakatConfig>): ZakatConfig => ({
-  nisabGoldGrams: num(c?.nisabGoldGrams) || NISAB_GOLD_GRAMS,
-  nisabSilverGrams: num(c?.nisabSilverGrams) || NISAB_SILVER_GRAMS,
-  zakatRate: num(c?.zakatRate) || ZAKAT_RATE,
+  nisabGoldGrams: bounded(c?.nisabGoldGrams, 10, 500, NISAB_GOLD_GRAMS),
+  nisabSilverGrams: bounded(c?.nisabSilverGrams, 100, 5000, NISAB_SILVER_GRAMS),
+  zakatRate: bounded(c?.zakatRate, 0.001, 0.1, ZAKAT_RATE),
 });
 
 export type ParsedAmount = { value: number; error: "invalid" | "negative" | null };

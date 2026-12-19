@@ -85,6 +85,13 @@ export function ResultsView({
       shareText={`${t.results.zakatDue}: ${t.currency} ${Math.round(r.zakatDue).toLocaleString("en-US")}`}
     >
     <div className="space-y-6">
+      {input.nisabBasis === "manual" && !(input.manualNisab > 0) && (
+        <p className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm font-medium text-destructive" role="alert">
+          {lang === "ur"
+            ? "دستی نصاب درج نہیں کیا گیا، اس لیے نیچے والا نتیجہ مکمل نہیں ہے۔ براہِ کرم نصاب کی رقم درج کریں۔"
+            : "No manual Nisab amount has been entered, so the result below is incomplete. Please enter the Nisab amount."}
+        </p>
+      )}
       <section
         className={
           "gradient-emerald rounded-2xl p-6 text-primary-foreground shadow-elevated sm:p-8"

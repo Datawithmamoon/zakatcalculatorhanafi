@@ -35,7 +35,8 @@ const clean = (n: unknown): number => {
 
 export function calculateFitrana(input: FitranaInput): FitranaResult {
   const people = Math.max(0, Math.floor(clean(input.people)));
-  const wheatKg = clean(input.wheatKgPerPerson);
+  const configuredKg = clean(input.wheatKgPerPerson);
+  const wheatKg = configuredKg >= 0.5 && configuredKg <= 10 ? configuredKg : 2.045;
   const perPerson = input.useFixed
     ? clean(input.fixedPerPerson)
     : wheatKg * clean(input.wheatPricePerKg);

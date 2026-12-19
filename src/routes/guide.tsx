@@ -63,6 +63,10 @@ export const Route = createFileRoute("/guide")({
 
 function GuidePage() {
   const { items } = Route.useLoaderData() as { items: PublicEdu[] };
+  return <GuidePageContent items={items} />;
+}
+
+export function GuidePageContent({ items }: { items: PublicEdu[] }) {
   const { lang } = useLangPref();
   const c = pageCopy[lang];
 

@@ -64,6 +64,10 @@ export const Route = createFileRoute("/faq")({
 
 function FaqPage() {
   const { faqs } = Route.useLoaderData() as { faqs: PublicFaq[] };
+  return <FaqPageContent faqs={faqs} />;
+}
+
+export function FaqPageContent({ faqs }: { faqs: PublicFaq[] }) {
   const { lang } = useLangPref();
   const c = pageCopy[lang];
 

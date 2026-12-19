@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
-import { Route as BaseRoute } from "../guide";
+import { GuidePageContent } from "../guide";
+import { getPublicEdu, type PublicEdu } from "@/lib/public-content.functions";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "زکوٰۃ رہنمائی — فقہ حنفی کے احکام";
 const description = "نصاب، حول، سونا چاندی، نقدی اور کاروباری مال پر زکوٰۃ کے حنفی احکام اردو میں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
 
 export const Route = createFileRoute("/ur/guide")({
+  loader: async () => ({ items: await getPublicEdu() }),
   head: () => ({
     meta: [
       { title },
@@ -27,5 +26,8 @@ export const Route = createFileRoute("/ur/guide")({
     ],
     links: alternateLinks("/guide", true),
   }),
-  component: Page,
+  component: function UrduGuidePage() {
+    const { items } = Route.useLoaderData() as { items: PublicEdu[] };
+    return <GuidePageContent items={items} />;
+  },
 });

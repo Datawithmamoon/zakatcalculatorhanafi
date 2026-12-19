@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
 import { Route as BaseRoute } from "../inheritance-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "اسلامی وراثت کیلکولیٹر — فرائض کے مطابق ترکہ تقسیم";
 const description = "فقہ حنفی کے مطابق ترکہ ورثاء میں شرعی حصوں کے حساب سے اردو میں تقسیم کریں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
+const Page = BaseRoute.options.component!;
 
 export const Route = createFileRoute("/ur/inheritance-calculator")({
   head: () => ({

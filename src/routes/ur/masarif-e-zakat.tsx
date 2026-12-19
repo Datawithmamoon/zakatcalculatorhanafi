@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ComponentType } from "react";
 import { Route as BaseRoute } from "../masarif-e-zakat";
 import { alternateLinks, SITE } from "@/lib/seo";
 
 const title = "مصارفِ زکوٰۃ چیکر — کس کو زکوٰۃ دی جا سکتی ہے؟";
 const description = "فقہ حنفی کے مطابق جانیں کہ کسی شخص کو زکوٰۃ دینا جائز ہے یا نہیں، اردو میں۔";
-const Page = (BaseRoute as unknown as { options: { component: ComponentType } }).options
-  .component;
+const Page = BaseRoute.options.component!;
 
 export const Route = createFileRoute("/ur/masarif-e-zakat")({
   head: () => ({

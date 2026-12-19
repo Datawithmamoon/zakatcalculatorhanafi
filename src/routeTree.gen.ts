@@ -25,6 +25,15 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UshrCalculatorRouteImport } from './routes/ushr-calculator'
 import { Route as ZakatCalculatorRouteImport } from './routes/zakat-calculator'
+import { Route as UrIndexRouteImport } from './routes/ur/index'
+import { Route as UrZakatCalculatorRouteImport } from './routes/ur/zakat-calculator'
+import { Route as UrHaqMehrCalculatorRouteImport } from './routes/ur/haq-mehr-calculator'
+import { Route as UrFitranaCalculatorRouteImport } from './routes/ur/fitrana-calculator'
+import { Route as UrUshrCalculatorRouteImport } from './routes/ur/ushr-calculator'
+import { Route as UrInheritanceCalculatorRouteImport } from './routes/ur/inheritance-calculator'
+import { Route as UrMasarifEZakatRouteImport } from './routes/ur/masarif-e-zakat'
+import { Route as UrGuideRouteImport } from './routes/ur/guide'
+import { Route as UrFaqRouteImport } from './routes/ur/faq'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -108,6 +117,51 @@ const ZakatCalculatorRoute = ZakatCalculatorRouteImport.update({
   path: '/zakat-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UrIndexRoute = UrIndexRouteImport.update({
+  id: '/ur/',
+  path: '/ur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrZakatCalculatorRoute = UrZakatCalculatorRouteImport.update({
+  id: '/ur/zakat-calculator',
+  path: '/ur/zakat-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrHaqMehrCalculatorRoute = UrHaqMehrCalculatorRouteImport.update({
+  id: '/ur/haq-mehr-calculator',
+  path: '/ur/haq-mehr-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrFitranaCalculatorRoute = UrFitranaCalculatorRouteImport.update({
+  id: '/ur/fitrana-calculator',
+  path: '/ur/fitrana-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrUshrCalculatorRoute = UrUshrCalculatorRouteImport.update({
+  id: '/ur/ushr-calculator',
+  path: '/ur/ushr-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrInheritanceCalculatorRoute = UrInheritanceCalculatorRouteImport.update({
+  id: '/ur/inheritance-calculator',
+  path: '/ur/inheritance-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrMasarifEZakatRoute = UrMasarifEZakatRouteImport.update({
+  id: '/ur/masarif-e-zakat',
+  path: '/ur/masarif-e-zakat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrGuideRoute = UrGuideRouteImport.update({
+  id: '/ur/guide',
+  path: '/ur/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrFaqRoute = UrFaqRouteImport.update({
+  id: '/ur/faq',
+  path: '/ur/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -141,6 +195,15 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/ushr-calculator': typeof UshrCalculatorRoute
   '/zakat-calculator': typeof ZakatCalculatorRoute
+  '/ur': typeof UrIndexRoute
+  '/ur/zakat-calculator': typeof UrZakatCalculatorRoute
+  '/ur/haq-mehr-calculator': typeof UrHaqMehrCalculatorRoute
+  '/ur/fitrana-calculator': typeof UrFitranaCalculatorRoute
+  '/ur/ushr-calculator': typeof UrUshrCalculatorRoute
+  '/ur/inheritance-calculator': typeof UrInheritanceCalculatorRoute
+  '/ur/masarif-e-zakat': typeof UrMasarifEZakatRoute
+  '/ur/guide': typeof UrGuideRoute
+  '/ur/faq': typeof UrFaqRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -161,6 +224,15 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/ushr-calculator': typeof UshrCalculatorRoute
   '/zakat-calculator': typeof ZakatCalculatorRoute
+  '/ur': typeof UrIndexRoute
+  '/ur/zakat-calculator': typeof UrZakatCalculatorRoute
+  '/ur/haq-mehr-calculator': typeof UrHaqMehrCalculatorRoute
+  '/ur/fitrana-calculator': typeof UrFitranaCalculatorRoute
+  '/ur/ushr-calculator': typeof UrUshrCalculatorRoute
+  '/ur/inheritance-calculator': typeof UrInheritanceCalculatorRoute
+  '/ur/masarif-e-zakat': typeof UrMasarifEZakatRoute
+  '/ur/guide': typeof UrGuideRoute
+  '/ur/faq': typeof UrFaqRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -183,6 +255,15 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/ushr-calculator': typeof UshrCalculatorRoute
   '/zakat-calculator': typeof ZakatCalculatorRoute
+  '/ur': typeof UrIndexRoute
+  '/ur/zakat-calculator': typeof UrZakatCalculatorRoute
+  '/ur/haq-mehr-calculator': typeof UrHaqMehrCalculatorRoute
+  '/ur/fitrana-calculator': typeof UrFitranaCalculatorRoute
+  '/ur/ushr-calculator': typeof UrUshrCalculatorRoute
+  '/ur/inheritance-calculator': typeof UrInheritanceCalculatorRoute
+  '/ur/masarif-e-zakat': typeof UrMasarifEZakatRoute
+  '/ur/guide': typeof UrGuideRoute
+  '/ur/faq': typeof UrFaqRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -205,6 +286,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/ushr-calculator'
     | '/zakat-calculator'
+    | '/ur'
+    | '/ur/zakat-calculator'
+    | '/ur/haq-mehr-calculator'
+    | '/ur/fitrana-calculator'
+    | '/ur/ushr-calculator'
+    | '/ur/inheritance-calculator'
+    | '/ur/masarif-e-zakat'
+    | '/ur/guide'
+    | '/ur/faq'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/.lovable/oauth/consent'
@@ -225,6 +315,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/ushr-calculator'
     | '/zakat-calculator'
+    | '/ur'
+    | '/ur/zakat-calculator'
+    | '/ur/haq-mehr-calculator'
+    | '/ur/fitrana-calculator'
+    | '/ur/ushr-calculator'
+    | '/ur/inheritance-calculator'
+    | '/ur/masarif-e-zakat'
+    | '/ur/guide'
+    | '/ur/faq'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/.lovable/oauth/consent'
@@ -246,6 +345,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/ushr-calculator'
     | '/zakat-calculator'
+    | '/ur'
+    | '/ur/zakat-calculator'
+    | '/ur/haq-mehr-calculator'
+    | '/ur/fitrana-calculator'
+    | '/ur/ushr-calculator'
+    | '/ur/inheritance-calculator'
+    | '/ur/masarif-e-zakat'
+    | '/ur/guide'
+    | '/ur/faq'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/.lovable/oauth/consent'
@@ -268,6 +376,15 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   UshrCalculatorRoute: typeof UshrCalculatorRoute
   ZakatCalculatorRoute: typeof ZakatCalculatorRoute
+  UrIndexRoute: typeof UrIndexRoute
+  UrZakatCalculatorRoute: typeof UrZakatCalculatorRoute
+  UrHaqMehrCalculatorRoute: typeof UrHaqMehrCalculatorRoute
+  UrFitranaCalculatorRoute: typeof UrFitranaCalculatorRoute
+  UrUshrCalculatorRoute: typeof UrUshrCalculatorRoute
+  UrInheritanceCalculatorRoute: typeof UrInheritanceCalculatorRoute
+  UrMasarifEZakatRoute: typeof UrMasarifEZakatRoute
+  UrGuideRoute: typeof UrGuideRoute
+  UrFaqRoute: typeof UrFaqRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
@@ -386,6 +503,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZakatCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ur/': {
+      id: '/ur/'
+      path: '/ur'
+      fullPath: '/ur'
+      preLoaderRoute: typeof UrIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/zakat-calculator': {
+      id: '/ur/zakat-calculator'
+      path: '/ur/zakat-calculator'
+      fullPath: '/ur/zakat-calculator'
+      preLoaderRoute: typeof UrZakatCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/haq-mehr-calculator': {
+      id: '/ur/haq-mehr-calculator'
+      path: '/ur/haq-mehr-calculator'
+      fullPath: '/ur/haq-mehr-calculator'
+      preLoaderRoute: typeof UrHaqMehrCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/fitrana-calculator': {
+      id: '/ur/fitrana-calculator'
+      path: '/ur/fitrana-calculator'
+      fullPath: '/ur/fitrana-calculator'
+      preLoaderRoute: typeof UrFitranaCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/ushr-calculator': {
+      id: '/ur/ushr-calculator'
+      path: '/ur/ushr-calculator'
+      fullPath: '/ur/ushr-calculator'
+      preLoaderRoute: typeof UrUshrCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/inheritance-calculator': {
+      id: '/ur/inheritance-calculator'
+      path: '/ur/inheritance-calculator'
+      fullPath: '/ur/inheritance-calculator'
+      preLoaderRoute: typeof UrInheritanceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/masarif-e-zakat': {
+      id: '/ur/masarif-e-zakat'
+      path: '/ur/masarif-e-zakat'
+      fullPath: '/ur/masarif-e-zakat'
+      preLoaderRoute: typeof UrMasarifEZakatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/guide': {
+      id: '/ur/guide'
+      path: '/ur/guide'
+      fullPath: '/ur/guide'
+      preLoaderRoute: typeof UrGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur/faq': {
+      id: '/ur/faq'
+      path: '/ur/faq'
+      fullPath: '/ur/faq'
+      preLoaderRoute: typeof UrFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -438,6 +618,15 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   UshrCalculatorRoute: UshrCalculatorRoute,
   ZakatCalculatorRoute: ZakatCalculatorRoute,
+  UrIndexRoute: UrIndexRoute,
+  UrZakatCalculatorRoute: UrZakatCalculatorRoute,
+  UrHaqMehrCalculatorRoute: UrHaqMehrCalculatorRoute,
+  UrFitranaCalculatorRoute: UrFitranaCalculatorRoute,
+  UrUshrCalculatorRoute: UrUshrCalculatorRoute,
+  UrInheritanceCalculatorRoute: UrInheritanceCalculatorRoute,
+  UrMasarifEZakatRoute: UrMasarifEZakatRoute,
+  UrGuideRoute: UrGuideRoute,
+  UrFaqRoute: UrFaqRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,

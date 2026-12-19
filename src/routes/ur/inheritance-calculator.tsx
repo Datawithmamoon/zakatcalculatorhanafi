@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Route as BaseRoute } from "../inheritance-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
-const title = "اسلامی وراثت کیلکولیٹر — فرائض کے مطابق ترکہ تقسیم";
+const title = "اسلامی وراثت کیلکیولیٹر — فرائض کے مطابق ترکہ تقسیم";
 const description = "فقہ حنفی کے مطابق ترکہ ورثاء میں شرعی حصوں کے حساب سے اردو میں تقسیم کریں۔";
 const Page = BaseRoute.options.component!;
 

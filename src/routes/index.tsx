@@ -109,11 +109,11 @@ function HomePage() {
         </span>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
           {lang === "ur" 
-            ? "زکوٰۃ کیلکولیٹر حنفی — اسلامی مالیاتی اور وراثت کیلکولیٹرز" 
+            ? "زکوٰۃ کیلکیولیٹر حنفی — اسلامی مالیاتی اور وراثت کیلکیولیٹرز" 
             : "Zakat Calculator Hanafi – Islamic Finance & Inheritance Calculators"}
         </h1>
         <p className="mt-2 text-base font-semibold text-primary sm:text-lg">
-          {lang === "ur" ? "فقہ حنفی کے اسلامی کیلکولیٹرز" : "Hanafi Islamic Calculators"}
+          {lang === "ur" ? "فقہ حنفی کے اسلامی کیلکیولیٹرز" : "Hanafi Islamic Calculators"}
         </p>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {c.intro}

@@ -83,7 +83,7 @@ export function NotificationPrompt() {
         }
 
         registration.showNotification(
-          urdu ? "زکوٰۃ کیلکولیٹر حنفی — شکریہ!" : "Zakat Calculator Hanafi — Welcome!",
+          urdu ? "زکوٰۃ کیلکیولیٹر حنفی — شکریہ!" : "Zakat Calculator Hanafi — Welcome!",
           {
             body: subscribed
               ? urdu

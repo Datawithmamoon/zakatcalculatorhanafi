@@ -227,7 +227,7 @@ export function HomeSeoContent({ lang }: HomeSeoContentProps) {
       <section className="mt-10 rounded-xl bg-primary/5 p-6 border border-primary/20">
         <h3 className="text-lg font-bold text-foreground sm:text-xl">
           {ur
-            ? "متعلقہ اسلامی مالیاتی فرائض اور خصوصی کیلکولیٹرز"
+            ? "متعلقہ اسلامی مالیاتی فرائض اور خصوصی کیلکیولیٹرز"
             : "Interlinked Islamic Financial Duties & Specialized Tools"}
         </h3>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -240,28 +240,28 @@ export function HomeSeoContent({ lang }: HomeSeoContentProps) {
             to="/fitrana-calculator"
             className="flex items-center justify-between rounded-lg border border-border bg-card p-3 font-medium transition-colors hover:border-primary hover:text-primary"
           >
-            <span>{ur ? "فطرانہ کیلکولیٹر (صدقۃ الفطر)" : "Fitrana (Sadaqat al-Fitr)"}</span>
+            <span>{ur ? "فطرانہ کیلکیولیٹر (صدقۃ الفطر)" : "Fitrana (Sadaqat al-Fitr)"}</span>
             <span className="text-xs text-muted-foreground">&larr;</span>
           </Link>
           <Link
             to="/ushr-calculator"
             className="flex items-center justify-between rounded-lg border border-border bg-card p-3 font-medium transition-colors hover:border-primary hover:text-primary"
           >
-            <span>{ur ? "عشر کیلکولیٹر (زرعی زکوٰۃ)" : "Ushr (Agricultural Zakat)"}</span>
+            <span>{ur ? "عشر کیلکیولیٹر (زرعی زکوٰۃ)" : "Ushr (Agricultural Zakat)"}</span>
             <span className="text-xs text-muted-foreground">&larr;</span>
           </Link>
           <Link
             to="/haq-mehr-calculator"
             className="flex items-center justify-between rounded-lg border border-border bg-card p-3 font-medium transition-colors hover:border-primary hover:text-primary"
           >
-            <span>{ur ? "حق مہر کیلکولیٹر (مہرِ شرعی)" : "Haq Mehr (Silver Benchmark)"}</span>
+            <span>{ur ? "حق مہر کیلکیولیٹر (مہرِ شرعی)" : "Haq Mehr (Silver Benchmark)"}</span>
             <span className="text-xs text-muted-foreground">&larr;</span>
           </Link>
           <Link
             to="/inheritance-calculator"
             className="flex items-center justify-between rounded-lg border border-border bg-card p-3 font-medium transition-colors hover:border-primary hover:text-primary"
           >
-            <span>{ur ? "اسلامی وراثت کیلکولیٹر (فرائض)" : "Inheritance & Faraid Shares"}</span>
+            <span>{ur ? "اسلامی وراثت کیلکیولیٹر (فرائض)" : "Inheritance & Faraid Shares"}</span>
             <span className="text-xs text-muted-foreground">&larr;</span>
           </Link>
           <Link
@@ -275,7 +275,7 @@ export function HomeSeoContent({ lang }: HomeSeoContentProps) {
             to="/zakat-calculator"
             className="flex items-center justify-between rounded-lg border border-primary/40 bg-primary/10 p-3 font-medium text-primary transition-colors hover:bg-primary/20"
           >
-            <span>{ur ? "مرکزی زکوٰۃ کیلکولیٹر" : "Full Zakat Wizard"}</span>
+            <span>{ur ? "مرکزی زکوٰۃ کیلکیولیٹر" : "Full Zakat Wizard"}</span>
             <span className="text-xs">&rarr;</span>
           </Link>
         </div>

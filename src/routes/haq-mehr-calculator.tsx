@@ -117,7 +117,7 @@ const copy = {
       "Qur'an 4:4 — “And give the women their dowries graciously.” Hanafi references: al-Hidayah, Kitab al-Nikah (bab al-mahr); Radd al-Muhtar; al-Fatawa al-Hindiyya — ten dirhams as the minimum Mehr.",
   },
   ur: {
-    title: "حقِ مہر کیلکولیٹر",
+    title: "حقِ مہر کیلکیولیٹر",
     intro: "موجودہ لائیو چاندی کی قیمت کی بنیاد پر حقِ مہر کی مالیت معلوم کریں۔",
     weight: "چاندی کا وزن (گرام)",
     weightHint: "طے شدہ چاندی کی مقدار گرام میں درج کریں۔ یہاں حقِ مہر صرف چاندی پر مبنی ہے۔",

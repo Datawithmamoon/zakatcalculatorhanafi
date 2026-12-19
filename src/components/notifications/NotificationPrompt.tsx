@@ -56,7 +56,7 @@ export function NotificationPrompt() {
         await navigator.serviceWorker.ready;
 
         // اصل پش رکنیت صرف اسی صورت بنتی ہے جب VAPID عوامی چابی ترتیب شدہ ہو۔
-        const vapidPublicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
+        const vapidPublicKey = import.meta.env["VITE_VAPID_PUBLIC_KEY"] as string | undefined;
         let subscribed = false;
         if (vapidPublicKey) {
           try {

@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { alternateLinks } from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
 import { ZakatProvider, useZakat } from "@/components/zakat/context";
 import { AppHeader } from "@/components/zakat/AppHeader";
 import { Wizard } from "@/components/zakat/Wizard";
 
 const title =
-  "Hanafi Zakat Calculator — Gold, Silver, Cash & Nisab | Zakat Calculator Hanafi";
+  "Zakat Calculator Pakistan — Hanafi Zakat Calculator with Live Gold & Silver Rates";
 const description =
   "Calculate your Zakat accurately based on Hanafi Fiqh using live gold and silver rates, Nisab threshold (87.48g gold / 612.36g silver), business assets, and liabilities. Export your Zakat calculation as PDF for record-keeping.";
 
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/zakat-calculator")({
       { property: "og:image", content: `${SITE}/logo.webp` },
       { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
-    links: [{ rel: "canonical", href: SITE + "/zakat-calculator" }],
+    links: alternateLinks("/zakat-calculator"),
     scripts: [
       {
         type: "application/ld+json",

@@ -41,6 +41,15 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
       clone.style.background = "#ffffff";
       clone.style.color = "#111111";
       clone.querySelectorAll<HTMLElement>(".report-header").forEach((h) => (h.style.display = "flex"));
+      // The logo file is 2000x2000; pin it to 64px in the clone or
+      // html2canvas can capture it at natural size and blow up the receipt.
+      clone.querySelectorAll<HTMLImageElement>(".report-header img").forEach((img) => {
+        img.style.width = "64px";
+        img.style.height = "64px";
+        img.style.maxWidth = "64px";
+        img.style.maxHeight = "64px";
+        img.style.objectFit = "contain";
+      });
       clone.querySelectorAll<HTMLElement>(".report-footer, .print-only").forEach(
         (h) => (h.style.display = "block"),
       );
@@ -205,6 +214,9 @@ export function ReportArea({
           <img
             src="/logo.webp"
             alt={ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"}
+            width={64}
+            height={64}
+            style={{ width: "64px", height: "64px", maxWidth: "64px", maxHeight: "64px" }}
             className="size-16 shrink-0 rounded-xl object-contain"
           />
           <div className="min-w-0 flex-1">

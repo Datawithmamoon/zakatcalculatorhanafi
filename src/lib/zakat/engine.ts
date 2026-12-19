@@ -79,7 +79,7 @@ export interface ZakatResult {
   receivablesTotal: number;
   receivablesUncertain: number;
   receivablesBad: number;
-  config?: ZakatConfig;
+  config: ZakatConfig;
   totalAssets: number;
   liabilitiesTotal: number;
   netWealth: number;

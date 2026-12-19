@@ -157,6 +157,12 @@ function InheritancePage() {
     notes.push(ur ? "ذوی الارحام کو ترکہ دیا گیا۔" : "Estate passed to distant kindred (Dhawu al-Arham).");
   if (result.warnings.includes("siblings-excluded")) notes.push(c.siblingsExcluded);
   if (result.warnings.includes("grandmother-excluded")) notes.push(c.grandmotherExcluded);
+  if (result.warnings.includes("unassigned"))
+    notes.push(
+      ur
+        ? "ترکے کا کچھ حصہ ان وارثوں میں تقسیم نہیں ہوا۔ باقی حصے کے لیے مستند عالم سے رہنمائی لیں۔"
+        : "Part of the estate is not distributed among these heirs. Seek qualified scholarly guidance for the remainder.",
+    );
 
   return (
     <PublicShell>

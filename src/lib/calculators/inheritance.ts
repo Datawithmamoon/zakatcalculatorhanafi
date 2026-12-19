@@ -271,11 +271,14 @@ export function calculateInheritance(input: HeirsInput): InheritanceResult {
     exclude("consanguineBrothers", cb, sibBlockReason);
     exclude("consanguineSisters", cs, sibBlockReason);
     fb = fs = cb = cs = 0;
-    if (!maleDesc) warnings.push("siblings-excluded");
-    else if (int(input.fullBrothers) + int(input.fullSisters) > 0) warnings.push("siblings-excluded");
+    // Only warn when siblings were actually entered; otherwise the note misleads.
+    const enteredSiblings =
+      int(input.fullBrothers) +
+      int(input.fullSisters) +
+      int(input.consanguineBrothers ?? 0) +
+      int(input.consanguineSisters ?? 0);
+    if (enteredSiblings > 0) warnings.push("siblings-excluded");
   }
-  if (sibBlockReason && !warnings.includes("siblings-excluded") && int(input.fullBrothers) + int(input.fullSisters) > 0)
-    warnings.push("siblings-excluded");
 
   // ---- uterine siblings
   const uterBlock = anyDesc ? "blockedByDescendant" : asc ? (father ? "blockedByFather" : "blockedByGrandfather") : null;
@@ -510,6 +513,7 @@ export function calculateInheritance(input: HeirsInput): InheritanceResult {
   const distributed = (estate * total.n) / total.d;
 
   if (shares.length === 0) warnings.push("no-heirs");
+  else if (unassignedExact.n > 0) warnings.push("unassigned");
   if (awlApplied) warnings.push("awl");
   if (raddApplied) warnings.push("radd");
 
@@ -760,7 +764,17 @@ export function calculateMunasakha(first: HeirsInput, later: MunasakhaStage[]): 
     const scaled = calculateInheritance({ ...st.heirs, estate: (estate * per.n) / per.d });
     stages.push({ result: scaled, transferred: per, transferredAmount: (estate * per.n) / per.d, valid: true });
     for (const g of r.shares) holdings.set(id(stageNo, g.key), { stage: stageNo, key: g.key, count: g.count, exact: fMul(per, g.exact), amount: 0 });
-    // Any part the later deceased leaves unassigned stays recorded as unassigned.
+    // Keep any part the later deceased leaves unassigned visible in the
+    // consolidated result instead of letting it silently disappear.
+    if (r.unassignedExact.n > 0) {
+      holdings.set(id(stageNo, "unassigned"), {
+        stage: stageNo,
+        key: "unassigned",
+        count: 1,
+        exact: fMul(per, r.unassignedExact),
+        amount: 0,
+      });
+    }
   });
 
   const consolidated = [...holdings.values()]

@@ -55,7 +55,7 @@ export const Route = createFileRoute("/")({
               {
                 "@type": "ListItem",
                 position: 1,
-                name: "Hanafi Zakat Calculator",
+                name: "Zakat Calculator Hanafi",
                 url: `${SITE}/zakat-calculator`,
               },
               {

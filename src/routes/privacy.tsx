@@ -4,7 +4,7 @@ import { EnglishBlock, PublicShell } from "@/components/PublicShell";
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
 const title = "Privacy Policy — Zakat Calculator Hanafi";
 const description =
-  "How the Hanafi Zakat Calculator handles your data: calculations stay in your browser, no financial figures are uploaded, and no personal data is sold.";
+  "How the Zakat Calculator Hanafi handles your data: calculations stay in your browser, no financial figures are uploaded, and no personal data is sold.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -38,7 +38,7 @@ function PrivacyPage() {
       <h1 className="text-2xl font-semibold text-foreground">Privacy Policy</h1>
       <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>
-          The Hanafi Zakat Calculator is designed to be private by default. Every Zakat calculation
+          The Zakat Calculator Hanafi is designed to be private by default. Every Zakat calculation
           runs inside your own browser or device. The amounts you enter for gold, silver, cash,
           business stock, investments, receivables and liabilities are never transmitted to our
           servers.

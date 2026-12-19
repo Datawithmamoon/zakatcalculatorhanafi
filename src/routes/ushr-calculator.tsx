@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { alternateLinks } from "@/lib/seo";
 import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
 import { PublicShell } from "@/components/PublicShell";
 import { ReportArea } from "@/components/calculators/ReportArea";
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/ushr-calculator")({
       { property: "og:image", content: `${SITE}/logo.webp` },
       { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
-    links: [{ rel: "canonical", href: `${SITE}/ushr-calculator` }],
+    links: alternateLinks("/ushr-calculator"),
         scripts: [
       {
         type: "application/ld+json",

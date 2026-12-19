@@ -8,6 +8,7 @@ import {
 } from "@/lib/zakat/engine";
 import { useSettings, type AppSettings } from "@/lib/settings";
 import { useLivePrices, type LivePriceState } from "@/lib/zakat/useLivePrices";
+import { isUrduPath } from "@/lib/zakat/useLangPref";
 
 const STORAGE_KEY = "hanafi-zakat-state-v1";
 
@@ -54,7 +55,7 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
       if (raw) {
         const parsed = JSON.parse(raw) as { prefs?: Prefs; input?: ZakatInput };
         if (parsed.prefs) {
-          setLang(parsed.prefs.lang ?? "en");
+          setLang(isUrduPath(window.location.pathname) ? "ur" : (parsed.prefs.lang ?? "en"));
           setDark(Boolean(parsed.prefs.dark));
           setHighContrast(Boolean(parsed.prefs.highContrast));
         }
@@ -66,6 +67,7 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
     } catch {
       /* corrupted storage is ignored */
     }
+    if (isUrduPath(window.location.pathname)) setLang("ur");
     setHydrated(true);
   }, []);
 
@@ -142,7 +144,18 @@ export function ZakatProvider({ children }: { children: ReactNode }) {
         ? { ...dictionaries[lang], currency: settings.currency_symbol }
         : dictionaries[lang],
       lang,
-      setLang,
+      setLang: (next: Lang) => {
+        const path = window.location.pathname;
+        if (next === "ur" && !isUrduPath(path)) {
+          window.location.assign(path === "/" ? "/ur" : `/ur${path}`);
+          return;
+        }
+        if (next === "en" && isUrduPath(path)) {
+          window.location.assign(path === "/ur" ? "/" : path.replace(/^\/ur/, ""));
+          return;
+        }
+        setLang(next);
+      },
       dark,
       setDark,
       highContrast,

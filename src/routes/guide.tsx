@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { alternateLinks } from "@/lib/seo";
 import { PublicShell } from "@/components/PublicShell";
 import { pageCopy } from "@/lib/zakat/i18n";
 import { useLangPref } from "@/lib/zakat/useLangPref";
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/guide")({
         { property: "og:image", content: `${SITE}/logo.webp` },
         { name: "twitter:image", content: `${SITE}/logo.webp` },
       ],
-      links: [{ rel: "canonical", href: `${SITE}/guide` }],
+      links: alternateLinks("/guide"),
       scripts: [
         {
           type: "application/ld+json",

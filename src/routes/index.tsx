@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { alternateLinks } from "@/lib/seo";
 import { ArrowRight, HandCoins, Coins, Scale, Sprout, Users, Wheat } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: `${SITE}/logo.webp` },
       { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
-    links: [{ rel: "canonical", href: `${SITE}/` }],
+    links: alternateLinks("/"),
     scripts: [
       {
         type: "application/ld+json",

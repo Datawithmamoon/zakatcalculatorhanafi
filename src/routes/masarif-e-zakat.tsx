@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { alternateLinks } from "@/lib/seo";
 import { useState } from "react";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/masarif-e-zakat")({
       { property: "og:image", content: `${SITE}/logo.webp` },
       { name: "twitter:image", content: `${SITE}/logo.webp` },
     ],
-    links: [{ rel: "canonical", href: `${SITE}/masarif-e-zakat` }],
+    links: alternateLinks("/masarif-e-zakat"),
     scripts: [
       {
         type: "application/ld+json",

@@ -9,7 +9,12 @@ interface Stored {
   input?: unknown;
 }
 
+export const isUrduPath = (pathname: string) => pathname === "/ur" || pathname.startsWith("/ur/");
+
 function read(): Lang {
+  // Urdu pages live under /ur so Google can index them separately; the URL
+  // decides the language there, whatever the saved preference says.
+  if (typeof window !== "undefined" && isUrduPath(window.location.pathname)) return "ur";
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return "en";
@@ -51,6 +56,19 @@ export function useLangPref() {
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
+    // Switching language moves to the matching language URL when one exists.
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname;
+      const urdu = isUrduPath(path);
+      if (next === "ur" && !urdu) {
+        window.location.assign(path === "/" ? "/ur" : `/ur${path}`);
+        return;
+      }
+      if (next === "en" && urdu) {
+        window.location.assign(path === "/ur" ? "/" : path.replace(/^\/ur/, ""));
+        return;
+      }
+    }
     setLangState(next);
     try {
       const raw = localStorage.getItem(STORAGE_KEY);

@@ -73,7 +73,7 @@ export const QUESTIONS: Q[] = [
   { en: "Is the recipient your parent, grandparent, child, grandchild, or spouse?", ur: "کیا وصول کنندہ آپ کے والدین، دادا/دادی، نانا/نانی، اولاد، پوتا/نواسا یا میاں/بیوی ہے؟", okAnswer: false,
     failEn: "Zakat cannot be given to one's ascendants, descendants, or spouse. Siblings, uncles, aunts and other relatives may receive it if eligible.",
     failUr: "اپنے اصول (والدین وغیرہ)، فروع (اولاد وغیرہ) اور میاں/بیوی کو زکوٰۃ نہیں دی جا سکتی۔ بہن بھائی، چچا، ماموں، خالہ وغیرہ مستحق ہوں تو دے سکتے ہیں۔" },
-  { en: "Does the recipient own wealth or surplus goods (beyond basic needs and debts) equal to the silver Nisab (612.36 g)?", ur: "کیا وصول کنندہ کے پاس حاجتِ اصلیہ اور قرض سے زائد، چاندی کے نصاب (612.36 گرام) کے برابر مال یا سامان ہے؟", okAnswer: false,
+  { en: "Does the recipient own accessible wealth or surplus goods (beyond basic needs and debts) equal to the silver Nisab (612.36 g)? A stranded traveller cut off from wealth at home answers No.", ur: "کیا وصول کنندہ کے پاس یہاں قابلِ رسائی، حاجتِ اصلیہ اور قرض سے زائد، چاندی کے نصاب (612.36 گرام) کے برابر مال یا سامان ہے؟ گھر کے مال سے کٹا ہوا مسافر ”نہیں“ منتخب کرے۔", okAnswer: false,
     failEn: "A person who owns Nisab beyond basic needs is not a Zakat recipient (ghani).",
     failUr: "جو شخص حاجتِ اصلیہ سے زائد نصاب کا مالک ہو وہ غنی ہے، اسے زکوٰۃ نہیں دی جا سکتی۔" },
   { en: "Will the Zakat be handed over into the recipient's full ownership (not spent on a mosque, burial or public project)?", ur: "کیا زکوٰۃ مستحق کو مالک بنا کر دی جائے گی (مسجد کی تعمیر، کفن دفن یا رفاہی منصوبے پر براہ راست خرچ نہیں)؟", okAnswer: true,
@@ -86,10 +86,19 @@ export function evaluate(answers: boolean[]): number | null {
   return i === -1 ? null : i;
 }
 
+export const CATEGORIES = [
+  { id: "faqir", en: "Poor (Faqir)", ur: "فقیر", noteEn: "Owns less than the Nisab beyond basic needs.", noteUr: "حاجتِ اصلیہ سے زائد نصاب سے کم مال کا مالک ہے۔" },
+  { id: "miskin", en: "Needy (Miskin)", ur: "مسکین", noteEn: "Has little or nothing and is in severe need.", noteUr: "بہت کم یا کچھ نہیں رکھتا اور سخت ضرورت مند ہے۔" },
+  { id: "gharim", en: "Debtor (Gharim)", ur: "مقروض (غارم)", noteEn: "Debt exceeds accessible assets, so the net wealth is below the Nisab.", noteUr: "قرض قابلِ رسائی مال سے زائد ہے، اس لیے خالص مال نصاب سے کم ہے۔" },
+  { id: "ibn-sabil", en: "Stranded traveller (Ibn al-Sabil)", ur: "مسافر (ابن السبیل)", noteEn: "Cut off from wealth at home and in need while travelling.", noteUr: "سفر میں گھر کے مال سے کٹا ہوا اور ضرورت مند ہے۔" },
+  { id: "other", en: "Other / not sure", ur: "دیگر / معلوم نہیں", noteEn: "Eligibility is judged by the conditions below.", noteUr: "اہلیت کا فیصلہ نیچے والی شرائط سے ہوگا۔" },
+] as const;
+
 function MasarifPage() {
   const { lang } = useLangPref();
   const ur = lang === "ur";
   const [answers, setAnswers] = useState<boolean[]>([]);
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number] | null>(null);
   const step = answers.length;
   const failIdx = evaluate(answers);
   const failed = failIdx !== null;
@@ -111,6 +120,19 @@ function MasarifPage() {
         </p>
       </section>
       <Card className="mx-auto max-w-2xl shadow-soft">
+        {!category ? (
+          <CardContent className="pt-6">
+            <p className="mb-3 font-semibold">{ur ? "وصول کنندہ کس مصرف میں آتا ہے؟" : "Which recipient category applies?"}</p>
+            <div className="grid gap-2">
+              {CATEGORIES.map((c) => (
+                <Button key={c.id} variant="outline" className="min-h-11 justify-start" onClick={() => setCategory(c)}>
+                  {ur ? c.ur : c.en}
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        ) : (
+          <>
         <CardHeader>
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={step}>
             <div className="h-full bg-primary transition-all" style={{ width: `${(step / QUESTIONS.length) * 100}%` }} />
@@ -147,7 +169,7 @@ function MasarifPage() {
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {failed ? (ur ? QUESTIONS[failIdx]!.failUr : QUESTIONS[failIdx]!.failEn)
-                      : ur ? "تمام شرائط پوری ہیں۔ یہ شخص مصارفِ زکوٰۃ (فقیر/مسکین) میں شامل ہے۔" : "All conditions are met; this person falls among the Zakat recipients (faqir/miskin)."}
+                      : ur ? `تمام شرائط پوری ہیں۔ یہ شخص مصارفِ زکوٰۃ میں شامل ہے: ${category.ur}۔ ${category.noteUr}` : `All conditions are met; this person falls among the Zakat recipients: ${category.en}. ${category.noteEn}`}
                   </p>
                 </div>
               </div>
@@ -162,13 +184,15 @@ function MasarifPage() {
               <p className="mt-3 text-xs text-muted-foreground">
                 {ur ? "حوالہ: سورۃ التوبہ 60؛ الدر المختار، فتاویٰ ہندیہ (باب المصرف)۔ پیچیدہ صورت میں مستند مفتی سے رجوع کریں۔" : "Sources: Qur'an 9:60; Durr al-Mukhtar, Fatawa Hindiyya (Bab al-Masrif). Consult a qualified Mufti for complex cases."}
               </p>
-              <Button variant="outline" className="no-print mt-4 min-h-11" onClick={() => setAnswers([])}>
+              <Button variant="outline" className="no-print mt-4 min-h-11" onClick={() => { setAnswers([]); setCategory(null); }}>
                 <RotateCcw className="size-4" aria-hidden />{ur ? "دوبارہ چیک کریں" : "Check again"}
               </Button>
             </div>
             </ReportArea>
           )}
         </CardContent>
+          </>
+        )}
       </Card>
     </PublicShell>
   );

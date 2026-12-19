@@ -43,7 +43,7 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
       if (clone.dir === "rtl") {
         // Nastaliq needs its font and tall line-height in the capture too,
         // otherwise Urdu text is clipped in the PDF unlike print.
-        clone.style.fontFamily = '"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif';
+        clone.style.fontFamily = '"Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif';
         clone.style.lineHeight = "2.6";
         clone.querySelectorAll<HTMLElement>("*").forEach((h) => {
           h.style.lineHeight = "2.6";

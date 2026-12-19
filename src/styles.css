@@ -21,7 +21,7 @@
 @theme inline {
   --font-sans:
     "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-urdu: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-emerald-deep: var(--emerald-deep);

@@ -26,7 +26,7 @@ const MONEY_GROUPS: Partial<Record<StepKey, MoneyGroup>> = {
 };
 
 export function Wizard() {
-  const { t, input, update, setMoney, reset, config } = useZakat();
+  const { t, lang, input, update, setMoney, reset, config } = useZakat();
   const [index, setIndex] = useState(0);
   const [showResults, setShowResults] = useState(false);
   // Every user answers the complete questionnaire — no quick templates.
@@ -133,6 +133,17 @@ export function Wizard() {
           )}
 
           {(stepKey === "gold" || stepKey === "silver") && <MetalStep metal={stepKey} />}
+
+          {(stepKey === "cash" ||
+            stepKey === "business" ||
+            stepKey === "investments" ||
+            stepKey === "receivables") && (
+            <p className="rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium">
+              {lang === "ur"
+                ? "ہر رقم صرف ایک بار درج کریں۔ اگر کوئی رقم پہلے کسی خانے یا مرحلے میں لکھ چکے ہیں تو اسے یہاں دوبارہ نہ لکھیں۔"
+                : "Count each amount only once. If you already entered an amount in another field or step, do not enter it again here."}
+            </p>
+          )}
 
           {group && (
             <div className="grid gap-4 sm:grid-cols-2">

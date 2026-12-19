@@ -216,7 +216,7 @@ const en: Dict = {
       fields: {
         home: "Cash at home",
         wallet: "Cash in wallet",
-        bank: "Cash in bank",
+        bank: "Other bank accounts (not current/savings below)",
         current: "Current accounts",
         savings: "Savings accounts",
         prizeBonds: "Prize bonds (face value)",
@@ -230,18 +230,18 @@ const en: Dict = {
       intro: "Wealth held for trade.",
       edu: {
         included:
-          "Trading stock, inventory, raw materials that become part of the product, goods for sale, business cash and business receivables — valued at current selling price.",
+          "Trading stock, raw materials that become part of the product, other goods for sale, business cash and business receivables — valued at current selling price. Count each amount in only one field: do not repeat the same stock, cash or receivable in another field or step.",
         excluded:
           "Machinery, equipment, delivery vehicles, shop fittings and the premises themselves — these are tools of trade, not merchandise.",
         mistakes: "Valuing stock at cost price instead of current market value.",
         ruling: "Urud al-tijarah (goods of trade) are zakatable at their market value on the due date.",
       },
       fields: {
-        stock: "Trading stock",
-        inventory: "Inventory / raw materials",
-        goods: "Goods for sale",
-        cash: "Business cash",
-        receivables: "Business receivables",
+        stock: "Finished trading stock for sale",
+        inventory: "Raw materials / work in progress (not counted above)",
+        goods: "Other goods for sale (not counted above)",
+        cash: "Business cash (not entered in Cash & bank)",
+        receivables: "Business receivables (not entered later)",
       },
     },
     investments: {
@@ -261,8 +261,8 @@ const en: Dict = {
         mutualFunds: "Mutual funds",
         islamic: "Islamic investments / Sukuk",
         crypto: "Crypto assets",
-        goldEtf: "Gold ETF",
-        silverEtf: "Silver ETF",
+        goldEtf: "Gold ETF (not entered as gold above)",
+        silverEtf: "Silver ETF (not entered as silver above)",
       },
     },
     receivables: {
@@ -272,12 +272,12 @@ const en: Dict = {
         included: "Loans to trustworthy people and confirmed salaries or payments due to you.",
         excluded:
           "Debts denied by the borrower or with no realistic hope of recovery are excluded until actually received.",
-        mistakes: "Counting bad debt as an asset, or ignoring recoverable loans altogether.",
+        mistakes: "Counting bad debt as an asset, ignoring recoverable loans, or entering business receivables again here after the Business assets step.",
         ruling:
           "Hanafi jurists classify debt as strong (dayn qawi — zakatable yearly), weak/uncertain (pay when received), and unrecoverable (no Zakat). Only strong debt is added here.",
       },
       fields: {
-        likely: "Highly likely to recover",
+        likely: "Personal loans likely to recover (not business receivables above)",
         uncertain: "Uncertain (pay when received)",
         bad: "Bad debt (excluded)",
       },
@@ -471,7 +471,7 @@ const ur: Dict = {
       fields: {
         home: "گھر کی نقدی",
         wallet: "جیب کی نقدی",
-        bank: "بینک میں رقم",
+        bank: "دیگر بینک اکاؤنٹ (نیچے والے کرنٹ/سیونگ کے علاوہ)",
         current: "کرنٹ اکاؤنٹ",
         savings: "سیونگ اکاؤنٹ",
         prizeBonds: "پرائز بانڈ",
@@ -484,17 +484,17 @@ const ur: Dict = {
       title: "کاروباری اثاثے",
       intro: "تجارت کے لیے رکھا گیا مال۔",
       edu: {
-        included: "مالِ تجارت، اسٹاک، خام مال، فروخت کے لیے اشیاء، کاروباری نقدی اور وصول طلب رقوم۔",
+        included: "مالِ تجارت، خام مال، دیگر فروخت کے لیے اشیاء، کاروباری نقدی اور وصول طلب رقوم۔ ہر رقم صرف ایک خانے میں درج کریں؛ ایک ہی اسٹاک، نقدی یا وصول طلب رقم کسی دوسرے خانے یا مرحلے میں دوبارہ نہ لکھیں۔",
         excluded: "مشینری، اوزار، گاڑیاں، دکان کا فرنیچر اور عمارت — یہ آلاتِ تجارت ہیں، مالِ تجارت نہیں۔",
         mistakes: "اسٹاک کی قیمت لاگت پر لگانا بجائے موجودہ بازاری قیمت کے۔",
         ruling: "عروضِ تجارت پر بازاری قیمت کے مطابق زکوٰۃ واجب ہے۔",
       },
       fields: {
-        stock: "مالِ تجارت",
-        inventory: "اسٹاک / خام مال",
-        goods: "فروخت کے لیے اشیاء",
-        cash: "کاروباری نقدی",
-        receivables: "کاروباری واجبات الوصول",
+        stock: "فروخت کے لیے تیار مالِ تجارت",
+        inventory: "خام مال / زیرِ تیاری مال (اوپر شمار نہ کیا ہو)",
+        goods: "دیگر فروخت کے لیے اشیاء (اوپر شمار نہ کی ہوں)",
+        cash: "کاروباری نقدی (نقدی و بینک میں درج نہ کی ہو)",
+        receivables: "کاروباری واجبات الوصول (بعد میں دوبارہ درج نہ کریں)",
       },
     },
     investments: {
@@ -512,8 +512,8 @@ const ur: Dict = {
         mutualFunds: "میوچل فنڈز",
         islamic: "اسلامی سرمایہ کاری / صکوک",
         crypto: "کرپٹو اثاثے",
-        goldEtf: "گولڈ ETF",
-        silverEtf: "سلور ETF",
+        goldEtf: "گولڈ ETF (اوپر سونے میں درج نہ کیا ہو)",
+        silverEtf: "سلور ETF (اوپر چاندی میں درج نہ کیا ہو)",
       },
     },
     receivables: {
@@ -522,12 +522,12 @@ const ur: Dict = {
       edu: {
         included: "قابلِ اعتماد لوگوں کو دیا گیا قرض اور یقینی واجب الادا رقوم۔",
         excluded: "منکر یا ناقابلِ وصول قرض، جب تک وصول نہ ہو زکوٰۃ نہیں۔",
-        mistakes: "ڈوبے ہوئے قرض کو اثاثہ شمار کرنا، یا قابلِ وصول قرض چھوڑ دینا۔",
+        mistakes: "ڈوبے ہوئے قرض کو اثاثہ شمار کرنا، قابلِ وصول قرض چھوڑ دینا، یا کاروباری واجبات الوصول یہاں دوبارہ درج کرنا۔",
         ruling:
           "فقہ حنفی میں دَین قوی پر ہر سال زکوٰۃ ہے، دَین ضعیف پر وصولی کے بعد، اور ناقابلِ وصول پر زکوٰۃ نہیں۔",
       },
       fields: {
-        likely: "وصولی کا قوی امکان",
+        likely: "ذاتی قرض، وصولی کا قوی امکان (کاروباری واجبات کے علاوہ)",
         uncertain: "غیر یقینی (وصولی پر ادا کریں)",
         bad: "ڈوبا ہوا قرض (شامل نہیں)",
       },

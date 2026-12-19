@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Route as BaseRoute } from "../fitrana-calculator";
 import { alternateLinks, SITE } from "@/lib/seo";
 
-const title = "فطرانہ کیلکولیٹر — صدقۃ الفطر کا حساب";
+const title = "فطرانہ کیلکیولیٹر — صدقۃ الفطر کا حساب";
 const description = "اپنے اور زیرِ کفالت افراد کا صدقۃ الفطر حنفی مقدار نصف صاع گندم فی کس کے حساب سے اردو میں معلوم کریں۔";
 const Page = BaseRoute.options.component!;
 

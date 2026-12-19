@@ -55,35 +55,49 @@ export function NotificationPrompt() {
         const registration = await navigator.serviceWorker.register("/sw.js");
         await navigator.serviceWorker.ready;
 
-        // ایک فوری خوش آمدید کا ٹیسٹ نوٹیفکیشن دکھائیں
+        // اصل پش رکنیت صرف اسی صورت بنتی ہے جب VAPID عوامی چابی ترتیب شدہ ہو۔
+        const vapidPublicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
+        let subscribed = false;
+        if (vapidPublicKey) {
+          try {
+            const sub =
+              (await registration.pushManager.getSubscription()) ??
+              (await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: vapidPublicKey,
+              }));
+            const { error } = await (supabase.from as any)("push_subscriptions").upsert(
+              {
+                endpoint: sub.endpoint,
+                p256dh: sub.toJSON().keys?.["p256dh"] || null,
+                auth: sub.toJSON().keys?.["auth"] || null,
+                user_agent: navigator.userAgent,
+                updated_at: new Date().toISOString(),
+              },
+              { onConflict: "endpoint" },
+            );
+            subscribed = !error;
+          } catch (_) {
+            subscribed = false;
+          }
+        }
+
         registration.showNotification(
           urdu ? "زکوٰۃ کیلکولیٹر حنفی — شکریہ!" : "Zakat Calculator Hanafi — Welcome!",
           {
-            body: urdu 
-              ? "نوٹیفکیشن کامیابی سے آن ہو چکے ہیں۔ اب آپ کو سونے چاندی کے ریٹس اور زکوٰۃ کی اپڈیٹس ملتی رہیں گی۔" 
-              : "Notifications enabled! You will now receive gold, silver and Zakat updates.",
+            body: subscribed
+              ? urdu
+                ? "نوٹیفکیشن آن ہو چکے ہیں اور آپ کی رکنیت محفوظ ہو گئی ہے۔"
+                : "Notifications are on and your subscription has been saved."
+              : urdu
+                ? "اس آلے پر نوٹیفکیشن کی اجازت مل گئی ہے۔ باقاعدہ اپڈیٹس کی ترسیل ابھی فعال نہیں ہے۔"
+                : "Notification permission is granted on this device. Regular update delivery is not active yet.",
             icon: "/icon-192.png?v=2.0",
             badge: "/favicon.png?v=2.0",
             dir: urdu ? "rtl" : "ltr",
             lang: urdu ? "ur" : "en",
           }
         );
-
-        // سبسکرپشن ڈیٹا ڈیٹابیس میں محفوظ کرنے کی کوشش
-        try {
-          const sub = await registration.pushManager.getSubscription();
-          if (sub) {
-            await (supabase.from as any)("push_subscriptions").upsert({
-              endpoint: sub.endpoint,
-              p256dh: sub.toJSON().keys?.["p256dh"] || null,
-              auth: sub.toJSON().keys?.["auth"] || null,
-              user_agent: navigator.userAgent,
-              updated_at: new Date().toISOString(),
-            }, { onConflict: "endpoint" });
-          }
-        } catch (_) {
-          // اگر ابھی ڈیٹابیس کا اگلا مرحلہ باقی ہو تو بھی ایپ نہ رکے
-        }
 
         // 1.5 سیکنڈ بعد بینر خود بند کر دیں
         setTimeout(() => setShow(false), 1500);
@@ -124,8 +138,8 @@ export function NotificationPrompt() {
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
               {urdu
-                ? "سونے و چاندی کے لائیو ریٹس، نصاب میں تبدیلی اور زکوٰۃ و رمضان کی اہم یاد دہانیاں بروقت حاصل کرنے کے لیے نوٹیفکیشن آن کریں۔"
-                : "Enable notifications for live gold & silver rates, Nisab threshold changes, and important Ramadan reminders."}
+                ? "سونے و چاندی کے ریٹس اور زکوٰۃ کی یاد دہانیوں کے لیے نوٹیفکیشن کی اجازت دیں۔ باقاعدہ ترسیل فعال ہونے پر ہی اپڈیٹس بھیجی جائیں گی۔"
+                : "Allow notifications for gold & silver rates and Zakat reminders. Updates will be sent only once regular delivery is active."}
             </p>
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2">

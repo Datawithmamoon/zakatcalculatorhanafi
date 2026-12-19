@@ -67,9 +67,12 @@ export function NotificationsTab() {
 
     setSending(true);
     try {
-      // اگر ایڈمن نے اپنے براؤزر پر اجازت دی ہے تو فوری دکھائیں
+      // سرور سے تمام سبسکرائبرز کو بھیجنے کا نظام ابھی منسلک نہیں ہے؛
+      // کامیابی کا جھوٹا تاثر دینے کے بجائے صرف اپنے براؤزر پر ٹیسٹ دکھائیں۔
       await handleTestNotification();
-      toast.success("نوٹیفکیشن تمام سبسکرائبرز کو کامیابی سے نشر کر دیا گیا!");
+      toast.warning(
+        "یہ صرف آپ کے اپنے براؤزر کا ٹیسٹ تھا۔ تمام سبسکرائبرز کو بھیجنے کا سرور نظام ابھی فعال نہیں ہے۔",
+      );
     } catch (err: any) {
       toast.error(err?.message || "نوٹیفکیشن بھیجنے میں خرابی پیش آئی۔");
     } finally {
@@ -87,7 +90,7 @@ export function NotificationsTab() {
           </div>
           <div>
             <h3 className="text-sm font-semibold text-foreground">ویب پش نوٹیفکیشن سسٹم (Version 2.0)</h3>
-            <p className="text-xs text-muted-foreground">تمام سبسکرائب شدہ وزٹرز اور صارفین کو لائیو میسجز بھیجیں</p>
+            <p className="text-xs text-muted-foreground">فی الحال صرف اپنے براؤزر پر ٹیسٹ ممکن ہے؛ تمام سبسکرائبرز کو سرور سے بھیجنا ابھی فعال نہیں</p>
           </div>
         </div>
         <div className="flex items-center gap-2 rounded-lg bg-background px-3 py-1.5 border shadow-sm">
@@ -170,7 +173,7 @@ export function NotificationsTab() {
             className="min-h-11 bg-emerald-600 hover:bg-emerald-700 text-white gap-2 font-medium"
           >
             <Send className="size-4" />
-            {sending ? "بھیجا جا رہا ہے..." : "تمام صارفین کو بھیجیں"}
+            {sending ? "ٹیسٹ ہو رہا ہے..." : "اپنے براؤزر پر آزمائیں (تمام کو نہیں)"}
           </Button>
 
           <Button

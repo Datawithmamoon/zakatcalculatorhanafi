@@ -44,9 +44,10 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
         // Nastaliq needs its font and tall line-height in the capture too,
         // otherwise Urdu text is clipped in the PDF unlike print.
         clone.style.fontFamily = '"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif';
-        clone.style.lineHeight = "2.1";
+        clone.style.lineHeight = "2.6";
         clone.querySelectorAll<HTMLElement>("*").forEach((h) => {
-          h.style.lineHeight = "2.1";
+          h.style.lineHeight = "2.6";
+          h.style.overflow = "visible";
         });
       }
       clone.querySelectorAll<HTMLElement>(".report-header").forEach((h) => (h.style.display = "flex"));
@@ -153,7 +154,7 @@ export function ReportArea({
 
   const refreshStamp = () =>
     setGeneratedAt(
-      new Intl.DateTimeFormat(ur ? "ur-PK" : "en-GB", {
+      new Intl.DateTimeFormat(ur ? "ur-PK-u-nu-latn" : "en-GB", {
         dateStyle: "medium",
         timeStyle: "short",
       }).format(new Date()),

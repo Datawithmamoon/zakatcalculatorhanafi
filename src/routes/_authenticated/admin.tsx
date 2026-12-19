@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 
 const title = "Admin Panel — Zakat Calculator Hanafi";
 const description =
-  "Manage gold and silver prices, currency exchange rates, Nisab thresholds, FAQs and educational content for the Hanafi Zakat Calculator.";
+  "Manage gold and silver prices, currency exchange rates, Nisab thresholds, FAQs and educational content for the Zakat Calculator Hanafi.";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({

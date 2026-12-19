@@ -1,6 +1,6 @@
 # Zakat Pro
 
-I have Built a Professional Hanafi Zakat Calculator Web Application
+I have Built a Professional Zakat Calculator Hanafi Web Application
 
 
 

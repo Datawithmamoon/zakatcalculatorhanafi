@@ -12,7 +12,7 @@ import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 const title = "Admin Sign In — Zakat Calculator Hanafi";
 const description =
-  "Sign in to manage gold and silver prices, currency rates, Nisab settings, FAQs and educational content for the Hanafi Zakat Calculator.";
+  "Sign in to manage gold and silver prices, currency rates, Nisab settings, FAQs and educational content for the Zakat Calculator Hanafi.";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({

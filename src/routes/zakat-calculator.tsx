@@ -6,7 +6,7 @@ import { AppHeader } from "@/components/zakat/AppHeader";
 import { Wizard } from "@/components/zakat/Wizard";
 
 const title =
-  "Zakat Calculator Pakistan — Hanafi Zakat Calculator with Live Gold & Silver Rates";
+  "Zakat Calculator Pakistan — Zakat Calculator Hanafi with Live Gold & Silver Rates";
 const description =
   "Calculate your Zakat accurately based on Hanafi Fiqh using live gold and silver rates, Nisab threshold (87.48g gold / 612.36g silver), business assets, and liabilities. Export your Zakat calculation as PDF for record-keeping.";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/zakat-calculator")({
       {
         name: "keywords",
         content:
-          "Hanafi Zakat Calculator, Pakistan Zakat Calculator, Islamic Zakat Calculator, calculate Zakat online, live gold rate, live silver rate, Zakat Nisab",
+          "Zakat Calculator Hanafi, Pakistan Zakat Calculator, Islamic Zakat Calculator, calculate Zakat online, live gold rate, live silver rate, Zakat Nisab",
       },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: title },
@@ -87,7 +87,7 @@ function Shell() {
           </span>
         </nav>
         <h1 className="mb-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-         {lang === "ur" ? "آن لائن زکوٰۃ کیلکولیٹر (حنفی)" : "Hanafi Zakat Calculator Online"}
+         {lang === "ur" ? "آن لائن زکوٰۃ کیلکولیٹر (حنفی)" : "Zakat Calculator Hanafi Online"}
         </h1>
         <Wizard />
       </main>

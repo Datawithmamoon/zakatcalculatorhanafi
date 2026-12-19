@@ -28,7 +28,7 @@ export function generateZakatPdf(result: ZakatResult, opts: PdfOptions): jsPDF {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text(opts.appName ?? "Hanafi Zakat Calculator", margin, 46);
+  doc.text(opts.appName ?? "Zakat Calculator Hanafi", margin, 46);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text("Zakat statement prepared according to Hanafi jurisprudence", margin, 66);

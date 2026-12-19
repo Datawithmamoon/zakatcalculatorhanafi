@@ -4,7 +4,7 @@ import { EnglishBlock, PublicShell } from "@/components/PublicShell";
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
 const title = "Terms & Conditions — Zakat Calculator Hanafi";
 const description =
-  "Terms of use for the free Hanafi Zakat Calculator, including acceptable use, accuracy of live gold and silver rates, and limitation of liability.";
+  "Terms of use for the free Zakat Calculator Hanafi, including acceptable use, accuracy of live gold and silver rates, and limitation of liability.";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({

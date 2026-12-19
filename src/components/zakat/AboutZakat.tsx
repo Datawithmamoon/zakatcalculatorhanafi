@@ -11,7 +11,7 @@ export function AboutZakat() {
       >
         <div>
           <h2 id="about-heading" className="text-base font-semibold text-foreground">
-            About this Hanafi Zakat Calculator
+            About this Zakat Calculator Hanafi
           </h2>
           <p className="mt-2">
             This free Islamic Zakat calculator lets you calculate Zakat online step by step

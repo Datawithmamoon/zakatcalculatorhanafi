@@ -29,11 +29,13 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
     backgroundColor: "#ffffff",
     windowWidth: 900,
     useCORS: true,
-    onclone: (doc) => {
+    onclone: (doc, clone) => {
       // A receipt is always light, even when the app is in dark mode.
       doc.documentElement.classList.remove("dark");
-      const clone = doc.querySelector<HTMLElement>("[data-report-clone]");
-      if (!clone) return;
+      // html2canvas passes the cloned report element as the second argument.
+      // (Querying the cloned document for a marker attribute that was never
+      // set made this whole block silently do nothing, so the PDF missed the
+      // receipt header/footer and kept screen-only elements.)
       clone.style.width = "780px";
       clone.style.padding = "28px";
       clone.style.background = "#ffffff";
@@ -186,7 +188,7 @@ export function ReportArea({
 
   return (
     <>
-      <div ref={ref} dir={ur ? "rtl" : "ltr"} className="space-y-4">
+      <div ref={ref} data-report-clone dir={ur ? "rtl" : "ltr"} className="space-y-4">
         <div className="report-header mb-4 hidden items-center gap-4 border-b-2 border-primary/30 pb-4">
           <img
             src="/logo.webp"

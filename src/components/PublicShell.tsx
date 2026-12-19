@@ -28,31 +28,31 @@ export function PublicShell({ children }: { children: ReactNode }) {
   const calculators = [
     {
       to: "/zakat-calculator",
-      title: urdu ? "زکوٰۃ کیلکولیٹر" : "Zakat Calculator",
+      title: urdu ? "زکوٰۃ کیلکیولیٹر" : "Zakat Calculator",
       desc: urdu ? "سونے، چاندی اور نقدی پر زکوٰۃ" : "Zakat on gold, cash & wealth",
       icon: Coins,
     },
     {
       to: "/haq-mehr-calculator",
-      title: urdu ? "حقِ مہر کیلکولیٹر" : "Haq Mehr Calculator",
+      title: urdu ? "حقِ مہر کیلکیولیٹر" : "Haq Mehr Calculator",
       desc: urdu ? "چاندی کے شرعی اوزان اور ریٹ" : "Based on live silver rates",
       icon: Scale,
     },
     {
       to: "/fitrana-calculator",
-      title: urdu ? "فطرانہ کیلکولیٹر" : "Fitrana Calculator",
+      title: urdu ? "فطرانہ کیلکیولیٹر" : "Fitrana Calculator",
       desc: urdu ? "صدقۃ الفطر برائے اہل خانہ" : "Sadaqat al-Fitr for household",
       icon: HandCoins,
     },
     {
       to: "/ushr-calculator",
-      title: urdu ? "عشر کیلکولیٹر" : "Ushr Calculator",
+      title: urdu ? "عشر کیلکیولیٹر" : "Ushr Calculator",
       desc: urdu ? "زرعی پیداوار اور فصلوں کا عشر" : "Agricultural produce calculation",
       icon: Wheat,
     },
     {
       to: "/inheritance-calculator",
-      title: urdu ? "وراثت کیلکولیٹر" : "Inheritance Calculator",
+      title: urdu ? "وراثت کیلکیولیٹر" : "Inheritance Calculator",
       desc: urdu ? "شرعی حصص اور ترکے کی تقسیم" : "Hanafi estate & heirs distribution",
       icon: Users,
     },
@@ -98,7 +98,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                 onBlur={() => setTimeout(() => setCalcDropdownOpen(false), 200)}
                 className="flex items-center gap-1 rounded-md px-3 py-2 font-medium transition hover:bg-white/10"
               >
-                <span>{urdu ? "کیلکولیٹرز" : "Calculators"}</span>
+                <span>{urdu ? "کیلکیولیٹرز" : "Calculators"}</span>
                 <ChevronDown className={`size-4 transition-transform duration-200 ${calcDropdownOpen ? "rotate-180" : ""}`} />
               </button>
 
@@ -183,7 +183,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               </Link>
 
               <div className="my-1 border-t border-white/10 pt-2 pb-1 text-xs font-semibold text-primary-foreground/75 px-3">
-                {urdu ? "اسلامی کیلکولیٹرز" : "Islamic Calculators"}
+                {urdu ? "اسلامی کیلکیولیٹرز" : "Islamic Calculators"}
               </div>
 
               {calculators.map((calc) => {

@@ -153,7 +153,7 @@ export function ResultsView({
           </div>
         </dl>
         <p className="mt-3 text-xs text-muted-foreground">
-          {lang === "ur" ? "قیمت کا ماخذ" : "Price source"}: {settings?.price_source ?? "manual"}
+          {lang === "ur" ? "قیمت کا ماخذ" : "Price source"}: <bdi>{settings?.price_source ?? "manual"}</bdi>
         </p>
       </section>
 

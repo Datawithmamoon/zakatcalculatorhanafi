@@ -334,7 +334,14 @@ function InheritancePage() {
         ) : (
           <>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full table-fixed text-sm">
+                <colgroup>
+                  <col style={{ width: "28%" }} />
+                  <col style={{ width: "24%" }} />
+                  <col style={{ width: "14%" }} />
+                  <col style={{ width: "14%" }} />
+                  <col style={{ width: "20%" }} />
+                </colgroup>
                 <thead>
                   <tr className="border-b text-start text-xs uppercase text-muted-foreground">
                     <th className="py-2 text-start font-medium">{c.heir}</th>
@@ -357,7 +364,7 @@ function InheritancePage() {
                       <td className="py-2 text-muted-foreground" dir="ltr">
                         {s.finalSahm}/{result.tashihAsl}
                       </td>
-                      <td className="py-2 text-muted-foreground">{fractionLabel(s.fraction)}</td>
+                      <td className="py-2 text-muted-foreground" dir="ltr">{fractionLabel(s.fraction)}</td>
                       <td className="py-2 text-end font-medium">
                         {money(s.amount)}
                         {s.count > 1 && (

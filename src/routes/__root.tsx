@@ -96,6 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "An Islamic Zakat calculator for Muslims to accurately determine Zakat obligations based on Hanafi Fiqh." },
       { property: "og:url", content: "https://zakatcalculatorhanafi.lovable.app/" },
       { property: "og:image", content: "https://zakatcalculatorhanafi.lovable.app/logo.webp" },
+      { property: "og:image:width", content: "2000" },
+      { property: "og:image:height", content: "2000" },
+      { property: "og:image:alt", content: "Zakat Calculator Hanafi logo" },
       { name: "twitter:image", content: "https://zakatcalculatorhanafi.lovable.app/logo.webp" },
     ],
     links: [

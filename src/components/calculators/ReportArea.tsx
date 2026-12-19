@@ -40,6 +40,15 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
       clone.style.padding = "18px";
       clone.style.background = "#ffffff";
       clone.style.color = "#111111";
+      if (clone.dir === "rtl") {
+        // Nastaliq needs its font and tall line-height in the capture too,
+        // otherwise Urdu text is clipped in the PDF unlike print.
+        clone.style.fontFamily = '"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif';
+        clone.style.lineHeight = "2.1";
+        clone.querySelectorAll<HTMLElement>("*").forEach((h) => {
+          h.style.lineHeight = "2.1";
+        });
+      }
       clone.querySelectorAll<HTMLElement>(".report-header").forEach((h) => (h.style.display = "flex"));
       // The logo file is 2000x2000; pin it to 64px in the clone or
       // html2canvas can capture it at natural size and blow up the receipt.
@@ -225,12 +234,17 @@ export function ReportArea({
             </p>
             <p className="text-base font-semibold text-primary">{title}</p>
             <p className="text-xs text-muted-foreground">
-              {generatedAt ? <bdi>{generatedAt}</bdi> : null}
-              {generatedAt ? " — " : ""}
-              <bdi dir="ltr">zakatcalculatorhanafi.lovable.app</bdi>
+              {generatedAt ? (
+                <span className="block">
+                  <bdi>{generatedAt}</bdi>
+                </span>
+              ) : null}
+              <span className="block" dir="ltr">
+                zakatcalculatorhanafi.lovable.app
+              </span>
             </p>
           </div>
-          <p className="shrink-0 rounded-full border border-primary/30 px-3 py-1 text-xs font-semibold text-primary">
+          <p className="shrink-0 rounded-full border border-primary bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">
             {ur ? "نتیجے کی رسید" : "Result receipt"}
           </p>
         </div>
@@ -242,9 +256,12 @@ export function ReportArea({
               : "This result follows Hanafi jurisprudence and is provided for guidance only. For complex situations, please consult a qualified Mufti."}
           </p>
           <p className="mt-1 font-medium text-foreground">
-            <bdi>{ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"}</bdi>
-            {" — "}
-            <bdi dir="ltr">zakatcalculatorhanafi.lovable.app</bdi>
+            <span className="block">
+              <bdi>{ur ? "حنفی زکوٰۃ کیلکولیٹر" : "Zakat Calculator Hanafi"}</bdi>
+            </span>
+            <span className="block" dir="ltr">
+              zakatcalculatorhanafi.lovable.app
+            </span>
           </p>
         </div>
       </div>

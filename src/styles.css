@@ -201,7 +201,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  [dir="rtl"] body,
+  body [dir="rtl"],
   .font-urdu {
     font-family: var(--font-urdu);
     line-height: 2.1;

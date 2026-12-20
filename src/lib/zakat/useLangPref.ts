@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 import type { Lang } from "./i18n";
 
 const STORAGE_KEY = "hanafi-zakat-state-v1";
@@ -33,9 +34,10 @@ function read(): Lang {
  * pages do not flip LTR -> RTL after hydration (layout shift).
  */
 export function useLangPref() {
-  const [lang, setLangState] = useState<Lang>(() =>
-    typeof window !== "undefined" && isUrduPath(window.location.pathname) ? "ur" : "en",
-  );
+  // Router location is known on the server too, so /ur pages render Urdu
+  // in the first server HTML instead of flashing English before hydration.
+  const { pathname } = useLocation();
+  const [lang, setLangState] = useState<Lang>(() => (isUrduPath(pathname) ? "ur" : "en"));
 
   useEffect(() => {
     setLangState(read());

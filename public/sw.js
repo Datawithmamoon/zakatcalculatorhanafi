@@ -1,4 +1,4 @@
-// Zakat Calculator Hanafi - Service Worker (Version 2.0)
+// Zakat Calculator Hanafi - Service Worker (Version 3.0)
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
@@ -63,4 +63,10 @@ self.addEventListener('notificationclick', (event) => {
       }
     })
   );
+});
+
+// Fetch handler required for Chrome installability. Network-only:
+// no caching, so pages and prices are never stale.
+self.addEventListener('fetch', (event) => {
+  event.respondWith(fetch(event.request));
 });

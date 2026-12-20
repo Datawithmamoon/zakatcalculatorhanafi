@@ -185,6 +185,21 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  // Register the service worker on every visit (not only after notification
+  // permission) so Chrome can offer app installation, and capture the
+  // install prompt early in case it fires before the install button mounts.
+  useEffect(() => {
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      (window as unknown as { __bipEvent?: Event }).__bipEvent = e;
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

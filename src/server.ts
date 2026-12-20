@@ -61,6 +61,37 @@ function withSecurityHeaders(response: Response): Response {
   }
 }
 
+/**
+ * Urdu pages live under /ur and their body already renders in Urdu on the
+ * server, but the root shell hard-codes <html lang="en" dir="ltr"> and the
+ * bootstrap script flips it before first paint. Rewrite that one tag here
+ * so the very first HTML for /ur is already lang="ur" dir="rtl" (no flip,
+ * correct language for crawlers). Only /ur HTML is buffered; everything
+ * else streams through untouched. Any failure returns the original body.
+ */
+async function withUrduHtmlTag(request: Request, response: Response): Promise<Response> {
+  try {
+    const { pathname } = new URL(request.url);
+    if (pathname !== "/ur" && !pathname.startsWith("/ur/")) return response;
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!contentType.includes("text/html")) return response;
+    if (response.headers.has("content-encoding")) return response;
+    const html = await response.text();
+    if (!html.includes('<html lang="en" dir="ltr">')) {
+      return new Response(html, { status: response.status, statusText: response.statusText, headers: response.headers });
+    }
+    const headers = new Headers(response.headers);
+    headers.delete("content-length");
+    return new Response(html.replace('<html lang="en" dir="ltr">', '<html lang="ur" dir="rtl">'), {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  } catch {
+    return response;
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
@@ -68,7 +99,7 @@ export default {
       const response = await normalizeCatastrophicSsrResponse(
         await handler.fetch(request, env, ctx),
       );
-      return withSecurityHeaders(response);
+      return withSecurityHeaders(await withUrduHtmlTag(request, response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

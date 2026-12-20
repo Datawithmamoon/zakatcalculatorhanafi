@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { siteCopy } from "@/lib/zakat/i18n";
 import { useLangPref } from "@/lib/zakat/useLangPref";
+import { InstallAppButton } from "@/components/home/InstallAppButton";
 
 /** Lightweight shell for public content pages and calculators */
 export function PublicShell({ children }: { children: ReactNode }) {
@@ -151,6 +152,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
 
           {/* Controls: Language switch & Mobile toggle */}
           <div className="flex items-center gap-2">
+            <InstallAppButton lang={lang} variant="header" />
             <button
               type="button"
               onClick={toggle}
@@ -224,6 +226,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
                 <HelpCircle className="size-4" />
                 <span>{c.navFaq}</span>
               </Link>
+              <div className="my-1 border-t border-white/10 pt-1">
+                <InstallAppButton lang={lang} variant="menu" />
+              </div>
             </div>
           </div>
         )}

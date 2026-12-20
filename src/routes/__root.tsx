@@ -8,11 +8,17 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { NotificationPrompt } from "@/components/notifications/NotificationPrompt";
+// Loaded lazily so the Supabase client it imports stays out of the initial
+// bundle on every public page (slow networks / low-end phones).
+const NotificationPrompt = lazy(() =>
+  import("@/components/notifications/NotificationPrompt").then((m) => ({
+    default: m.NotificationPrompt,
+  })),
+);
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -176,7 +182,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <NotificationPrompt />
+      <Suspense fallback={null}><NotificationPrompt /></Suspense>
     </QueryClientProvider>
   );
 }

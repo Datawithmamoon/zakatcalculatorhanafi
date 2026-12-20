@@ -44,9 +44,9 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
         // Nastaliq needs its font and tall line-height in the capture too,
         // otherwise Urdu text is clipped in the PDF unlike print.
         clone.style.fontFamily = '"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif';
-        clone.style.lineHeight = "2.6";
+        clone.style.lineHeight = "2.1";
         clone.querySelectorAll<HTMLElement>("*").forEach((h) => {
-          h.style.lineHeight = "2.6";
+          h.style.lineHeight = "2.1";
           h.style.overflow = "visible";
         });
       }
@@ -95,7 +95,7 @@ async function buildPdf(el: HTMLElement, title: string): Promise<Blob> {
   // Auto-fit: a receipt only slightly taller than one page is scaled onto a
   // single page instead of spilling its last line or two onto a near-blank
   // second page.
-  if (canvas.height <= sliceMax * 1.18) {
+  if (canvas.height <= sliceMax * 1.28) {
     const h = Math.min(contentH, canvas.height / ratio);
     pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", margin, margin, contentW, h);
     pdf.setFontSize(8);

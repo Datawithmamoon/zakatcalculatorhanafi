@@ -28,10 +28,14 @@ function read(): Lang {
 /**
  * Reads (and writes) the same language preference the wizard stores, so public
  * content pages stay in the language the user picked without duplicating state.
- * Starts at "en" on the server and syncs after hydration to avoid a mismatch.
+ * On /ur pages the URL decides from the first client render, matching the
+ * bootstrap script that already set dir/lang before first paint, so Urdu
+ * pages do not flip LTR -> RTL after hydration (layout shift).
  */
 export function useLangPref() {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>(() =>
+    typeof window !== "undefined" && isUrduPath(window.location.pathname) ? "ur" : "en",
+  );
 
   useEffect(() => {
     setLangState(read());

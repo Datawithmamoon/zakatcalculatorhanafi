@@ -41,7 +41,9 @@ interface Ctx {
 const ZakatContext = createContext<Ctx | null>(null);
 
 export function ZakatProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>(() =>
+    typeof window !== "undefined" && isUrduPath(window.location.pathname) ? "ur" : "en",
+  );
   const [dark, setDark] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
   const [input, setInput] = useState<ZakatInput>(defaultInput);

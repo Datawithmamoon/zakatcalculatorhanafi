@@ -12,6 +12,9 @@ export function AppHeader() {
           <img
             src="/logo.webp"
             alt="Zakat Calculator Hanafi"
+            width={40}
+            height={40}
+            decoding="async"
             className="size-10 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
           />
           <div>

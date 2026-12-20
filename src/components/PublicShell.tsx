@@ -75,6 +75,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
             <img
               src="/logo.webp"
               alt="Zakat Calculator Hanafi"
+              width={36}
+              height={36}
+              decoding="async"
               className="size-9 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
             />
             <span className="text-base font-bold sm:text-lg">{c.appName}</span>

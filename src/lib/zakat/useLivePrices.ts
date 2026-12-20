@@ -60,7 +60,8 @@ export function useLivePrices(opts: {
     },
     staleTime: Math.max(1, opts.intervalMinutes) * 60 * 1000,
     refetchInterval: opts.autoRefresh ? Math.max(1, opts.intervalMinutes) * 60 * 1000 : false,
-    refetchOnWindowFocus: opts.autoRefresh,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
     retry: 1,
   });
 

@@ -12,8 +12,8 @@ self.addEventListener('push', (event) => {
   let data = {
     title: 'Zakat Calculator Hanafi',
     body: 'سونے چاندی کے ریٹس اور زکوٰۃ کی نئی معلومات',
-    icon: '/icon-192.png?v=2.0',
-    badge: '/favicon.png?v=2.0',
+    icon: '/icon-192.png?v=3.0',
+    badge: '/favicon.png?v=3.0',
     url: '/'
   };
 
@@ -30,8 +30,8 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: data.body,
-    icon: data.icon || '/icon-192.png?v=2.0',
-    badge: data.badge || '/favicon.png?v=2.0',
+    icon: data.icon || '/icon-192.png?v=3.0',
+    badge: data.badge || '/favicon.png?v=3.0',
     dir: 'rtl',
     lang: 'ur',
     vibrate: [100, 50, 100],

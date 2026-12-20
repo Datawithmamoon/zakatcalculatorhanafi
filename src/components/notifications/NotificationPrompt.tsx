@@ -92,8 +92,8 @@ export function NotificationPrompt() {
               : urdu
                 ? "اس آلے پر نوٹیفکیشن کی اجازت مل گئی ہے۔ باقاعدہ اپڈیٹس کی ترسیل ابھی فعال نہیں ہے۔"
                 : "Notification permission is granted on this device. Regular update delivery is not active yet.",
-            icon: "/icon-192.png?v=2.0",
-            badge: "/favicon.png?v=2.0",
+            icon: "/icon-192.png?v=3.0",
+            badge: "/favicon.png?v=3.0",
             dir: urdu ? "rtl" : "ltr",
             lang: urdu ? "ur" : "en",
           }

@@ -19,6 +19,13 @@ const NotificationPrompt = lazy(() =>
     default: m.NotificationPrompt,
   })),
 );
+// Only ever visible inside the installed app; lazy so it costs nothing
+// for ordinary browser visitors.
+const ReinstallBanner = lazy(() =>
+  import("@/components/ReinstallBanner").then((m) => ({
+    default: m.ReinstallBanner,
+  })),
+);
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -112,15 +119,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-            { rel: "icon", type: "image/webp", href: "/logo.webp?v=2.0" },
-      { rel: "apple-touch-icon", href: "/logo.webp?v=2.0" },
+            { rel: "icon", type: "image/webp", href: "/logo.webp?v=3.0" },
+      { rel: "apple-touch-icon", href: "/logo.webp?v=3.0" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap",
       },
-      { rel: "manifest", href: "/manifest.webmanifest?v=2.0" },
+      { rel: "manifest", href: "/manifest.webmanifest?v=3.0" },
     ],
     scripts: [
       {
@@ -183,6 +190,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Suspense fallback={null}><NotificationPrompt /></Suspense>
+      <Suspense fallback={null}><ReinstallBanner /></Suspense>
     </QueryClientProvider>
   );
 }

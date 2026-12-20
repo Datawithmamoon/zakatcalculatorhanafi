@@ -98,6 +98,9 @@ const copy = {
     liveRate: "Current live silver rate (per gram)",
     weightRow: "Silver weight",
     value: "Haq Mehr value",
+    minimumValue: "Minimum Mehr (10 dirhams = 30.618 g)",
+    belowMinimum:
+      "This weight is below the Hanafi minimum Mehr (aqall al-mahr): ten dirhams, equal to 30.618 grams of silver. If less is named, it is completed to ten dirhams.",
     grams: "g",
     updated: "Last updated",
     refresh: "Refresh rate",
@@ -110,7 +113,7 @@ const copy = {
     mistakes: "Common mistakes",
     evidence: "Evidence",
     rulingBody:
-      "Mehr is an obligatory right of the wife upon the husband (Qur'an 4:4). The Hanafi school sets the minimum Mehr (Mehr-e-Mithl floor) at ten dirhams of silver, which the jurists measure as 30.618 grams of pure silver; there is no upper limit. Valuing the agreed silver quantity at today's market price keeps the right meaningful over time.",
+      "Mehr is an obligatory right of the wife upon the husband (Qur'an 4:4). The Hanafi school sets the minimum Mehr (aqall al-mahr) at ten dirhams of silver, which the jurists measure as 30.618 grams of pure silver; there is no upper limit. Valuing the agreed silver quantity at today's market price keeps the right meaningful over time.",
     mistakesBody:
       "Treating Mehr as a formality and never paying it; fixing an amount the husband cannot realistically pay; converting an old silver-based Mehr at historical rather than current silver prices; and confusing Mehr with gifts or wedding expenses, which do not discharge it.",
     evidenceBody:
@@ -126,6 +129,9 @@ const copy = {
     liveRate: "موجودہ لائیو چاندی کا ریٹ (فی گرام)",
     weightRow: "چاندی کا وزن",
     value: "حقِ مہر کی مالیت",
+    minimumValue: "کم از کم مہر (دس درہم = ۳۰.۶۱۸ گرام)",
+    belowMinimum:
+      "یہ وزن حنفی اقلِ مہر سے کم ہے: دس درہم، یعنی ۳۰.۶۱۸ گرام چاندی۔ اس سے کم مقرر کیا جائے تو شرعاً دس درہم تک پورا کیا جائے گا۔",
     grams: "گرام",
     updated: "آخری اپ ڈیٹ",
     refresh: "ریٹ تازہ کریں",
@@ -165,6 +171,9 @@ function HaqMehrPage() {
     () => (deferredRate ? deferredRate * deferredGrams : null),
     [deferredRate, deferredGrams],
   );
+
+  const belowMinimum = grams > 0 && grams < 30.618;
+  const minimumTotal = deferredRate ? deferredRate * 30.618 : null;
 
   const invalid = lang === "ur" ? "درست عدد درج کریں" : "Enter a valid number";
 
@@ -219,6 +228,15 @@ function HaqMehrPage() {
           value={`${new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(grams)} ${c.grams}`}
         />
         <ResultRow label={c.value} value={total !== null ? money(total) : "—"} strong />
+        {belowMinimum && (
+          <>
+            <ResultRow
+              label={c.minimumValue}
+              value={minimumTotal !== null ? money(minimumTotal) : "—"}
+            />
+            <p className="mt-3 text-xs text-destructive">{c.belowMinimum}</p>
+          </>
+        )}
 
         <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span>

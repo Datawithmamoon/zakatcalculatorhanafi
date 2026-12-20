@@ -48,8 +48,8 @@ export function NotificationsTab() {
       const reg = await navigator.serviceWorker.ready;
       reg.showNotification(title || "Zakat Calculator Hanafi", {
         body: message,
-        icon: "/icon-192.png?v=2.0",
-        badge: "/favicon.png?v=2.0",
+        icon: "/icon-192.png?v=3.0",
+        badge: "/favicon.png?v=3.0",
         dir: "rtl",
         lang: "ur",
         data: { url: url || "/" },

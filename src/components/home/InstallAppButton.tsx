@@ -15,6 +15,8 @@ export function InstallAppButton({ lang }: { lang: "en" | "ur" }) {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
     setInstalled(standalone);
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
+    const captured = (window as unknown as { __bipEvent?: BIPEvent }).__bipEvent;
+    if (captured) setEvt(captured);
     const onPrompt = (e: Event) => { e.preventDefault(); setEvt(e as BIPEvent); };
     const onInstalled = () => { setInstalled(true); setEvt(null); };
     window.addEventListener("beforeinstallprompt", onPrompt);

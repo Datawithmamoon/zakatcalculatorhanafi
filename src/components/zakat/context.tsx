@@ -9,6 +9,7 @@ import {
 import { useSettings, type AppSettings } from "@/lib/settings";
 import { useLivePrices, type LivePriceState } from "@/lib/zakat/useLivePrices";
 import { isUrduPath } from "@/lib/zakat/useLangPref";
+import { useLocation } from "@tanstack/react-router";
 
 const STORAGE_KEY = "hanafi-zakat-state-v1";
 
@@ -41,9 +42,10 @@ interface Ctx {
 const ZakatContext = createContext<Ctx | null>(null);
 
 export function ZakatProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() =>
-    typeof window !== "undefined" && isUrduPath(window.location.pathname) ? "ur" : "en",
-  );
+  // Router location is known on the server too, so /ur pages render Urdu
+  // in the first server HTML instead of flashing English before hydration.
+  const { pathname } = useLocation();
+  const [lang, setLang] = useState<Lang>(() => (isUrduPath(pathname) ? "ur" : "en"));
   const [dark, setDark] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
   const [input, setInput] = useState<ZakatInput>(defaultInput);

@@ -5,14 +5,24 @@ import { Button } from "@/components/ui/button";
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 /**
- * Hides the button from the very first paint when the app is already
- * installed (standalone display mode), before React hydrates. Without
- * this the server-rendered button flashes for a moment and then the
- * effect below removes it. Plain CSS, so it applies as soon as the
- * markup is parsed; the JS check stays as a fallback for older iOS.
+ * Both labels are always in the markup; plain CSS picks which one shows
+ * based on display mode, from the very first paint and before React
+ * hydrates. In the installed (standalone) app the button stays visible
+ * as "Reinstall" so users can refresh to the new logo, with no flicker
+ * or layout shift. The JS `installed` state only decides what a click
+ * does, and the `is-installed` class covers the moment right after a
+ * fresh install in the browser, before display mode changes.
  */
-const standaloneGuard = (
-  <style>{`@media (display-mode: standalone) { .install-app-btn { display: none !important; } }`}</style>
+const labelStyles = (
+  <style>{`
+    .install-label-reinstall { display: none; }
+    @media (display-mode: standalone) {
+      .install-label-normal { display: none !important; }
+      .install-label-reinstall { display: inline !important; }
+    }
+    .install-app-btn.is-installed .install-label-normal { display: none !important; }
+    .install-app-btn.is-installed .install-label-reinstall { display: inline !important; }
+  `}</style>
 );
 
 /**
@@ -20,9 +30,11 @@ const standaloneGuard = (
  * - "card": the explanatory card at the bottom of the home page.
  * - "header": a small pill in the top header, visible on every page.
  * - "menu": a full-width row inside the mobile menu.
- * Hidden entirely once the app is installed (standalone display mode).
- * Clicking runs the real install prompt captured early in __root.tsx;
- * when the browser offers no prompt, it shows manual instructions.
+ * Always visible. In a browser, clicking runs the real install prompt
+ * captured early in __root.tsx; when the browser offers no prompt, it
+ * shows manual instructions. In the installed app it becomes a
+ * "Reinstall" button whose click explains deleting the old app and
+ * installing again from the website to get the new logo.
  */
 export function InstallAppButton({
   lang,
@@ -50,21 +62,25 @@ export function InstallAppButton({
     return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
   }, []);
 
-  if (installed) return null;
-
   const click = async () => {
-    if (evt) { await evt.prompt(); await evt.userChoice; setEvt(null); }
+    if (!installed && evt) { await evt.prompt(); await evt.userChoice; setEvt(null); }
     else setHelp((h) => !h);
   };
 
-  const helpText = ios
-    ? ur ? "سفاری میں نیچے Share بٹن دبائیں، پھر \"Add to Home Screen\" منتخب کریں۔" : "In Safari, tap the Share button, then choose \"Add to Home Screen\"."
-    : ur ? "براؤزر مینو (⋮) کھولیں اور \"Install app\" یا \"Add to Home screen\" منتخب کریں۔" : "Open the browser menu (⋮) and choose \"Install app\" or \"Add to Home screen\".";
+  const helpText = installed
+    ? ur
+      ? "پہلے پرانی ایپ حذف کریں، پھر ویب سائٹ zakatcalculatorhanafi.lovable.app کھول کر دوبارہ انسٹال کریں۔ اس سے نیا لوگو آ جائے گا۔"
+      : "First delete the old app, then open zakatcalculatorhanafi.lovable.app and install again. This brings the new logo."
+    : ios
+      ? ur ? "سفاری میں نیچے Share بٹن دبائیں، پھر \"Add to Home Screen\" منتخب کریں۔" : "In Safari, tap the Share button, then choose \"Add to Home Screen\"."
+      : ur ? "براؤزر مینو (⋮) کھولیں اور \"Install app\" یا \"Add to Home screen\" منتخب کریں۔" : "Open the browser menu (⋮) and choose \"Install app\" or \"Add to Home screen\".";
+
+  const rootClass = `install-app-btn${installed ? " is-installed" : ""}`;
 
   if (variant === "header") {
     return (
-      <span className="install-app-btn relative inline-flex">
-        {standaloneGuard}
+      <span className={`${rootClass} relative inline-flex`}>
+        {labelStyles}
         <button
           type="button"
           onClick={click}
@@ -72,8 +88,9 @@ export function InstallAppButton({
           aria-label={ur ? "ایپ انسٹال کریں" : "Install App"}
         >
           <Download className="size-4" aria-hidden />
-          <span className="sm:hidden">{ur ? "انسٹال" : "Install"}</span>
-          <span className="hidden sm:inline">{ur ? "ایپ انسٹال کریں" : "Install App"}</span>
+          <span className="install-label-normal sm:hidden">{ur ? "انسٹال" : "Install"}</span>
+          <span className="install-label-normal hidden sm:inline">{ur ? "ایپ انسٹال کریں" : "Install App"}</span>
+          <span className="install-label-reinstall">{ur ? "دوبارہ انسٹال کریں" : "Reinstall"}</span>
         </button>
         {help && (
           <span className={`absolute top-full z-50 mt-2 flex w-64 items-start gap-2 rounded-lg border border-border/80 bg-card p-3 text-sm font-normal text-muted-foreground shadow-2xl ${ur ? "left-0" : "right-0"}`}>
@@ -87,15 +104,16 @@ export function InstallAppButton({
 
   if (variant === "menu") {
     return (
-      <div className="install-app-btn">
-        {standaloneGuard}
+      <div className={rootClass}>
+        {labelStyles}
         <button
           type="button"
           onClick={click}
           className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-start hover:bg-white/10"
         >
           <Download className="size-4 opacity-90" aria-hidden />
-          <span>{ur ? "ایپ انسٹال کریں" : "Install App"}</span>
+          <span className="install-label-normal">{ur ? "ایپ انسٹال کریں" : "Install App"}</span>
+          <span className="install-label-reinstall">{ur ? "دوبارہ انسٹال کریں" : "Reinstall"}</span>
         </button>
         {help && (
           <p className="mx-3 mb-1 rounded-lg bg-white/10 p-3 text-sm leading-relaxed">{helpText}</p>
@@ -105,15 +123,17 @@ export function InstallAppButton({
   }
 
   return (
-    <div className="install-app-btn mt-4 rounded-xl border border-primary/25 bg-card p-3 shadow-soft">
-      {standaloneGuard}
+    <div className={`${rootClass} mt-4 rounded-xl border border-primary/25 bg-card p-3 shadow-soft`}>
+      {labelStyles}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 flex-1 text-sm text-foreground">
-          {ur ? "یہ ایپ اپنے موبائل یا کمپیوٹر پر انسٹال کریں — ایک کلک میں کھولیں۔" : "Install this app on your phone or computer for one-tap access."}
+          <span className="install-label-normal">{ur ? "یہ ایپ اپنے موبائل یا کمپیوٹر پر انسٹال کریں — ایک کلک میں کھولیں۔" : "Install this app on your phone or computer for one-tap access."}</span>
+          <span className="install-label-reinstall">{ur ? "نیا لوگو آ گیا ہے۔ پرانی ایپ حذف کر کے دوبارہ انسٹال کریں۔" : "A new logo is available. Delete the old app and reinstall."}</span>
         </p>
         <Button onClick={click} className="min-h-11">
           <Download className="size-4" aria-hidden />
-          {ur ? "ایپ انسٹال کریں" : "Install App"}
+          <span className="install-label-normal">{ur ? "ایپ انسٹال کریں" : "Install App"}</span>
+          <span className="install-label-reinstall">{ur ? "دوبارہ انسٹال کریں" : "Reinstall"}</span>
         </Button>
       </div>
       {help && (

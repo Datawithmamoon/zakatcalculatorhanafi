@@ -123,7 +123,7 @@ const en: CalcCopy = {
   totalWheat: "Total wheat equivalent",
   totalDue: "Total Fitrana due",
   fitranaRuling:
-    "In the Hanafi school Sadaqat al-Fitr is wajib on every Muslim who owns Nisab-level surplus wealth on the day of Eid, and is paid on behalf of himself and his minor children. The measure is half a sa' of wheat (or its flour), or one full sa' of barley, dates or raisins — or the cash value of that food.",
+    "In the Hanafi school Sadaqat al-Fitr is wajib on every Muslim who owns Nisab-level surplus wealth on the day of Eid, and is paid on behalf of himself and his minor children. The measure is half a sa' of wheat (or its flour), or one full sa' of barley, dates or raisins — or the cash value of that food. The wheat weight used here (2.045 kg per person) is a precautionary measure for half a sa', taken so the obligation is certainly discharged. Reminder: it is wajib only on one who owns Nisab-level surplus wealth.",
   fitranaMistakes:
     "Paying after the Eid prayer without need, paying for one person only while supporting a family, or using an outdated wheat price.",
   fitranaEvidence:
@@ -143,7 +143,7 @@ const en: CalcCopy = {
   produceDue: "Produce due (in kind)",
   ushrDue: "Ushr payable",
   ushrRuling:
-    "According to Imam Abu Hanifa, Ushr is due on any quantity of produce of the land — there is no Nisab and no Hawl. One tenth is due where irrigation is natural, and one twentieth where it is artificial and costly. Cultivation expenses are not deducted first.",
+    "According to Imam Abu Hanifa, Ushr is due on any quantity of produce of the land — there is no Nisab and no Hawl. One tenth is due where irrigation is natural, and one twentieth where it is artificial and costly. Cultivation expenses are not deducted first. Where irrigation is mixed, the rate follows the predominant method over the year; ask a scholar for your case. Ushr applies to 'ushri land; kharaji land is subject to kharaj instead, not Ushr.",
   ushrMistakes:
     "Adding crop value to cash and paying only 2.5%, deducting farming expenses before calculating, or waiting a year before paying.",
   ushrEvidence: "\u201cOn that watered by rain, a tenth.\u201d (Sahih al-Bukhari)",
@@ -248,7 +248,7 @@ const ur: CalcCopy = {
   totalWheat: "کل گندم کے برابر",
   totalDue: "کل واجب فطرانہ",
   fitranaRuling:
-    "فقہ حنفی میں صدقۃ الفطر ہر اس مسلمان پر واجب ہے جو عید کے دن حاجتِ اصلیہ سے زائد نصاب کا مالک ہو، اور وہ اپنی اور اپنی نابالغ اولاد کی طرف سے ادا کرے گا۔ مقدار نصف صاع گندم (یا آٹا) یا ایک صاع جَو، کھجور یا کشمش، یا اس کی قیمت ہے۔",
+    "فقہ حنفی میں صدقۃ الفطر ہر اس مسلمان پر واجب ہے جو عید کے دن حاجتِ اصلیہ سے زائد نصاب کا مالک ہو، اور وہ اپنی اور اپنی نابالغ اولاد کی طرف سے ادا کرے گا۔ مقدار نصف صاع گندم (یا آٹا) یا ایک صاع جَو، کھجور یا کشمش، یا اس کی قیمت ہے۔ یہاں گندم کا وزن (فی کس 2.045 کلو) نصف صاع کی احتیاطی مقدار ہے تاکہ واجب یقینی طور پر ادا ہو جائے۔ یاد دہانی: فطرانہ صرف صاحبِ نصاب پر واجب ہے۔",
   fitranaMistakes:
     "بلا عذر نمازِ عید کے بعد ادا کرنا، پورے گھرانے کے بجائے صرف ایک فرد کا ادا کرنا، یا پرانی قیمت پر حساب لگانا۔",
   fitranaEvidence:
@@ -268,7 +268,7 @@ const ur: CalcCopy = {
   produceDue: "واجب پیداوار (جنس میں)",
   ushrDue: "واجب عشر",
   ushrRuling:
-    "امام ابو حنیفہؒ کے نزدیک زمین کی ہر مقدار پیداوار پر عشر واجب ہے — نہ نصاب کی شرط ہے نہ حول کی۔ قدرتی آبپاشی پر دسواں حصہ اور مصنوعی و پرخرچ آبپاشی پر بیسواں حصہ واجب ہے۔ کاشت کے اخراجات پہلے منہا نہیں کیے جاتے۔",
+    "امام ابو حنیفہؒ کے نزدیک زمین کی ہر مقدار پیداوار پر عشر واجب ہے — نہ نصاب کی شرط ہے نہ حول کی۔ قدرتی آبپاشی پر دسواں حصہ اور مصنوعی و پرخرچ آبپاشی پر بیسواں حصہ واجب ہے۔ کاشت کے اخراجات پہلے منہا نہیں کیے جاتے۔ ملی جلی آبپاشی میں شرح سال بھر غالب طریقے کے مطابق ہوگی؛ اپنی صورت کے لیے عالم سے پوچھیں۔ عشر عشری زمین پر ہے، خراجی زمین پر عشر کے بجائے خراج ہوتا ہے۔",
   ushrMistakes:
     "فصل کی قیمت نقدی میں شامل کر کے صرف ڈھائی فیصد ادا کرنا، اخراجات منہا کرنا، یا سال گزرنے کا انتظار کرنا۔",
   ushrEvidence: "”جسے بارش سیراب کرے اس میں دسواں حصہ ہے۔“ (صحیح بخاری)",

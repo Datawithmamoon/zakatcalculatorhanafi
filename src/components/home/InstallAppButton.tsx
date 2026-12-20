@@ -5,6 +5,17 @@ import { Button } from "@/components/ui/button";
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 /**
+ * Hides the button from the very first paint when the app is already
+ * installed (standalone display mode), before React hydrates. Without
+ * this the server-rendered button flashes for a moment and then the
+ * effect below removes it. Plain CSS, so it applies as soon as the
+ * markup is parsed; the JS check stays as a fallback for older iOS.
+ */
+const standaloneGuard = (
+  <style>{`@media (display-mode: standalone) { .install-app-btn { display: none !important; } }`}</style>
+);
+
+/**
  * Install button in three placements:
  * - "card": the explanatory card at the bottom of the home page.
  * - "header": a small pill in the top header, visible on every page.
@@ -52,7 +63,8 @@ export function InstallAppButton({
 
   if (variant === "header") {
     return (
-      <span className="relative inline-flex">
+      <span className="install-app-btn relative inline-flex">
+        {standaloneGuard}
         <button
           type="button"
           onClick={click}
@@ -60,6 +72,7 @@ export function InstallAppButton({
           aria-label={ur ? "ایپ انسٹال کریں" : "Install App"}
         >
           <Download className="size-4" aria-hidden />
+          <span className="sm:hidden">{ur ? "انسٹال" : "Install"}</span>
           <span className="hidden sm:inline">{ur ? "ایپ انسٹال کریں" : "Install App"}</span>
         </button>
         {help && (
@@ -74,7 +87,8 @@ export function InstallAppButton({
 
   if (variant === "menu") {
     return (
-      <div>
+      <div className="install-app-btn">
+        {standaloneGuard}
         <button
           type="button"
           onClick={click}
@@ -91,7 +105,8 @@ export function InstallAppButton({
   }
 
   return (
-    <div className="mt-4 rounded-xl border border-primary/25 bg-card p-3 shadow-soft">
+    <div className="install-app-btn mt-4 rounded-xl border border-primary/25 bg-card p-3 shadow-soft">
+      {standaloneGuard}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 flex-1 text-sm text-foreground">
           {ur ? "یہ ایپ اپنے موبائل یا کمپیوٹر پر انسٹال کریں — ایک کلک میں کھولیں۔" : "Install this app on your phone or computer for one-tap access."}

@@ -89,7 +89,7 @@ export function evaluate(answers: boolean[]): number | null {
 export const CATEGORIES = [
   { id: "faqir", en: "Poor (Faqir)", ur: "فقیر", noteEn: "Owns less than the Nisab beyond basic needs.", noteUr: "حاجتِ اصلیہ سے زائد نصاب سے کم مال کا مالک ہے۔" },
   { id: "miskin", en: "Needy (Miskin)", ur: "مسکین", noteEn: "Has little or nothing and is in severe need.", noteUr: "بہت کم یا کچھ نہیں رکھتا اور سخت ضرورت مند ہے۔" },
-  { id: "gharim", en: "Debtor (Gharim)", ur: "مقروض (غارم)", noteEn: "Debt exceeds accessible assets, so the net wealth is below the Nisab.", noteUr: "قرض قابلِ رسائی مال سے زائد ہے، اس لیے خالص مال نصاب سے کم ہے۔" },
+  { id: "gharim", en: "Debtor (Gharim)", ur: "مقروض (غارم)", noteEn: "Debt owed to people exceeds accessible assets, so the net wealth is below the Nisab.", noteUr: "بندوں کا قرض قابلِ رسائی مال سے زائد ہے، اس لیے خالص مال نصاب سے کم ہے۔" },
   { id: "ibn-sabil", en: "Stranded traveller (Ibn al-Sabil)", ur: "مسافر (ابن السبیل)", noteEn: "Cut off from wealth at home and in need while travelling.", noteUr: "سفر میں گھر کے مال سے کٹا ہوا اور ضرورت مند ہے۔" },
   { id: "other", en: "Other / not sure", ur: "دیگر / معلوم نہیں", noteEn: "Eligibility is judged by the conditions below.", noteUr: "اہلیت کا فیصلہ نیچے والی شرائط سے ہوگا۔" },
 ] as const;
@@ -117,6 +117,9 @@ function MasarifPage() {
         <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">{ur ? "مصارفِ زکوٰۃ چیکر" : "Zakat Eligibility Checker"}</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
           {ur ? "فقہ حنفی کے مطابق جانیں کہ کسی شخص کو زکوٰۃ دینا جائز ہے یا نہیں۔" : "Find out under Hanafi fiqh whether a person may receive your Zakat."}
+        </p>
+        <p className="mx-auto mt-2 max-w-xl text-xs text-muted-foreground">
+          {ur ? "نوٹ: مؤلفۃ القلوب کا مصرف حنفیہ کے نزدیک اب ساقط ہے، اس لیے چیکر میں شامل نہیں۔ مقروض سے مراد بندوں کے قرض میں گرفتار شخص ہے۔" : "Note: the category of al-mu'allafat qulubuhum is treated as lapsed in the Hanafi school, so it is not included in this checker. A debtor (gharim) means one burdened by debts owed to people."}
         </p>
       </section>
       <Card className="mx-auto max-w-2xl shadow-soft">

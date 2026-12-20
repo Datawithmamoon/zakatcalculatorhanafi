@@ -326,7 +326,7 @@ const en: Dict = {
     },
     liabilities: {
       title: "Liabilities",
-      intro: "Only debts deductible under Hanafi fiqh.",
+      intro: "Only debts deductible under Hanafi fiqh. For long-term instalment debt, deduct only the instalments due within the coming year, not the full balance.",
       edu: {
         included:
           "Debts payable now: outstanding loans, immediate bills, business payables, taxes legally due, and the instalments due within the coming year.",
@@ -574,7 +574,7 @@ const ur: Dict = {
     },
     liabilities: {
       title: "واجب الادا قرضے",
-      intro: "صرف وہ قرض جو فقہ حنفی میں منہا کیے جا سکتے ہیں۔",
+      intro: "صرف وہ قرض جو فقہ حنفی میں منہا کیے جا سکتے ہیں۔ طویل المدت اقساط والے قرض میں پوری رقم نہیں، صرف آئندہ سال واجب الادا اقساط منہا کریں۔",
       edu: {
         included: "فوری واجب الادا قرض، بل، کاروباری ادائیگیاں، واجب ٹیکس اور آئندہ سال کی اقساط۔",
         excluded: "طویل المدت قرض کی پوری رقم — صرف آئندہ سال کی اقساط منہا کریں۔",

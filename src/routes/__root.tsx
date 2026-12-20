@@ -158,7 +158,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 // Applies saved language/direction/theme before first paint to avoid an LTR
 // flash for Urdu readers (and a light flash in dark mode).
-const PREFS_BOOTSTRAP = `(function(){try{var s=localStorage.getItem("hanafi-zakat-state-v1");if(!s)return;var p=(JSON.parse(s)||{}).prefs||{};var e=document.documentElement;if(p.lang){e.lang=p.lang;e.dir=p.lang==="ur"?"rtl":"ltr";}if(p.dark)e.classList.add("dark");if(p.highContrast)e.classList.add("hc");}catch(_){}})();`;
+const PREFS_BOOTSTRAP = `(function(){try{var e=document.documentElement;var path=window.location.pathname;if(path==="/ur"||path.indexOf("/ur/")===0){e.lang="ur";e.dir="rtl";}var s=localStorage.getItem("hanafi-zakat-state-v1");if(!s)return;var p=(JSON.parse(s)||{}).prefs||{};if(p.lang&&e.lang!=="ur"){e.lang=p.lang;e.dir=p.lang==="ur"?"rtl":"ltr";}if(p.dark)e.classList.add("dark");if(p.highContrast)e.classList.add("hc");}catch(_){}})();`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (

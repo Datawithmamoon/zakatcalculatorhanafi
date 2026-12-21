@@ -43,7 +43,7 @@ export function ReinstallBanner() {
     >
       <p className="flex-1 leading-relaxed">
         {urdu
-          ? "نیا لوگو آ گیا ہے۔ اسے پانے کے لیے ایپ حذف کر کے ویب سائٹ سے دوبارہ انسٹال کریں۔"
+          ? "نیا لوگو آ گیا ہے۔ پرانی ایپ ان انسٹال کر کے ویب سائٹ سے دوبارہ انسٹال کر لیں۔"
           : "A new logo is here. To get it, delete the app and reinstall it from the website."}
       </p>
       <button

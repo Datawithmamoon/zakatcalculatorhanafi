@@ -69,7 +69,7 @@ export function InstallAppButton({
 
   const helpText = installed
     ? ur
-      ? "پہلے پرانی ایپ حذف کریں، پھر ویب سائٹ zakatcalculatorhanafi.lovable.app کھول کر دوبارہ انسٹال کریں۔ اس سے نیا لوگو آ جائے گا۔"
+      ? "پہلے پرانی ایپ ان انسٹال کریں، پھر ویب سائٹ zakatcalculatorhanafi.lovable.app کھول کر دوبارہ انسٹال کریں۔ اس سے نیا لوگو آ جائے گا۔"
       : "First delete the old app, then open zakatcalculatorhanafi.lovable.app and install again. This brings the new logo."
     : ios
       ? ur ? "سفاری میں نیچے Share بٹن دبائیں، پھر \"Add to Home Screen\" منتخب کریں۔" : "In Safari, tap the Share button, then choose \"Add to Home Screen\"."
@@ -128,7 +128,7 @@ export function InstallAppButton({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 flex-1 text-sm text-foreground">
           <span className="install-label-normal">{ur ? "یہ ایپ اپنے موبائل یا کمپیوٹر پر انسٹال کریں — ایک کلک میں کھولیں۔" : "Install this app on your phone or computer for one-tap access."}</span>
-          <span className="install-label-reinstall">{ur ? "نیا لوگو آ گیا ہے۔ پرانی ایپ حذف کر کے دوبارہ انسٹال کریں۔" : "A new logo is available. Delete the old app and reinstall."}</span>
+          <span className="install-label-reinstall">{ur ? "نیا لوگو آ گیا ہے۔ پرانی ایپ ان انسٹال کر کے دوبارہ انسٹال کر لیں۔" : "A new logo is available. Delete the old app and reinstall."}</span>
         </p>
         <Button onClick={click} className="min-h-11">
           <Download className="size-4" aria-hidden />

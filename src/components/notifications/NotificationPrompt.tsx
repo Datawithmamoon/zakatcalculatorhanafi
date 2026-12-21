@@ -87,10 +87,10 @@ export function NotificationPrompt() {
           {
             body: subscribed
               ? urdu
-                ? "نوٹیفکیشن آن ہو چکے ہیں اور آپ کی رکنیت محفوظ ہو گئی ہے۔"
+                ? "نوٹیفکیشن آن ہو گئے ہیں اور آپ کی سیٹنگ محفوظ ہو گئی ہے۔"
                 : "Notifications are on and your subscription has been saved."
               : urdu
-                ? "اس آلے پر نوٹیفکیشن کی اجازت مل گئی ہے۔ باقاعدہ اپڈیٹس کی ترسیل ابھی فعال نہیں ہے۔"
+                ? "اس موبائل پر نوٹیفکیشن کی اجازت مل گئی ہے۔ باقاعدہ اپڈیٹس بھیجنا ابھی شروع نہیں ہوا۔"
                 : "Notification permission is granted on this device. Regular update delivery is not active yet.",
             icon: "/icon-192.png?v=3.0",
             badge: "/favicon.png?v=3.0",
@@ -138,7 +138,7 @@ export function NotificationPrompt() {
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
               {urdu
-                ? "سونے و چاندی کے ریٹس اور زکوٰۃ کی یاد دہانیوں کے لیے نوٹیفکیشن کی اجازت دیں۔ باقاعدہ ترسیل فعال ہونے پر ہی اپڈیٹس بھیجی جائیں گی۔"
+                ? "سونے و چاندی کے ریٹس اور زکوٰۃ کی یاد دہانیوں کے لیے نوٹیفکیشن کی اجازت دیں۔ باقاعدہ اپڈیٹس شروع ہونے پر ہی بھیجی جائیں گی۔"
                 : "Allow notifications for gold & silver rates and Zakat reminders. Updates will be sent only once regular delivery is active."}
             </p>
 

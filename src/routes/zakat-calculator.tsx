@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ZakatProvider, useZakat } from "@/components/zakat/context";
 import { AppHeader } from "@/components/zakat/AppHeader";
 import { Wizard } from "@/components/zakat/Wizard";
+import { siteCopy } from "@/lib/zakat/i18n";
 
 const title =
   "Zakat Calculator Pakistan — Hanafi Nisab & Live Gold/Silver Rates";
@@ -78,6 +79,8 @@ export const Route = createFileRoute("/zakat-calculator")({
 
 function Shell() {
   const { t, lang } = useZakat();
+  const c = siteCopy[lang];
+  const urdu = lang === "ur";
   return (
     <div className="surface-pattern min-h-screen bg-background">
       <AppHeader />
@@ -101,20 +104,26 @@ function Shell() {
           aria-label="Footer"
           className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm"
         >
-          <Link to="/guide" className="text-primary underline underline-offset-4">
-            Zakat guide
+          <Link
+            to={urdu ? "/ur/guide" : "/guide"}
+            className="text-primary underline underline-offset-4"
+          >
+            {urdu ? "زکوٰۃ رہنمائی" : "Zakat guide"}
           </Link>
-          <Link to="/faq" className="text-primary underline underline-offset-4">
-            FAQ
+          <Link
+            to={urdu ? "/ur/faq" : "/faq"}
+            className="text-primary underline underline-offset-4"
+          >
+            {urdu ? "سوالات" : "FAQ"}
           </Link>
           <Link to="/privacy" className="text-primary underline underline-offset-4">
-            Privacy
+            {c.privacy}
           </Link>
           <Link to="/terms" className="text-primary underline underline-offset-4">
-            Terms
+            {c.terms}
           </Link>
           <Link to="/disclaimer" className="text-primary underline underline-offset-4">
-            Disclaimer
+            {c.disclaimerLink}
           </Link>
         </nav>
         {t.disclaimer}

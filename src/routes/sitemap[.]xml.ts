@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://zakatcalculatorhanafi.lovable.app";
-const LAST_MOD = "2026-12-19";
+const LAST_MOD = "2026-12-21";
 
 interface SitemapEntry {
   path: string;

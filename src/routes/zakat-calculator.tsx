@@ -6,9 +6,9 @@ import { AppHeader } from "@/components/zakat/AppHeader";
 import { Wizard } from "@/components/zakat/Wizard";
 
 const title =
-  "Zakat Calculator Pakistan — Zakat Calculator Hanafi with Live Gold & Silver Rates";
+  "Zakat Calculator Pakistan — Hanafi Nisab & Live Gold/Silver Rates";
 const description =
-  "Calculate your Zakat accurately based on Hanafi Fiqh using live gold and silver rates, Nisab threshold (87.48g gold / 612.36g silver), business assets, and liabilities. Export your Zakat calculation as PDF for record-keeping.";
+  "Step-by-step Hanafi Zakat calculation for Pakistan: live gold and silver rates, Nisab (87.48g gold / 612.36g silver), cash, business assets and debts, with a PDF receipt.";
 
 const SITE = "https://zakatcalculatorhanafi.lovable.app";
 export const Route = createFileRoute("/zakat-calculator")({
@@ -30,7 +30,12 @@ export const Route = createFileRoute("/zakat-calculator")({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { property: "og:image", content: `${SITE}/logo.webp` },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:width", content: "2000" },
+      { property: "og:image:height", content: "2000" },
+      { property: "og:image:alt", content: "Zakat Calculator Hanafi logo" },
       { name: "twitter:image", content: `${SITE}/logo.webp` },
+      { name: "twitter:image:alt", content: "Zakat Calculator Hanafi logo" },
     ],
     links: alternateLinks("/zakat-calculator"),
     scripts: [

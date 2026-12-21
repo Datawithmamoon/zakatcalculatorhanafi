@@ -248,7 +248,7 @@ function Munasakha({ heirs, ur, money, name, invalid }: Props) {
                 type="button"
                 onClick={() => setStages((a) => a.filter((_, j) => j !== i))}
                 className="no-print inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-destructive"
-                aria-label={ur ? "مرحلہ حذف کریں" : "Remove stage"}
+                aria-label={ur ? "مرحلہ ڈیلیٹ کریں" : "Remove stage"}
               >
                 <Trash2 className="size-4" />
               </button>

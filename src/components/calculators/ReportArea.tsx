@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Download, Loader2, Printer, Share2 } from "lucide-react";
+import { Download, Loader2, MessageCircle, Printer, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
@@ -201,6 +201,15 @@ export function ReportArea({
     setTimeout(cleanup, 1500);
   };
 
+  const shareOnWhatsApp = () => {
+    // Only the page link and a generic line are shared, never the
+    // user's own figures or result.
+    const text = ur
+      ? `زکوٰۃ کیلکیولیٹر حنفی — حنفی مسلک کے مطابق زکوٰۃ، فطرانہ، عشر اور وراثت کا حساب اردو میں: ${window.location.href}`
+      : `Zakat Calculator Hanafi — calculate Zakat, Fitrana, Ushr and inheritance by Hanafi fiqh: ${window.location.href}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  };
+
   const share = async () => {
     setBusy("share");
     try {
@@ -274,6 +283,13 @@ export function ReportArea({
         <Button className="min-h-11" variant="secondary" onClick={download} disabled={busy !== null}>
           {busy === "pdf" ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" aria-hidden />}
           {ur ? "پی ڈی ایف ڈاؤن لوڈ" : "Download PDF"}
+        </Button>
+        <Button
+          className="min-h-11 bg-[#25D366] text-white hover:bg-[#1eb857]"
+          onClick={shareOnWhatsApp}
+        >
+          <MessageCircle className="size-4" aria-hidden />
+          {ur ? "واٹس ایپ پر شیئر کریں" : "Share on WhatsApp"}
         </Button>
         <Button className="min-h-11" variant="secondary" onClick={share} disabled={busy !== null}>
           {busy === "share" ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" aria-hidden />}

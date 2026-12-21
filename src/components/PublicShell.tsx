@@ -74,7 +74,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                     {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src="/logo.webp"
+              src="/icon-192.png?v=3.0"
               alt="Zakat Calculator Hanafi"
               width={36}
               height={36}

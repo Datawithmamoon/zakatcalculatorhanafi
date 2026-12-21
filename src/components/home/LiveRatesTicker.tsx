@@ -25,7 +25,7 @@ export function LiveRatesTicker({ lang }: { lang: "en" | "ur" }) {
           {p.error ? (ur ? "آخری محفوظ ریٹ" : "Last saved rates") : ur ? "لائیو ریٹ (PKR)" : "Live rates (PKR)"}
         </span>
         <span className="flex items-center gap-2">
-          {time && <span>{ur ? "اپڈیٹ:" : "Updated"} {time}</span>}
+          <span aria-hidden={!time} className={time ? undefined : "invisible"}>{ur ? "اپڈیٹ:" : "Updated"} {time ?? "00:00"}</span>
           <button type="button" onClick={p.refresh} className="flex size-9 items-center justify-center rounded-md hover:bg-muted" aria-label={ur ? "ریٹ ریفریش کریں" : "Refresh rates"}>
             <RefreshCw className={`size-4 ${p.loading ? "animate-spin" : ""}`} aria-hidden />
           </button>

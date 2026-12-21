@@ -84,8 +84,11 @@ function AuthPage() {
       <div className="w-full max-w-sm space-y-6 rounded-2xl border bg-card p-6 shadow-elevated">
                 <div className="space-y-1 text-center">
           <img
-            src="/logo.webp"
+            src="/icon-192.png?v=3.0"
             alt="Zakat Calculator Hanafi"
+            width={48}
+            height={48}
+            decoding="async"
             className="mx-auto size-12 rounded-2xl object-contain shadow-md bg-white/10 p-1"
           />
           <h1 className="text-xl font-semibold tracking-tight">

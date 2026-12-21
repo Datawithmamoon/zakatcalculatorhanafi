@@ -44,13 +44,19 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-function withSecurityHeaders(response: Response): Response {
+function withSecurityHeaders(request: Request, response: Response): Response {
   try {
     const h = new Headers(response.headers);
     h.set("X-Content-Type-Options", "nosniff");
     h.set("Referrer-Policy", "strict-origin-when-cross-origin");
     h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    // Build assets under /assets/ have hashed file names, so they can be
+    // cached for a year. Public files (logo, manifest, service worker) keep
+    // their existing headers so updates are never stuck in cache.
+    if (new URL(request.url).pathname.startsWith("/assets/")) {
+      h.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
@@ -99,7 +105,7 @@ export default {
       const response = await normalizeCatastrophicSsrResponse(
         await handler.fetch(request, env, ctx),
       );
-      return withSecurityHeaders(await withUrduHtmlTag(request, response));
+      return withSecurityHeaders(request, await withUrduHtmlTag(request, response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

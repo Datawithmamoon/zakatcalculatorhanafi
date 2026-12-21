@@ -169,7 +169,7 @@ const PREFS_BOOTSTRAP = `(function(){try{var e=document.documentElement;var path
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" dir="ltr">
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: PREFS_BOOTSTRAP }} />

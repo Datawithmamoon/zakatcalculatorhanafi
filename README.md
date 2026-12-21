@@ -1,934 +1,109 @@
-# Zakat Pro
+# زکوٰۃ کیلکیولیٹر حنفی
 
-I have Built a Professional Zakat Calculator Hanafi Web Application
+### Zakat Calculator Hanafi
 
+A bilingual Islamic finance web application for calculating Zakat and related obligations according to Hanafi jurisprudence, with a special focus on users in Pakistan.
 
+**Live application:** https://zakatcalculatorhanafi.lovable.app/  
+**Urdu version:** https://zakatcalculatorhanafi.lovable.app/ur
 
-Created a modern, responsive, multilingual (Urdu + English) Islamic Zakat Calculator based strictly on Hanafi Fiqh.
-
-
-
-Primary Goal
-
-
-
-The calculator must help Muslims accurately determine whether Zakat is obligatory and calculate the exact amount payable according to Hanafi jurisprudence.
-
-
-
-This application must clearly distinguish between:
-
-
-
-- Zakatable Assets
-
-- Non-Zakatable Assets (Hajat-e-Asliyah)
-
-- Liabilities
-
-- Nisab
-
-- Hawl (One Lunar Year)
-
-
-
-The UI must be extremely simple while the calculation engine must be comprehensive.
-
-
+> حنفی فقہ کے مطابق زکوٰۃ، فطرانہ، عشر، حقِ مہر اور وراثت کا حساب اردو اور انگریزی میں۔
 
 ---
 
+## Overview
 
+Zakat Calculator Hanafi helps users understand whether Zakat is due and calculate the payable amount through clear, guided forms. It separates zakatable wealth, personal necessities (*hajat-e-asliyah*), liabilities, nisab, and the lunar year (*hawl*), while presenting the result in a printable report.
 
-Design
+The application is designed for everyday use on mobile phones as well as desktop computers, including slower internet connections and modest Android devices.
 
+## Calculators and Features
 
+- **Zakat calculator** — gold, silver, cash, bank balances, business assets, investments, receivables, and eligible liabilities, with nisab comparison and a 2.5% calculation.
+- **Fitrana calculator** — household calculation based on the Hanafi half-*sa'* wheat standard.
+- **Ushr calculator** — 10% for rain-fed produce and 5% for artificially irrigated produce, with guidance for mixed irrigation.
+- **Haq Mehr calculator** — mahr value based on silver weight and current rates, including a warning below the Hanafi minimum of ten dirhams (30.618 grams of silver).
+- **Inheritance calculator** — distribution of an estate among heirs according to Hanafi rules, including complex cases handled by the application.
+- **Masarif-e-Zakat checker** — guided questions to help determine whether a person may receive Zakat, covering categories such as the poor, needy, debtor, and traveller.
+- **Live gold and silver rates** — current rates are used for nisab and related calculations, with manual values available where the interface provides them.
+- **Urdu and English** — complete bilingual interface, including right-to-left Urdu pages.
+- **Printable reports** — results can be printed or downloaded as a PDF receipt with the entered information and final amount.
+- **Installable web app** — the application can be installed on supported mobile devices for quick access from the home screen.
+- **Responsive design** — layouts are adapted for mobile, tablet, and desktop screens.
 
-Use a premium Islamic minimalist design.
+## How to Use
 
+1. Open the [live application](https://zakatcalculatorhanafi.lovable.app/) or the [Urdu version](https://zakatcalculatorhanafi.lovable.app/ur).
+2. Choose the required calculator.
+3. Enter each amount only once, in the section where it belongs.
+4. Review the nisab, deductions, and final result shown by the calculator.
+5. Print, download, or share the report if needed.
 
+For Zakat, make sure one lunar year (*hawl*) has passed over qualifying wealth before treating the result as payable. Personal necessities such as a residence, household furniture, personal clothing, and tools of one's profession are generally not included in zakatable wealth.
 
-Colors:
+## Fiqh Basis and Limitations
 
+The calculations follow Hanafi jurisprudence. For cash and mixed assets, the silver nisab is used as the general basis, in line with the Hanafi approach applied in the application. Gold and silver nisab values are shown so users can compare them.
 
+This application is a calculation aid, not a fatwa service. Inheritance shares, business assets, debts, pensions, shares, and other complex situations can depend on details that a form cannot fully capture. For such cases, consult a qualified and trusted scholar or mufti before acting on the result.
 
-- Emerald Green
+## Technology
 
-- White
+- **Language:** TypeScript
+- **Frontend:** React 19
+- **Application framework:** TanStack Start, TanStack Router, and TanStack Query
+- **Styling:** Tailwind CSS 4
+- **Build tool:** Vite
+- **Backend services:** Supabase
+- **Reports:** jsPDF and html2canvas-pro
+- **Testing:** Vitest
 
-- Gold accents
+## Run Locally
 
+Requirements:
 
+- Node.js
+- npm
 
-Typography:
-
-
-
-- Modern clean font
-
-- Excellent Urdu support
-
-- RTL support for Urdu
-
-
-
-Responsive for
-
-
-
-- Mobile
-
-- Tablet
-
-- Desktop
-
-
-
-Dark Mode
-
-
-
-Light Mode
-
-
-
----
-
-
-
-Languages
-
-
-
-Support
-
-
-
-English
-
-
-
-Urdu
-
-
-
-Allow instant switching.
-
-
-
----
-
-
-
-Step-by-Step Wizard
-
-
-
-Instead of showing a huge form, create a guided wizard.
-
-
-
-Step 1
-
-Personal Information
-
-
-
-Only ask:
-
-
-
-Have you completed one lunar year since becoming owner of Nisab?
-
-
-
-Options
-
-
-
-Yes
-
-
-
-No
-
-
-
-If No
-
-
-
-Stop calculation and explain Hawl.
-
-
-
----
-
-
-
-Step 2
-
-
-
-Gold
-
-
-
-Ask
-
-
-
-Do you own gold?
-
-
-
-If Yes
-
-
-
-Input
-
-
-
-Weight
-
-
-
-Unit
-
-
-
-Gram
-
-
-
-Tola
-
-
-
-Auto convert.
-
-
-
-Choose
-
-
-
-24K
-
-
-
-22K
-
-
-
-21K
-
-
-
-18K
-
-
-
-Allow current market price auto-fill.
-
-
-
-Also allow manual override.
-
-
-
-Calculate total value.
-
-
-
----
-
-
-
-Step 3
-
-
-
-Silver
-
-
-
-Same system as Gold.
-
-
-
----
-
-
-
-Step 4
-
-
-
-Cash
-
-
-
-Cash at home
-
-
-
-Cash in wallet
-
-
-
-Cash in bank
-
-
-
-Prize bonds
-
-
-
-EasyPaisa
-
-
-
-JazzCash
-
-
-
-Current Accounts
-
-
-
-Savings Accounts
-
-
-
-Foreign Currency
-
-
-
-Automatically convert currencies if exchange rate available.
-
-
-
----
-
-
-
-Step 5
-
-
-
-Business
-
-
-
-Trading stock
-
-
-
-Inventory
-
-
-
-Goods for sale
-
-
-
-Business cash
-
-
-
-Business receivables
-
-
-
----
-
-
-
-Step 6
-
-
-
-Investments
-
-
-
-Shares
-
-
-
-Mutual Funds
-
-
-
-Islamic Investments
-
-
-
-Crypto Assets
-
-
-
-Gold ETF
-
-
-
-Silver ETF
-
-
-
-Only include zakatable investments according to Hanafi rules.
-
-
-
-Explain each field.
-
-
-
----
-
-
-
-Step 7
-
-
-
-Receivables
-
-
-
-Money people owe you.
-
-
-
-Separate into
-
-
-
-Highly likely to recover
-
-
-
-Uncertain
-
-
-
-Bad debt
-
-
-
-Apply Hanafi rulings correctly.
-
-
-
----
-
-
-
-Step 8
-
-
-
-Agricultural Produce
-
-
-
-Optional section.
-
-
-
-Explain that normal agricultural zakat differs from wealth zakat.
-
-
-
-Do not merge calculations.
-
-
-
----
-
-
-
-Step 9
-
-
-
-Livestock
-
-
-
-Optional.
-
-
-
-Explain separate rulings.
-
-
-
----
-
-
-
-Step 10
-
-
-
-Assets NOT Included
-
-
-
-Provide checklist.
-
-
-
-Residential Home
-
-
-
-Furniture
-
-
-
-Personal Car
-
-
-
-Personal Clothes
-
-
-
-Personal Electronics
-
-
-
-Books
-
-
-
-Tools of Profession
-
-
-
-Business Machinery
-
-
-
-Factory Equipment
-
-
-
-Anything under Hajat-e-Asliyah
-
-
-
-Explain why these are excluded.
-
-
-
----
-
-
-
-Step 11
-
-
-
-Liabilities
-
-
-
-Outstanding debts
-
-
-
-Immediate bills
-
-
-
-Business liabilities
-
-
-
-Taxes legally due
-
-
-
-Only deduct liabilities deductible according to Hanafi fiqh.
-
-
-
----
-
-
-
-Calculation Logic
-
-
-
-Calculate
-
-
-
-Total Zakatable Assets
-
-
-
-Minus Eligible Liabilities
-
-
-
-Equals Net Zakatable Wealth
-
-
-
-Fetch latest Nisab based on Silver.
-
-
-
-Allow manual Nisab selection.
-
-
-
-Also show Gold Nisab.
-
-
-
-Explain that Hanafi generally uses Silver Nisab for cash and mixed assets.
-
-
-
-If Net Wealth < Nisab
-
-
-
-Display
-
-
-
-Zakat is not obligatory.
-
-
-
-Otherwise
-
-
-
-Calculate
-
-
-
-Net Wealth ÷ 40
-
-
-
-Also display
-
-
-
-2.5%
-
-
-
----
-
-
-
-Results Screen
-
-
-
-Show
-
-
-
-Gold Value
-
-
-
-Silver Value
-
-
-
-Cash
-
-
-
-Business
-
-
-
-Receivables
-
-
-
-Investments
-
-
-
-Liabilities
-
-
-
-Net Wealth
-
-
-
-Current Nisab
-
-
-
-Zakat Due
-
-
-
-Round to nearest Rupee.
-
-
-
-Provide printable report.
-
-
-
-Download PDF.
-
-
-
-Print.
-
-
-
-Share.
-
-
-
----
-
-
-
-Educational Section
-
-
-
-Every section should include
-
-
-
-"What is included?"
-
-
-
-"What is excluded?"
-
-
-
-"Common mistakes"
-
-
-
-"Hanafi ruling"
-
-
-
-Short evidence from Qur'an or authentic Hadith without lengthy quotations.
-
-
-
----
-
-
-
-Important Notes
-
-
-
-Display disclaimer:
-
-
-
-This calculator follows Hanafi jurisprudence.
-
-
-
-For complex situations consult a qualified Mufti.
-
-
-
----
-
-
-
-Advanced Features
-
-
-
-Save calculations locally.
-
-
-
-No login required.
-
-
-
-Optional account system.
-
-
-
-Offline support.
-
-
-
-PWA support.
-
-
-
-Fast loading.
-
-
-
-SEO optimized.
-
-
-
-Accessibility compliant.
-
-
-
-High contrast mode.
-
-
-
-Keyboard navigation.
-
-
-
-Error validation.
-
-
-
-Autosave.
-
-
-
-Reset calculator.
-
-
-
----
-
-
-
-Admin Panel
-
-
-
-Allow admin to update
-
-
-
-Gold Price
-
-
-
-Silver Price
-
-
-
-Currency Rates
-
-
-
-Nisab
-
-
-
-Islamic educational content
-
-
-
-FAQs
-
-
-
----
-
-
-
-Technical Stack
-
-
-
-React
-
-
-
-TypeScript
-
-
-
-Tailwind CSS
-
-
-
-Supabase
-
-
-
-Responsive UI
-
-
-
-Component-based architecture
-
-
-
-Reusable calculation engine
-
-
-
-Clean code
-
-
-
-Well documented
-
-
-
-Unit tested calculation logic.
-
-
-
----
-
-
-
-Final Requirement
-
-
-
-The calculation engine must be modular so every Hanafi rule can be updated independently in the future.
-
-
-
-The application should feel like a professional Islamic financial tool rather than a simple calculator.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/67067ddc-e50d-4052-bb0e-2c643100c29f).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Clone the repository and install dependencies:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone https://github.com/Datawithmamoon/zakatcalculatorhanafi.git
+cd zakatcalculatorhanafi
+npm install
+```
+
+Start the development server:
+
+```sh
 npm run dev
 ```
+
+Other available commands:
+
+```sh
+npm run build
+npm run preview
+npm run lint
+npm run format
+```
+
+Some deployed features use Supabase configuration through environment variables. Use your own project configuration for a separate deployment, and never commit secret keys or private credentials to the repository.
+
+## Project Structure
+
+```text
+src/
+  components/   Reusable interface and calculator components
+  lib/          Calculation logic, rates, and shared utilities
+  routes/       English and Urdu application routes
+public/         Icons, manifest, robots file, and static assets
+```
+
+## Author
+
+Developed and maintained by **Muhammad Mamoon Raza**.
+
+## Disclaimer
+
+Every effort is made to keep the calculations accurate and clearly explained. Rates and entered values should be checked before payment, and complex religious or financial matters should be confirmed with a qualified scholar.

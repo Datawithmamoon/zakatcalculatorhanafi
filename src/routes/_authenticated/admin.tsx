@@ -73,8 +73,11 @@ function AdminPage() {
                 <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div className="flex items-center gap-3">
             <img
-              src="/logo.webp"
+              src="/icon-192.png?v=3.0"
               alt="Zakat Calculator Hanafi"
+              width={36}
+              height={36}
+              decoding="async"
               className="size-9 rounded-xl object-contain shadow-sm bg-white/10 p-0.5"
             />
             <div>
